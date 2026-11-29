@@ -1,13 +1,18 @@
-<!-- @dsCard group="Portfolio Site" viewport="1440x2600" name="CV / résumé (dark)" subtitle="Blackout theme · intro line · capabilities · LinkedIn experience spine · toolkit · print-ready" -->
+<!-- @dsCard group="Portfolio Site" viewport="1440x2600" name="CV / résumé (dark)" subtitle="Case study design · ruler nav · capabilities · experience · toolkit · print-ready" -->
 <!DOCTYPE html>
 <html lang="en" data-theme="blackout">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curriculum vitae, Richard O'Neill · roneill.me</title>
-<link rel="stylesheet" href="../../styles.css">
-<link rel="stylesheet" href="case.css">
-<link rel="stylesheet" href="cv.css">
+<script>
+  /* .js gates the hidden start states in case-study.css */
+  document.documentElement.classList.add('js');
+</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="lockon.css">
+<link rel="stylesheet" href="case-study.css">
+<link rel="preload" href="assets/fonts/tbj-ultra-centric-extrabold.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- ── Favicons + manifest (roneill.me) ─────────────────────── -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -33,205 +38,293 @@
   <meta name="twitter:description" content="Product designer & design engineer building with AI. Based in Dublin, Ireland.">
   <meta name="twitter:image" content="https://roneill.me/og-image.png">
   <meta name="twitter:image:alt" content="Richard O'Neill, product designer bridging design, code and AI.">
-  <!-- Motion: dormant IntersectionObserver reveal driver (tokens come via styles.css) -->
-  <script defer src="/motion-observe.js"></script>
+<style>
+  /* ---- page-local: the CV's own parts, in the case study design (case-study.css) ---- */
+  .hero .title{font-size:clamp(40px,8.4vw,156px)}
+  .cvl{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:22px;font-size:15px;font-weight:500}
+  .cvl a,.cvl button{display:inline-block;padding:8px 0;color:var(--p);background:none;border:0;font:inherit;cursor:pointer}
+  .cvl a:hover,.cvl button:hover{color:var(--o)}
+  .cvl button:focus-visible{outline:2px solid var(--o);outline-offset:4px}
+  dl.meta dd .on{display:inline-block;width:6px;height:6px;background:var(--o);margin:0 10px 2px 0}
+  .lede strong,.sub strong,.sum strong,.pl strong{font-weight:600;color:var(--p)}
+  .body a,.sum a{text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:3px}
+  .body a:hover,.sum a:hover{color:var(--o)}
+
+  /* section headings: the section name is the heading, no label above it */
+  section.s > h2{margin-top:0}
+
+  /* 01 what I do: three short columns of hairline rows */
+  .caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:5vw;margin-top:5vh}
+  .caps h3{font-family:var(--font-text);font-size:13px;font-weight:500;color:var(--o);padding-bottom:14px}
+  .caps ul{list-style:none;border-top:1px solid rgba(236,234,228,.14)}
+  .caps li{padding:14px 0;border-bottom:1px solid rgba(236,234,228,.14);font-size:clamp(16px,1.35vw,19px)}
+
+  /* 02 experience: one row per role, dates and employer on the left */
+  .xp{list-style:none;margin-top:5vh;border-top:1px solid rgba(236,234,228,.14)}
+  .role{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);column-gap:5vw;padding:clamp(28px,4vh,44px) 0;border-bottom:1px solid rgba(236,234,228,.14)}
+  .role .yr{font-size:13px;font-weight:500;color:var(--g);font-variant-numeric:tabular-nums}
+  .role .yr span{color:var(--o)}
+  .role .org{font-size:clamp(18px,1.6vw,22px);font-weight:500;margin-top:10px}
+  .role .loc{font-size:14px;color:var(--g);margin-top:6px}
+  .role h3{font-family:var(--font-text);font-size:clamp(22px,2.3vw,32px);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+  .role .sum{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:rgba(236,234,228,.88);margin-top:16px;max-width:36em}
+  .role .pl{list-style:none;margin-top:22px;border-top:1px solid rgba(236,234,228,.14);max-width:40em}
+  .role .pl li{position:relative;padding:12px 0 12px 28px;border-bottom:1px solid rgba(236,234,228,.14);font-size:15px;line-height:1.5;color:var(--g)}
+  .role .pl li::before{content:"";position:absolute;left:0;top:calc(12px + .55em);width:6px;height:6px;background:var(--o)}
+  .role .tags{list-style:none;display:flex;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--g)}
+  .role .tags li:not(:last-child)::after{content:",";margin-right:.3em}
+
+  /* 03 toolkit: the tools run as one large line of type */
+  .tk{list-style:none;margin-top:5vh;font-size:clamp(24px,3vw,44px);font-weight:500;line-height:1.3;letter-spacing:-.01em;max-width:26em}
+  .tk li{display:inline}
+  .tk li:not(:last-child)::after{content:",";color:var(--g)}
+  .contact{margin-top:14vh}
+
+  @media (max-width:820px){
+    .caps{grid-template-columns:minmax(0,1fr);row-gap:5vh}
+    .role{grid-template-columns:minmax(0,1fr);row-gap:18px}
+  }
+
+  /* ---- print: "Download PDF" prints a plain CV on white ---- */
+  @media print{
+    @page{margin:12mm 14mm}
+    html,body{background:#fff!important;color:#1A1310!important}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .chrome,.skip,.contact,footer,.lock,.cvl{display:none!important}
+    main{padding-top:0}
+    .rv,.js .rv{opacity:1!important;transform:none!important;transition:none!important}
+    .hero{padding:0}
+    .hero .title{font-size:32pt;margin-top:4pt;white-space:normal}
+    .title span b{transform:none!important;animation:none!important}
+    .title .tb{display:none}
+    .kick{font-size:9pt;color:#6b635c}
+    .hgrid{grid-template-columns:1.3fr 1fr;gap:20pt;margin-top:10pt}
+    .lede{font-size:13pt;color:#1A1310}
+    .sub{font-size:10pt;margin-top:6pt;color:#3a322d}
+    .lede strong,.sub strong,.sum strong,.pl strong{color:#1A1310}
+    dl.meta,dl.meta > div{border-color:#E4E0D8}
+    dl.meta > div{padding:5pt 0;font-size:10pt}
+    dl.meta dt{font-size:8pt;color:#6b635c}
+    section.s{padding:12pt 0 0;margin-top:12pt;border-top:1px solid #E4E0D8}
+    section.s > h2{font-size:15pt;color:#1A1310;break-after:avoid}
+    .caps{grid-template-columns:repeat(3,1fr);gap:18pt;margin-top:8pt}
+    .caps h3{font-size:8.5pt;padding-bottom:4pt;color:#C2410C}
+    .caps ul,.caps li{border-color:#ECE9E2}
+    .caps li{font-size:9.5pt;padding:3pt 0}
+    .xp{margin-top:6pt;border-color:#E4E0D8}
+    .role{grid-template-columns:1fr 2.6fr;gap:16pt;padding:9pt 0;border-color:#E4E0D8;break-inside:avoid}
+    .role .yr{font-size:8.5pt;color:#6b635c}.role .yr span{color:#C2410C}
+    .role .org{font-size:10.5pt;margin-top:2pt}
+    .role .loc{font-size:8.5pt;color:#6b635c}
+    .role h3{font-size:12pt}
+    .role .sum{font-size:9.5pt;line-height:1.45;margin-top:4pt;color:#3a322d}
+    .role .pl{margin-top:5pt;border-color:#ECE9E2}
+    .role .pl li{font-size:9pt;padding:3pt 0 3pt 12pt;border-color:#ECE9E2;color:#3a322d}
+    .role .pl li::before{top:calc(3pt + .5em);width:4pt;height:4pt;background:#C2410C}
+    .role .tags{margin-top:5pt;font-size:8.5pt;color:#6b635c}
+    .tk{font-size:11pt;margin-top:6pt;color:#1A1310}
+    .tk li:not(:last-child)::after{color:#6b635c}
+    .body a,.sum a{color:#1A1310;text-decoration-color:#C2410C}
+  }
+</style>
 </head>
 <body>
-  <div class="bar"><div class="wrap bar-in">
-    <a href="index.html" class="mark">ron</a>
-    <nav class="topnav">
-      <a href="index.html#work" class="nav-link">Work</a>
-      <a href="index.html#about" class="nav-link">About</a>
-      <a href="index.html#contact" class="nav-link">Contact</a>
-      <span class="avail"><span class="dot"></span>Available</span>
-    </nav>
-  </div></div>
+<a class="skip" href="#article">Skip to content</a>
+<header class="chrome">
+  <nav class="primary" aria-label="Primary">
+    <a class="logo tbj" href="index.html" data-lock="home">ron</a>
+    <ul>
+      <li><a href="index.html#work" data-lock="go">work</a></li>
+      <li><a href="index.html#process" data-lock="go">process</a></li>
+      <li><a href="index.html#about" data-lock="go">about</a></li>
+      <li><a href="index.html#contact" data-lock="go">contact</a></li>
+    </ul>
+  </nav>
+  <!-- Reading-progress ruler. The fill, marker and percentage are drawn by case-study.js; the three links are the section nav. -->
+  <nav class="rbar" aria-label="Sections" style="--stations:3">
+    <div class="rtk"></div><div class="rtk2"></div><div class="rline"></div><div class="rfill" id="rfill"></div>
+    <div class="rmk bk" id="rmk" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span id="rpc">0%</span></div>
+    <ol class="rst" id="rst">
+      <li><a href="#do" data-lock="jump"><em>01</em>what I do</a></li>
+      <li><a href="#experience" data-lock="jump"><em>02</em>experience</a></li>
+      <li><a href="#toolkit" data-lock="jump"><em>03</em>toolkit</a></li>
+    </ol>
+  </nav>
+</header>
 
-  <header class="cv-hero"><div class="wrap">
-    <div class="kicker mono">Curriculum vitae <span class="ix">// 2026</span></div>
-    <h1 class="cv-name">Richard O'Neill</h1>
-    <p class="cv-role">Product designer &amp; design engineer building with AI.</p>
-    <p class="cv-intro">I turn complex products into experiences that feel <strong>obvious</strong>, combining research, design and code to deliver meaningful business outcomes.</p>
-    <dl class="cv-meta">
-      <div class="item"><dt>Based in</dt><dd>Dublin, Ireland</dd></div>
-      <div class="item"><dt>Status</dt><dd class="avail-line"><span class="dot"></span>Available for work</dd></div>
-      <div class="item"><dt>Focus</dt><dd>AI product · data viz</dd></div>
-      <div class="links">
-        <a href="#" class="primary">Download PDF →</a>
-        <a href="https://linkedin.com/in/roneillme">LinkedIn →</a>
-      </div>
-    </dl>
-  </div></header>
-
-  <main class="wrap">
-
-    <section class="sect">
-      <div class="sect-head"><span class="n">01</span><span class="l">What I do</span><span class="r"></span></div>
-      <div class="caps">
-        <div class="cap-col">
-          <div class="ch">Design</div>
-          <ul>
-            <li>Product design</li>
-            <li>Data visualisation</li>
-            <li>Design systems</li>
-            <li>Research-first practice</li>
-          </ul>
+<main id="top">
+<article id="article" tabindex="-1">
+  <div class="hero">
+    <p class="kick">curriculum vitae, 2026</p>
+    <h1 class="title tbj"><span><b>Richard O'Neill</b></span><span class="tb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h1>
+    <div class="hgrid">
+      <div class="rv in"><p class="lede">Product designer &amp; design engineer building with AI.</p>
+      <p class="sub">I turn complex products into experiences that feel <strong>obvious</strong>, combining research, design and code to deliver meaningful business outcomes.</p></div>
+      <div class="rv in" style="--i:2">
+        <dl class="meta">
+          <div><dt>Based in</dt><dd>Dublin, Ireland</dd></div>
+          <div><dt>Status</dt><dd><span class="on" aria-hidden="true"></span>Available for work</dd></div>
+          <div><dt>Focus</dt><dd>AI product · data viz</dd></div>
+        </dl>
+        <div class="cvl">
+          <button type="button" id="pdf" data-lock="print">Download PDF →</button>
+          <a href="https://linkedin.com/in/roneillme" data-lock="open">LinkedIn →</a>
         </div>
-        <div class="cap-col">
-          <div class="ch">Build</div>
-          <ul>
-            <li>Design engineering</li>
-            <li>React · TypeScript · Next.js</li>
-            <li>Rapid prototyping</li>
-            <li>Frontend, shipped</li>
-          </ul>
-        </div>
-        <div class="cap-col">
-          <div class="ch">AI</div>
-          <ul>
-            <li>Building with AI</li>
-            <li>Agent &amp; AI product UI</li>
-            <li>Idea → prototype in days</li>
-            <li>Founder-level ownership</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="sect">
-      <div class="sect-head"><span class="n">02</span><span class="l">Experience</span><span class="r"></span></div>
-      <div class="xp">
-
-        <article class="role">
-          <div class="meta">
-            <div class="yr">2026, <span class="now">Now</span></div>
-            <div class="org">Treble Games</div>
-            <div class="loc">// Dublin · independent</div>
-          </div>
-          <div class="body">
-            <h3>Founder &amp; Design Engineer</h3>
-            <p class="sum">My independent studio, where I build games and apps <strong>with AI, design and code</strong>, outside my day job (<a href="https://treblegames.ie">treblegames.ie</a>). Idea to working prototype in days, then finished by hand. Jam → prototype → build → ship.</p>
-            <ul class="points">
-              <li>Designed, built and shipped <strong>3 Letter Daily</strong>, a live daily word game, end-to-end and solo.</li>
-              <li>Designed, built and launched <strong>Sonarchy</strong>, a realtime music party game run from one host phone, now live at <a href="https://sonarchy.com">sonarchy.com</a>.</li>
-            </ul>
-            <div class="rtags"><span>AI product</span><span>End-to-end build</span><span>Rapid prototyping</span></div>
-          </div>
-        </article>
-
-        <article class="role">
-          <div class="meta">
-            <div class="yr">2023, <span class="now">Now</span></div>
-            <div class="org">Fidelity Investments</div>
-            <div class="loc">// fintech · data viz</div>
-          </div>
-          <div class="body">
-            <h3>Principal Product Designer</h3>
-            <p class="sum">Support the <strong>Stock Plan Services</strong> participant experience on NetBenefits, Fidelity's platform where clients' employees manage their equity compensation, helping customers understand, manage and maximise their benefits across desktop, tablet and mobile.</p>
-            <ul class="points">
-              <li>Translate customer attitudes and needs into useful, usable experiences across <strong>desktop, tablet and mobile</strong>, in a collaborative, iterative, fast-paced environment.</li>
-              <li>Lead workshops to document user flows and journey maps and define the user problem to solve.</li>
-              <li>Run simultaneous design across multiple web and mobile projects, and help develop UX guidelines and standards used across products.</li>
-            </ul>
-            <div class="rtags"><span>Product design</span><span>Equity comp</span><span>Fintech</span></div>
-          </div>
-        </article>
-
-        <article class="role">
-          <div class="meta">
-            <div class="yr">2021 to 2023</div>
-            <div class="org">Fidelity Investments</div>
-            <div class="loc">// fintech · research</div>
-          </div>
-          <div class="body">
-            <h3>Senior Product Designer</h3>
-            <p class="sum">Designed the Stock Plan Services participant experience on NetBenefits before stepping up to Principal, turning equity-compensation workflows into clear, usable journeys across web and mobile.</p>
-            <div class="rtags"><span>Product design</span><span>UX</span><span>Fintech</span></div>
-          </div>
-        </article>
-
-        <article class="role">
-          <div class="meta">
-            <div class="yr">2017 to 2021</div>
-            <div class="org">Workhuman</div>
-            <div class="loc">// HR SaaS · enterprise</div>
-          </div>
-          <div class="body">
-            <h3>Product Designer</h3>
-            <p class="sum">Owned end-to-end UX delivery of new features and improvements for my development team's area of Workhuman's enterprise recognition platform, within an agile process.</p>
-            <ul class="points">
-              <li>Planned and ran continuous research, stakeholder and user interviews, quantitative analysis, affinity mapping and usability testing, to inform design.</li>
-              <li>Delivered research through to design: workshops, ideation, design sprints, user flows, wireframes, prototyping, user testing and iteration.</li>
-            </ul>
-            <div class="rtags"><span>Product design</span><span>UX research</span><span>Enterprise SaaS</span></div>
-          </div>
-        </article>
-
-        <article class="role">
-          <div class="meta">
-            <div class="yr">2013 to 2017</div>
-            <div class="org">Workhuman</div>
-            <div class="loc">// branding · client</div>
-          </div>
-          <div class="body">
-            <h3>Client Branding Design Manager</h3>
-            <p class="sum">Managed client branding design and a team of four, designing each new client programme's brand (logos, website, email, printable certificates), implementing them on internal systems, and maintaining all live programmes alongside team workflows and development.</p>
-            <div class="rtags"><span>Branding</span><span>Team management</span><span>Delivery</span></div>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="sect">
-      <div class="sect-head"><span class="n">03</span><span class="l">Toolkit</span><span class="r"></span></div>
-      <div class="toolkit">
-        <span class="tool">Product Strategy</span>
-        <span class="tool">User Research</span>
-        <span class="tool">Interaction Design</span>
-        <span class="tool">Design Systems</span>
-        <span class="tool">AI Product Design</span>
-        <span class="tool">Agent UX</span>
-        <span class="tool">Figma</span>
-        <span class="tool">Rapid Prototyping</span>
-        <span class="tool">React</span>
-        <span class="tool">TypeScript</span>
-        <span class="tool">Next.js</span>
-        <span class="tool">Tailwind</span>
-        <span class="tool">Framer Motion</span>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="contact">
-    <span class="creg" style="top:18px;left:18px"></span><span class="creg" style="top:18px;right:18px"></span>
-    <div class="wrap contact-in">
-      <div class="top">
-        <span class="cap">// Let's build</span>
-        <img src="../../assets/motifs/arrows-double.svg" alt="">
-      </div>
-      <a href="mailto:hello@roneill.me" class="email">hello@roneill.me</a>
-      <div class="clinks">
-        <a href="https://linkedin.com/in/roneillme">LinkedIn →</a>
-        <a href="index.html">View portfolio →</a>
-      </div>
-      <div class="crow">
-        <span class="cmark">ron</span>
-        <span class="site">roneill.me</span>
-        <span>// Dublin // 2026</span>
-        <span>53.3498° N, 6.2603° W</span>
-        <span class="plus">+ + +</span>
       </div>
     </div>
-  </footer>
+  </div>
 
-  <script>
-    // Download PDF → opens the print dialog (print stylesheet produces a clean CV).
-    document.querySelector('.cv-meta .links a.primary')?.addEventListener('click', function (e) {
-      e.preventDefault();
-      window.print();
-    });
-  </script>
+  <section class="s" id="do">
+    <h2 class="rv">What I do</h2>
+    <div class="caps">
+      <div class="rv" style="--i:0">
+        <h3>Design</h3>
+        <ul>
+          <li>Product design</li>
+          <li>Data visualisation</li>
+          <li>Design systems</li>
+          <li>Research-first practice</li>
+        </ul>
+      </div>
+      <div class="rv" style="--i:1">
+        <h3>Build</h3>
+        <ul>
+          <li>Design engineering</li>
+          <li>React · TypeScript · Next.js</li>
+          <li>Rapid prototyping</li>
+          <li>Frontend, shipped</li>
+        </ul>
+      </div>
+      <div class="rv" style="--i:2">
+        <h3>AI</h3>
+        <ul>
+          <li>Building with AI</li>
+          <li>Agent &amp; AI product UI</li>
+          <li>Idea → prototype in days</li>
+          <li>Founder-level ownership</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="experience">
+    <h2 class="rv">Experience</h2>
+    <ol class="xp">
+
+      <li class="role rv">
+        <div>
+          <p class="yr">2026, <span>Now</span></p>
+          <p class="org">Treble Games</p>
+          <p class="loc">Dublin · independent</p>
+        </div>
+        <div>
+          <h3>Founder &amp; Design Engineer</h3>
+          <p class="sum">My independent studio, where I build games and apps <strong>with AI, design and code</strong>, outside my day job (<a href="https://treblegames.ie">treblegames.ie</a>). Idea to working prototype in days, then finished by hand. Jam → prototype → build → ship.</p>
+          <ul class="pl">
+            <li>Designed, built and shipped <strong>3 Letter Daily</strong>, a live daily word game, end-to-end and solo.</li>
+            <li>Designed, built and launched <strong>Sonarchy</strong>, a realtime music party game run from one host phone, now live at <a href="https://sonarchy.com">sonarchy.com</a>.</li>
+          </ul>
+          <ul class="tags"><li>AI product</li><li>End-to-end build</li><li>Rapid prototyping</li></ul>
+        </div>
+      </li>
+
+      <li class="role rv">
+        <div>
+          <p class="yr">2023, <span>Now</span></p>
+          <p class="org">Fidelity Investments</p>
+          <p class="loc">fintech · data viz</p>
+        </div>
+        <div>
+          <h3>Principal Product Designer</h3>
+          <p class="sum">Support the <strong>Stock Plan Services</strong> participant experience on NetBenefits, Fidelity's platform where clients' employees manage their equity compensation, helping customers understand, manage and maximise their benefits across desktop, tablet and mobile.</p>
+          <ul class="pl">
+            <li>Translate customer attitudes and needs into useful, usable experiences across <strong>desktop, tablet and mobile</strong>, in a collaborative, iterative, fast-paced environment.</li>
+            <li>Lead workshops to document user flows and journey maps and define the user problem to solve.</li>
+            <li>Run simultaneous design across multiple web and mobile projects, and help develop UX guidelines and standards used across products.</li>
+          </ul>
+          <ul class="tags"><li>Product design</li><li>Equity comp</li><li>Fintech</li></ul>
+        </div>
+      </li>
+
+      <li class="role rv">
+        <div>
+          <p class="yr">2021 to 2023</p>
+          <p class="org">Fidelity Investments</p>
+          <p class="loc">fintech · research</p>
+        </div>
+        <div>
+          <h3>Senior Product Designer</h3>
+          <p class="sum">Designed the Stock Plan Services participant experience on NetBenefits before stepping up to Principal, turning equity-compensation workflows into clear, usable journeys across web and mobile.</p>
+          <ul class="tags"><li>Product design</li><li>UX</li><li>Fintech</li></ul>
+        </div>
+      </li>
+
+      <li class="role rv">
+        <div>
+          <p class="yr">2017 to 2021</p>
+          <p class="org">Workhuman</p>
+          <p class="loc">HR SaaS · enterprise</p>
+        </div>
+        <div>
+          <h3>Product Designer</h3>
+          <p class="sum">Owned end-to-end UX delivery of new features and improvements for my development team's area of Workhuman's enterprise recognition platform, within an agile process.</p>
+          <ul class="pl">
+            <li>Planned and ran continuous research, stakeholder and user interviews, quantitative analysis, affinity mapping and usability testing, to inform design.</li>
+            <li>Delivered research through to design: workshops, ideation, design sprints, user flows, wireframes, prototyping, user testing and iteration.</li>
+          </ul>
+          <ul class="tags"><li>Product design</li><li>UX research</li><li>Enterprise SaaS</li></ul>
+        </div>
+      </li>
+
+      <li class="role rv">
+        <div>
+          <p class="yr">2013 to 2017</p>
+          <p class="org">Workhuman</p>
+          <p class="loc">branding · client</p>
+        </div>
+        <div>
+          <h3>Client Branding Design Manager</h3>
+          <p class="sum">Managed client branding design and a team of four, designing each new client programme's brand (logos, website, email, printable certificates), implementing them on internal systems, and maintaining all live programmes alongside team workflows and development.</p>
+          <ul class="tags"><li>Branding</li><li>Team management</li><li>Delivery</li></ul>
+        </div>
+      </li>
+
+    </ol>
+  </section>
+
+  <section class="s" id="toolkit">
+    <h2 class="rv">Toolkit</h2>
+    <ul class="tk rv">
+      <li>Product Strategy</li>
+      <li>User Research</li>
+      <li>Interaction Design</li>
+      <li>Design Systems</li>
+      <li>AI Product Design</li>
+      <li>Agent UX</li>
+      <li>Figma</li>
+      <li>Rapid Prototyping</li>
+      <li>React</li>
+      <li>TypeScript</li>
+      <li>Next.js</li>
+      <li>Tailwind</li>
+      <li>Framer Motion</li>
+    </ul>
+  </section>
+</article>
+
+<section class="contact" id="contact">
+  <h2>let's build</h2>
+  <a class="mail tbj" href="mailto:hello@roneill.me" data-lock="email me">hello@roneill<i>.me</i></a>
+  <div class="links"><a href="https://linkedin.com/in/roneillme" data-lock="open">LinkedIn →</a><a href="index.html" data-lock="open">View portfolio →</a></div>
+</section>
+<footer><span class="tbj">ron</span><span>dublin, 2026</span><span>53.3498° N, 6.2603° W</span></footer>
+</main>
+
+<script src="lockon.js"></script>
+<script src="case-study.js"></script>
+<script>
+  // Download PDF opens the print dialog; the print styles above produce a plain CV on white.
+  document.getElementById('pdf').addEventListener('click', function(){ window.print(); });
+</script>
 </body>
 </html>
