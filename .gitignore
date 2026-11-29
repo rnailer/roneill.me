@@ -1,0 +1,12 @@
+.agents/
+.codex/
+.opencode/
+baseline-detect.json
+designRef/
+
+# kept locally, not published
+COPY-REVIEW.md
+BUILD-REPORT.md
+PRODUCT.md
+DESIGN.md
+.impeccable/

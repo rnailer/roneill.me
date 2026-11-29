@@ -13,7 +13,7 @@
 <rect width="1140" height="720" fill="#F4F2EC"/>
 <text x="64" y="72" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#EE5622" letter-spacing="2.4" style="">AWARD VALUE</text>
 <text x="64" y="106" font-family="'TBJ Ultra Centric','Arial Black','Helvetica Neue',sans-serif" font-size="30" font-weight="800" fill="#1A1310" letter-spacing="-0.4" style="">What the award is worth</text>
-<text x="64" y="134" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#6B675F" style="">100 RSUs at $50.00 — estimated value before taxes, which may be due at vesting.</text>
+<text x="64" y="134" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#6B675F" style="">100 RSUs at $50.00: estimated value before taxes, which may be due at vesting.</text>
 <rect x="40" y="150" width="1060" height="520" rx="16" fill="#FFFFFF" stroke="#E2DDD5" stroke-width="1.4"/>
 <text x="96" y="236" font-family="'TBJ Ultra Centric','Arial Black','Helvetica Neue',sans-serif" font-size="34" font-weight="800" fill="#1A1310" letter-spacing="-0.6" style="">$5,000.00</text>
 <text x="96" y="260" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#6B675F" letter-spacing="0.2" style="">Gross value · before tax</text>

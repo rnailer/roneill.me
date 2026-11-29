@@ -1,0 +1,22 @@
+/* ============================================================
+   lockon.css — corner brackets and the lock-on cursor.
+   Shared by the homepage and the Guided Tracker case study.
+   Pairs with lockon.js, which adds .haslock to <html> once it runs.
+   ============================================================ */
+
+/* four corner brackets: any element with .bk and four <i> children */
+.bk i{position:absolute;width:8px;height:8px;border:2px solid var(--paper)}
+.bk i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+.bk i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.bk i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.bk i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+
+/* the lock: one fixed frame that travels to whatever [data-lock] is hovered or focused */
+.lock{position:fixed;left:0;top:0;width:0;height:0;z-index:80;pointer-events:none;opacity:0;transition:opacity .2s}
+.lock.on{opacity:1}
+.lock i{width:14px;height:14px}
+.lock b{position:absolute;right:0;top:calc(100% + 8px);font-family:var(--font-text);font-size:12px;font-weight:500;line-height:1.2;white-space:nowrap;color:var(--orange)}
+
+/* The brackets are the focus indicator, but only once the script is running.
+   Anything focusable without [data-lock] keeps its outline ring. */
+.haslock [data-lock]:focus-visible{outline:none}

@@ -3,159 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A music party game for one speaker and a room full of phones, from Figma to a Dublin bar to v3.">
-<title>Sonarchy · A party game I designed three times, roneill.me</title>
+<title>Sonarchy: A party game I designed three times · Richard O'Neill</title>
+<script>
+  /* .js gates the hidden start states in case-study.css. .vt marks an arrival by view transition, so the title skips its own entrance. */
+  document.documentElement.classList.add('js');
+  addEventListener('pagereveal', function(e){ if (e.viewTransition) document.documentElement.classList.add('vt'); });
+</script>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="../../lockon.css">
+<link rel="stylesheet" href="../../case-study.css">
+<link rel="preload" href="assets/fonts/tbj-ultra-centric-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="A music party game for one speaker and a room full of phones, from Figma to a Dublin bar to v3.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Mono:wght@700&display=swap">
 <style>
-  /* ---- page-local (Sonarchy v3) ---- */
-  .statline { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--track-label);
-    color: var(--text-faint); margin: clamp(2rem,4vw,3rem) 0 1.4rem; }
-
-  /* phone shots on a dark stage */
-  .shot { position: relative; display: block; background: #000; border: 1px solid var(--border-strong);
-    border-radius: 16px; overflow: hidden; box-shadow: 0 16px 44px rgba(0,0,0,.5); aspect-ratio: 390 / 844; }
-  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .stage { background: #000; border: 1px solid var(--border); border-radius: var(--radius);
-    padding: clamp(1.4rem, 3.2vw, 2.8rem); overflow: hidden; }
-  .stage .sh { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--track-label);
-    color: var(--text-faint); margin-bottom: clamp(1.2rem, 2.6vw, 1.8rem); }
-  .devrow { display: flex; gap: clamp(0.7rem, 1.8vw, 1.5rem); justify-content: center; align-items: flex-start; flex-wrap: wrap; }
-  .devrow .dev { flex: 0 0 auto; width: clamp(132px, 18vw, 220px); margin: 0; }
-  .devrow .dev figcaption, .shotgrid figcaption { font-size: var(--fs-caption); color: var(--text-muted); margin-top: 0.7em; text-align: center; line-height: 1.4; }
-  .coverstage { margin-top: clamp(1.6rem, 3.5vw, 3rem); }
-  .shotgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.8rem, 2vw, 1.4rem); }
-  .shotgrid figure { margin: 0; }
+  /* ---- page-local: Sonarchy's own parts, framed by the shared case study plates (case-study.css) ----
+     Phone screens use .dshot, not .shot, so they never pick up the template's single-image plate rules.
+     Their backing turns orange while the shared duotone effect shows, then black. */
+  .dshot{position:relative;display:block;background:#000;border:1px solid rgba(236,234,228,.3);border-radius:16px;overflow:hidden;aspect-ratio:390/844}
+  .dshot img{display:block;width:100%;height:100%;object-fit:cover}
+  .devrow{display:flex;gap:clamp(.7rem,1.8vw,1.5rem);justify-content:center;align-items:flex-start;flex-wrap:wrap}
+  .devrow .dev{flex:0 0 auto;width:clamp(132px,18vw,250px);margin:0}
+  .devrow figcaption,.shotgrid figcaption,.beats figcaption,.photos figcaption,.ba p{font-size:13px;color:var(--grey-400);margin-top:.7em;line-height:1.45}
+  .devrow figcaption,.shotgrid figcaption{justify-content:center;text-align:center}
+  .shotgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.8rem,2vw,1.4rem)}
+  .shotgrid figure,.beats figure,.photos figure,.ba figure{margin:0}
 
   /* SMPTE spine motif, borrowed from the game */
-  .spine { display: grid; grid-template-columns: repeat(7, 1fr); height: 6px; border-radius: 2px; overflow: hidden; }
-  .spine i { display: block; }
+  .spine{display:grid;grid-template-columns:repeat(7,1fr);height:6px;border-radius:2px;overflow:hidden;margin-top:5vh;max-width:420px}
+  .spine i{display:block}
   .spine i:nth-child(1){background:#fff}.spine i:nth-child(2){background:#f5f04a}.spine i:nth-child(3){background:#22e6ff}
   .spine i:nth-child(4){background:#2bff5e}.spine i:nth-child(5){background:#ff2bd6}.spine i:nth-child(6){background:#ff2a2a}.spine i:nth-child(7){background:#2a2aff}
-  .hero .spine { margin-top: clamp(1.6rem,3.5vw,2.6rem); max-width: 420px; }
 
   /* 01 version timeline */
-  .tl { list-style: none; margin: clamp(1.8rem,4vw,2.6rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr);
-    border-top: 1px solid var(--border); }
-  .tl li { position: relative; padding: 1.4rem 1rem 0 0; }
-  .tl li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%;
-    background: var(--espresso); border: 1.5px solid var(--grey-400); }
-  .tl li.on::before { background: var(--orange); border-color: var(--orange); }
-  .tl .d { font-family: ui-monospace, monospace; font-size: 12px; color: var(--orange); }
-  .tl h4 { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-body); letter-spacing: -0.01em; margin: 0.45em 0 0; color: var(--paper); }
-  .tl p { font-size: var(--fs-body-sm); line-height: 1.5; color: var(--text-muted); margin: 0.35em 0 0; text-wrap: pretty; }
-
-  /* three ordered constraints */
-  .order { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border);
-    border-radius: var(--radius); overflow: hidden; margin-top: 1.6rem; }
-  .order > div { background: var(--bg); padding: clamp(1.1rem,2.4vw,1.5rem); }
-  .order .top { font-family: ui-monospace, monospace; font-size: 12px; color: var(--orange); }
-  .order h3 { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-body); letter-spacing: -0.01em; margin: 0.6em 0 0; color: var(--paper); }
-  .order p { font-size: var(--fs-body-sm); line-height: 1.55; color: var(--text-muted); margin: 0.45em 0 0; }
+  .tl{list-style:none;margin:7vh 0 0;padding:1.4rem 0 0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(236,234,228,.14)}
+  .tl li{position:relative;padding:0 1rem 0 0}
+  .tl li::before{content:"";position:absolute;top:calc(-1.4rem - 5px);left:0;width:9px;height:9px;border-radius:50%;background:var(--espresso);border:1.5px solid var(--grey-400)}
+  .tl li.on::before{background:var(--orange);border-color:var(--orange)}
+  .tl .d{font-size:13px;font-weight:500;color:var(--orange)}
+  .tl h3{font-family:var(--font-text);font-weight:500;font-size:17px;letter-spacing:normal;line-height:1.3;margin:.45em 0 0;color:var(--paper)}
+  .tl p{font-size:15px;line-height:1.5;color:var(--grey-400);margin:.35em 0 0;text-wrap:pretty}
 
   /* 03 photos */
-  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.7rem, 1.6vw, 1.1rem); margin-top: clamp(1.6rem,3.5vw,2.4rem); }
-  .photos figure { margin: 0; }
-  .photos .ph-img { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--bg-sunken); aspect-ratio: 3 / 4; }
-  .photos .wide { grid-column: 1 / -1; }
-  .photos .wide .ph-img { aspect-ratio: 16 / 9; }
-  .photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .photos figcaption { font-size: var(--fs-caption); color: var(--text-muted); margin-top: 0.6em; line-height: 1.4; }
+  .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.7rem,1.6vw,1.1rem)}
+  .photos .ph-img{overflow:hidden;background:var(--espresso);aspect-ratio:3/4}
+  /* orange backing only while the print effect shows, so no orange fringe is left round the colour images */
+  .js .fig:not(.in) .dshot,.js .fig:not(.in) .ph-img{background:var(--orange)}
+  .photos .wide{grid-column:1/-1}
+  .photos .wide .ph-img{aspect-ratio:16/9}
+  .photos img{width:100%;height:100%;object-fit:cover;display:block}
 
-  /* night in numbers */
-  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border);
-    border-radius: var(--radius); overflow: hidden; margin-top: clamp(1.6rem,3.5vw,2.4rem); }
-  .nums > div { background: var(--bg-elevated); padding: clamp(1rem,2.2vw,1.4rem); }
-  .nums .v { font-family: 'Space Mono', ui-monospace, monospace; font-weight: 700; font-size: clamp(1.9rem,3.6vw,2.8rem); letter-spacing: -0.02em; line-height: 1; color: var(--paper); }
-  .nums .v.hot { color: var(--orange); }
-  .nums .c { font-size: var(--fs-caption); color: var(--text-muted); margin-top: 0.6em; line-height: 1.4; }
+  /* the quota chart and the ship timeline: charts, so no print effect */
+  .viz .vh{font-size:13px;font-weight:500;color:var(--grey-400);margin-bottom:1.3rem}
+  .bars{display:flex;flex-direction:column;gap:14px}
+  .bar-row{display:grid;grid-template-columns:minmax(150px,240px) 1fr 70px;align-items:center;gap:14px}
+  .bar-row .bl{font-size:15px;color:var(--grey-400)}
+  .bar-track{height:26px;background:var(--espresso);border-radius:3px;overflow:hidden}
+  .bar-fill{display:block;height:100%;background:var(--grey-600);border-radius:3px}
+  .bar-fill.hot{background:var(--orange)}
+  .bar-fill.ghost{background:transparent;border:1.5px dashed var(--grey-400)}
+  .bar-row .bv{text-align:right;font-family:'Space Mono',ui-monospace,monospace;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;color:var(--paper)}
+  .viz .note{font-size:14px;color:var(--grey-400);margin:1.3rem 0 0;line-height:1.55;max-width:60ch}
+  .viz .note strong{color:var(--paper);font-weight:600}
+  .flip .flipscroll{overflow-x:auto;contain:inline-size}
+  .flip svg{display:block;width:100%;height:auto}
+  .flip .lbl{font-family:Inter,system-ui,sans-serif;font-size:12px;fill:var(--grey-400)}
+  .flip .lblb{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;fill:var(--paper)}
+  .flip .mono{font-family:ui-monospace,monospace;font-size:11px;fill:var(--orange)}
 
-  /* quota chart: shared .bar-row, wider label column, dashed "requested" bar */
-  .qrow { grid-template-columns: minmax(150px, 220px) 1fr 70px; }
-  .qrow .bv { text-align: right; font-family: 'Space Mono', ui-monospace, monospace; }
-  .qrow .bar-fill.ghost { background: transparent; border: 1.5px dashed var(--grey-400); }
+  /* night in numbers: the limit that ended the night stays orange */
+  .fw b.hot{color:var(--orange)}
 
-  /* 04 direction board */
-  .board { border: 1px solid var(--border); border-radius: var(--radius); background: #000; overflow: hidden; margin-top: clamp(1.6rem,3.5vw,2.4rem); }
-  .board .bars7 { display: grid; grid-template-columns: repeat(7, 1fr); }
-  .board .bars7 div { height: clamp(90px, 13vw, 150px); position: relative; }
-  .board .bars7 span { position: absolute; left: 8px; bottom: 8px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 10px;
-    color: #000; background: rgba(255,255,255,.85); padding: 1px 4px; }
-  .board .bars7 div:nth-child(7) span { background: #fff; }
-  .board .spec { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1px; background: #2c2c2c; }
-  .board .spec > div { background: #000; padding: clamp(1.1rem, 2.4vw, 1.6rem); }
-  .board .k { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--track-label); color: #8a8a8a; }
-  .board .syn { font-family: 'Syncopate', sans-serif; font-weight: 700; text-transform: uppercase; color: #fff; font-size: clamp(1.3rem, 2.6vw, 2.1rem);
-    letter-spacing: 0.04em; line-height: 1.05; margin-top: 0.5em; }
-  .board .syn em { font-style: normal; color: #f5f04a; }
-  .board .mono { font-family: 'Space Mono', ui-monospace, monospace; font-weight: 700; color: #22e6ff; font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1; margin-top: 0.4em; }
-  .board .rules { font-size: var(--fs-body-sm); line-height: 1.6; color: #bdbdbd; margin: 0.6em 0 0; padding: 0; list-style: none; }
-  .board .rules li { padding: 0.35em 0; border-top: 1px solid #1f1f1f; }
-  .board .rules li:first-child { border-top: 0; }
-  .board .rules b { color: #fff; font-weight: 600; }
-  .board .sw { display: inline-block; width: 10px; height: 10px; margin-right: 8px; vertical-align: -1px; }
+  /* 04 direction board: the game's own colours and type, shown as they are */
+  .board{background:#000;overflow:hidden}
+  .board .bars7{display:grid;grid-template-columns:repeat(7,1fr)}
+  .board .bars7 div{height:clamp(90px,13vw,150px);position:relative;padding:8px}
+  .board .bars7 span{position:absolute;left:8px;bottom:8px;font-family:'Space Mono',ui-monospace,monospace;font-size:10px;color:#000;background:rgba(255,255,255,.85);padding:1px 4px}
+  .board .bars7 div:nth-child(7) span{background:#fff}
+  .board .spec{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1px;background:#2c2c2c}
+  .board .spec > div{background:#000;padding:clamp(1.1rem,2.4vw,1.6rem)}
+  .board .k{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:#8a8a8a}
+  .board .syn{font-family:'Syncopate',sans-serif;font-weight:700;text-transform:uppercase;color:#fff;font-size:clamp(1.3rem,2.6vw,2.1rem);letter-spacing:.04em;line-height:1.05;margin-top:.5em}
+  .board .syn em{font-style:normal;color:#f5f04a}
+  .board .mono{font-family:'Space Mono',ui-monospace,monospace;font-weight:700;color:#22e6ff;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1;margin-top:.4em}
+  .board .rules{font-size:15px;line-height:1.6;color:#bdbdbd;margin:.6em 0 0;padding:0;list-style:none}
+  .board .rules li{padding:.35em 0;border-top:1px solid #1f1f1f}
+  .board .rules li:first-child{border-top:0}
+  .board .rules b{color:#fff;font-weight:600}
+  .board .sw{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
 
-  /* before / after */
-  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.4vw, 2rem); margin-top: clamp(1.6rem,3.5vw,2.4rem); }
-  .ba .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.6rem, 1.4vw, 1rem); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: clamp(1rem, 2.2vw, 1.4rem); background: var(--bg-elevated); }
-  .ba .pair h4 { grid-column: 1 / -1; margin: 0 0 0.4rem; font: var(--type-label); text-transform: uppercase; letter-spacing: var(--track-label); color: var(--text-muted); }
-  .ba figure { margin: 0; }
-  .ba .tag { font-family: ui-monospace, monospace; font-size: 11px; color: var(--text-faint); margin-bottom: 0.5em; }
-  .ba .tag.new { color: var(--orange); }
-  .ba .shot { border-radius: 12px; }
-  .ba .old .shot { opacity: 0.82; }
-  .ba p { grid-column: 1 / -1; font-size: var(--fs-caption); color: var(--text-muted); line-height: 1.45; margin: 0.5rem 0 0; }
+  /* before and after */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.6rem)}
+  .ba .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.4vw,1rem)}
+  .ba .pair h3{grid-column:1/-1;margin:0 0 .2rem;font-family:var(--font-text);font-size:13px;font-weight:500;letter-spacing:normal;color:var(--grey-400)}
+  .ba .tag{font-size:12px;font-weight:500;color:var(--grey-400);margin-bottom:.5em}
+  .ba .tag.new{color:var(--orange)}
+  .ba .dshot{border-radius:12px}
+  .ba p{grid-column:1/-1;margin:.3rem 0 0}
 
-  /* 05 six beats with screens */
-  .beats { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.6rem, 1.4vw, 1rem); margin-top: clamp(1.6rem,3.5vw,2.4rem); }
-  .beats figure { margin: 0; }
-  .beats .bn { display: flex; gap: 8px; align-items: baseline; margin-bottom: 0.7em; }
-  .beats .bn span { font-family: ui-monospace, monospace; font-size: 11px; color: var(--orange); }
-  .beats .bn b { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-body-sm); color: var(--paper); letter-spacing: -0.01em; }
-  .beats .shot { border-radius: 12px; }
-  .beats figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 0.7em; line-height: 1.4; }
+  /* 05 six beats: three across so each screen is readable */
+  .beats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,2rem)}
+  .beats .bn{display:flex;gap:8px;align-items:baseline;margin-bottom:.7em}
+  .beats .bn span{font-size:13px;font-weight:500;color:var(--orange)}
+  .beats .bn b{font-weight:500;font-size:15px;color:var(--paper)}
+  .beats .dshot{border-radius:12px;max-width:300px}
 
-  .changes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem,4vw,4rem); margin-top: clamp(1.8rem,4vw,2.6rem); }
+  .body code{white-space:nowrap;font-family:ui-monospace,monospace;font-size:.9em;color:var(--paper)}
+  .call.small p i{font-style:normal}  /* the parentheses stay the same grey: a fainter tone would fall under 4.5:1 */
 
-  /* 06 flip diagram */
-  .flip .flipscroll { overflow-x: auto; contain: inline-size; }
-  .flip svg { display: block; width: 100%; height: auto; }
-  .flip .lbl { font-family: Inter, system-ui, sans-serif; font-size: 12px; fill: var(--grey-400); }
-  .flip .lblb { font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: 600; fill: var(--paper); }
-  .flip .mono { font-family: ui-monospace, monospace; font-size: 11px; fill: var(--orange); }
-  .stackline { border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(1.1rem,2.4vw,1.5rem) clamp(1.2rem,2.6vw,1.7rem);
-    margin-top: clamp(1.6rem,3.5vw,2.4rem); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.55rem 1.1rem; }
-  .stackline .k { font-family: ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); }
-  .stackline .v { font-size: var(--fs-body-sm); line-height: 1.7; color: var(--text-muted); }
-  .stackline .v i { font-style: normal; color: var(--text-faint); }
-
-  @media (max-width: 920px){
-    .tl { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--border); padding-left: 1.2rem; }
-    .tl li { padding: 0 0 1.4rem; }
-    .tl li::before { top: 4px; left: calc(-1.2rem - 5px); }
-    .order, .nums, .ba, .changes { grid-template-columns: 1fr; }
-    .nums { grid-template-columns: 1fr 1fr; }
-    .shotgrid { grid-template-columns: 1fr 1fr; }
-    .beats { grid-template-columns: repeat(3, 1fr); }
-    .photos { grid-template-columns: 1fr 1fr; }
-    .board .spec { grid-template-columns: 1fr; }
-    .qrow { grid-template-columns: 1fr 56px; }
-    .qrow .bar-track { grid-column: 1 / -1; grid-row: 2; }
+  @media (max-width:920px){
+    .tl{grid-template-columns:1fr;border-top:0;border-left:1px solid rgba(236,234,228,.14);padding:4px 0 0 1.2rem}
+    .tl li{padding:0 0 1.4rem}
+    .tl li::before{top:4px;left:calc(-1.2rem - 5px)}
+    .ba{grid-template-columns:1fr}
+    .shotgrid{grid-template-columns:1fr 1fr}
+    .photos{grid-template-columns:1fr 1fr}
+    .board .spec{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:1fr 56px}
+    .bar-row .bar-track{grid-column:1/-1;grid-row:2}
   }
-  @media (max-width: 560px){
-    .hero > .wrap { display: flex; flex-direction: column; }
-    .hero .spine { order: 1; } .hero .coverstage { order: 2; } .hero dl.meta { order: 3; }
-    .hero .summary .sum-more { display: none; }
+  @media (max-width:560px){
+    .lede .sum-more{display:none}
+    .beats{grid-template-columns:1fr 1fr}
+    .board .bars7 span{display:none}
+    .flip svg{min-width:700px} /* keeps the 12px labels legible; the plate scrolls sideways */
   }
-  @media (max-width: 560px){ .beats { grid-template-columns: 1fr 1fr; } .board .bars7 span { display: none; }
-    .flip svg { min-width: 700px; } /* keeps the 12px labels at 11px; the card scrolls sideways */ }
-  .prose code { white-space: nowrap; font-family: ui-monospace, monospace; font-size: 0.9em; color: var(--paper); }
 </style>
-
   <!-- ── Favicons + manifest (roneill.me) ─────────────────────── -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -167,7 +141,7 @@
   <!-- ── Open Graph / Twitter ─────────────────────────────────── -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://roneill.me/case-studies/sonarchy/Sonarchy%20Case%20Study.html">
-  <meta property="og:title" content="Sonarchy · A party game designed three times, Richard O'Neill">
+  <meta property="og:title" content="Sonarchy: A party game I designed three times, Richard O'Neill">
   <meta property="og:description" content="A music party game for one speaker and a room full of phones, from Figma to a Dublin bar to v3.">
   <meta property="og:image" content="https://roneill.me/case-studies/sonarchy/assets/og-sonarchy.jpg">
   <meta property="og:image:width" content="1200">
@@ -176,7 +150,7 @@
   <meta property="og:locale" content="en_IE">
   <meta property="og:site_name" content="roneill.me">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sonarchy · A party game designed three times, Richard O'Neill">
+  <meta name="twitter:title" content="Sonarchy: A party game I designed three times, Richard O'Neill">
   <meta name="twitter:description" content="A music party game for one speaker and a room full of phones, from Figma to a Dublin bar to v3.">
   <meta name="twitter:image" content="https://roneill.me/case-studies/sonarchy/assets/og-sonarchy.jpg">
   <meta name="twitter:image:alt" content="Four Sonarchy v3 screens: home, guess with a live feed, the score reveal and the podium.">
@@ -184,157 +158,129 @@
   <script defer src="/motion-observe.js"></script>
 </head>
 <body>
-  <div class="bar"><div class="wrap bar-in">
-    <a href="../../index.html" class="mark">ron</a>
-    <nav class="topnav">
-      <a href="../../index.html#work" class="nav-link">Work</a>
-      <a href="../../index.html#about" class="nav-link">About</a>
-      <a href="#contact" class="nav-link">Contact</a>
-      <a href="../../cv.html" class="nav-link">CV</a>
-      <span class="avail"><span class="dot"></span>Available</span>
-    </nav>
-  </div></div>
+<a class="skip" href="#article">Skip to content</a>
+<header class="chrome">
+  <nav class="primary" aria-label="Primary">
+    <a class="logo tbj" href="../../index.html" data-lock="home">ron</a>
+    <ul>
+      <li><a href="../../index.html#work" data-lock="go">work</a></li>
+      <li><a href="../../index.html#process" data-lock="go">process</a></li>
+      <li><a href="../../index.html#about" data-lock="go">about</a></li>
+      <li><a href="../../index.html#contact" data-lock="go">contact</a></li>
+    </ul>
+  </nav>
+  <!-- Reading-progress ruler. The fill, marker and percentage are drawn by case-study.js; the links are the section nav. -->
+  <nav class="rbar" aria-label="Sections" style="--stations:8">
+    <div class="rtk"></div><div class="rtk2"></div><div class="rline"></div><div class="rfill" id="rfill"></div>
+    <div class="rmk bk" id="rmk" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span id="rpc">0%</span></div>
+    <ol class="rst" id="rst">
+      <li><a href="#c1" data-lock="jump"><em>01</em>Origin</a></li>
+      <li><a href="#c2" data-lock="jump"><em>02</em>v1 &amp; v2</a></li>
+      <li><a href="#c3" data-lock="jump"><em>03</em>The night</a></li>
+      <li><a href="#c4" data-lock="jump"><em>04</em>Direction</a></li>
+      <li><a href="#c5" data-lock="jump"><em>05</em>The round</a></li>
+      <li><a href="#c6" data-lock="jump"><em>06</em>Ship</a></li>
+      <li><a href="#c7" data-lock="jump"><em>07</em>Decisions</a></li>
+      <li><a href="#c8" data-lock="jump"><em>08</em>Reflection</a></li>
+    </ol>
+  </nav>
+</header>
 
-  <header class="hero"><div class="wrap">
-    <div class="kicker">Case study <b>[ 04.1 ]</b> · the full story</div>
-    <div class="num-big">04.1</div>
-    <h1 data-rise data-rise-total="600" class="tw-pending">A party game I designed three times, and what a <span class="o">room of strangers</span> taught me</h1>
-    <p class="summary"><strong>Sonarchy</strong> is a music party game for one speaker and a room full of phones.<span class="sum-more"> Someone sets a category, everyone finds a song that fits it, the songs play one by one, the room races to name each track, then rates how well it fit, out of ten, with a name on every score.</span> I designed it screens first. I rebuilt it system first. Then I watched twenty-four strangers play it in a Dublin bar and redesigned it a third time. This is <strong>v3</strong>, and how it got here.</p>
-    <dl class="meta">
-      <div><dt>Studio</dt><dd><a href="https://treblegames.ie" style="color:inherit">Treble Games</a></dd></div>
+<main id="top">
+<article id="article" tabindex="-1">
+  <div class="hero">
+    <p class="kick"><em>03</em>Case study</p>
+    <h1 class="title tbj long"><span><b>A party game I designed three times, and what a <i>room of strangers</i> taught me</b></span><span class="tb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h1>
+    <div class="hgrid">
+      <div class="rv in"><p class="lede sm"><strong>Sonarchy</strong> is a music party game for one speaker and a room full of phones.<span class="sum-more"> Someone sets a category, everyone finds a song that fits it, the songs play one by one, the room races to name each track, then rates how well it fit, out of ten, with a name on every score.</span> I designed it screens first. I rebuilt it system first. Then I watched twenty-four people, most of them strangers, play it in a Dublin bar and redesigned it a third time. This is <strong>v3</strong>, and how it got here.</p></div>
+      <dl class="meta rv in" style="--i:2">
+      <div><dt>Studio</dt><dd><a href="https://treblegames.ie" style="color:inherit" data-lock="open">Treble Games</a></dd></div>
       <div><dt>Year</dt><dd>2025 to now</dd></div>
-      <div><dt>Status</dt><dd><a href="https://sonarchy.com" style="color:inherit">Live · App Store &amp; web ↗</a></dd></div>
+      <div><dt>Status</dt><dd><a href="https://sonarchy.com" style="color:inherit" data-lock="open">Live · App Store &amp; web ↗</a></dd></div>
       <div><dt>Type</dt><dd>Mobile game · Multiplayer</dd></div>
       <div><dt>Role</dt><dd>Founder · Designer · Developer</dd></div>
-    </dl>
-    <div class="spine" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="stage coverstage">
-      <div class="devrow">
-        <figure class="dev"><div class="shot"><img width="780" height="1688" src="assets/v3/c1-home-host.webp" alt="Sonarchy v3 home screen: wordmark, Casey, New game and Join game"></div><figcaption>Home</figcaption></figure>
-        <figure class="dev"><div class="shot"><img width="780" height="1688" src="assets/v3/cx4-guess-feed.webp" alt="Guess screen with a 25 second clock and a live feed of who is guessing"></div><figcaption>Guess · live feed</figcaption></figure>
-        <figure class="dev"><div class="shot"><img width="780" height="1688" src="assets/v3/s20-rate-reveal-guest.webp" alt="Song score 28, with every rater named"></div><figcaption>Scores, with names</figcaption></figure>
-        <figure class="dev"><div class="shot"><img width="780" height="1688" src="assets/v3/e1-podium-host.webp" alt="Endgame podium: James wins with 27 points"></div><figcaption>Podium</figcaption></figure>
-      </div>
+      </dl>
     </div>
-  </div></header>
+    <div class="spine" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <figure class="fig"><div class="plate wide bare"><div class="devrow">
+        <figure class="dev"><div class="dshot"><img width="780" height="1688" src="assets/v3/c1-home-host.webp" alt="Sonarchy v3 home screen: wordmark, Casey, New game and Join game"></div><figcaption>Home</figcaption></figure>
+        <figure class="dev"><div class="dshot"><img width="780" height="1688" src="assets/v3/cx4-guess-feed.webp" alt="Guess screen with a 25 second clock and a live feed of who is guessing"></div><figcaption>Guess · live feed</figcaption></figure>
+        <figure class="dev"><div class="dshot"><img width="780" height="1688" src="assets/v3/s20-rate-reveal-guest.webp" alt="Song score 28, with every rater named"></div><figcaption>Scores, with names</figcaption></figure>
+        <figure class="dev"><div class="dshot"><img width="780" height="1688" src="assets/v3/e1-podium-host.webp" alt="Endgame podium: James wins with 27 points"></div><figcaption>Podium</figcaption></figure>
+      </div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 01</em></figcaption></figure>
+  </div>
 
-  <div class="wrap"><div class="doc">
-    <aside class="rail"><nav>
-      <div class="rh">Sections</div>
-      <ol>
-        <li><a href="#c1"><span class="mono">01</span> Origin</a></li>
-        <li><a href="#c2"><span class="mono">02</span> v1 &amp; v2</a></li>
-        <li><a href="#c3"><span class="mono">03</span> The night</a></li>
-        <li><a href="#c4"><span class="mono">04</span> Direction</a></li>
-        <li><a href="#c5"><span class="mono">05</span> The round</a></li>
-        <li><a href="#c6"><span class="mono">06</span> Ship</a></li>
-        <li><a href="#c7"><span class="mono">07</span> Decisions</a></li>
-        <li><a href="#c8"><span class="mono">08</span> Reflection</a></li>
-      </ol>
-    </nav></aside>
-
-    <main>
-      <!-- 01 ─────────────────────────────────────────────── -->
-      <section class="chapter" id="c1">
-        <div class="chx"><span class="n">01</span><span class="l">Origin</span><span class="r"></span></div>
-        <h2>It started around a table</h2>
-        <div class="prose">
-          <p>Sonarchy began as a family game. Drinks, food, a Bluetooth speaker outside, everyone digging through their phones. Someone would call a category, <em>love songs</em>, <em>songs to cry to</em>, <em>songs that should never have been hits</em>, and we'd take turns playing our picks. Then the argument.</p>
-          <p>The fun was never the music. It was the gaps. My parents' love songs were never going to match the grandkids' picks, and the cheesy ones landed differently depending on who was at the table. Three generations, one speaker, and a running dispute about taste. When I did an AI course at TU Dublin in October 2025 and started building apps, that was the obvious thing to make real. It took three goes.</p>
-        </div>
-        <div class="pull">
-          <span class="k">The premise</span>
-          <p>One phone plays the music. Everyone else picks, guesses and rates from their own phone. The kitchen table, with timers and a scoreboard.</p>
-        </div>
-        <ol class="tl" aria-label="Sonarchy versions, 2025 to 2026">
-          <li><span class="d">Oct 2025</span><h4>v1 · screens first</h4><p>Designed in Figma, built, played by family. The core worked, the build didn't.</p></li>
-          <li><span class="d">May 2026</span><h4>v2 · system first</h4><p>Code binned. Three weeks of specs, then a clean rebuild.</p></li>
-          <li><span class="d">Autumn 2026</span><h4>v2 ships</h4><p>App Store and the web, so any phone can join with a code.</p></li>
-          <li class="on"><span class="d">15 Oct 2026</span><h4>The night</h4><p>First public playtest. Twenty-four strangers, eleven games.</p></li>
-          <li class="on"><span class="d">6 Nov 2026</span><h4>v3 · room first</h4><p>Full redesign, flipped live on the web and iOS on the same day.</p></li>
+  <section class="s" id="c1">
+    <p class="kick"><em>01</em>Origin</p>
+    <h2 class="rv">It started around a table</h2>
+    <div class="body rv"><p>Sonarchy began as a family game. Drinks, food, a Bluetooth speaker outside, everyone digging through their phones. Someone would call a category, <em>love songs</em>, <em>songs to cry to</em>, <em>songs that should never have been hits</em>, and we'd take turns playing our picks. Then the argument.</p>
+          <p>The fun was never the music. It was the gaps. My parents' love songs were never going to match the grandkids' picks, and the cheesy ones landed differently depending on who was at the table. Three generations, one speaker, and a running dispute about taste. When I did an AI course at TU Dublin in October 2025 and started building apps, that was the obvious thing to make real. It took three goes.</p></div>
+    <div class="call"><span class="cb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>The premise</small><p>One phone plays the music. Everyone else picks, guesses and rates from their own phone. The kitchen table, with timers and a scoreboard.</p></div>
+    <ol class="tl" aria-label="Sonarchy versions, 2025 to 2026">
+          <li><span class="d">Oct 2025</span><h3>v1 · screens first</h3><p>Designed in Figma, built, played by family, before Treble Games was founded in 2026. The core worked, the build didn't.</p></li>
+          <li><span class="d">May 2026</span><h3>v2 · system first</h3><p>Code binned. Three weeks of specs, then a clean rebuild.</p></li>
+          <li><span class="d">Autumn 2026</span><h3>v2 ships</h3><p>App Store and the web, so any phone can join with a code.</p></li>
+          <li class="on"><span class="d">15 Oct 2026</span><h3>The night</h3><p>First public playtest. Twenty-four players, most of them strangers, eleven games.</p></li>
+          <li class="on"><span class="d">6 Nov 2026</span><h3>v3 · room first</h3><p>Full redesign, flipped live on the web and iOS on the same day.</p></li>
         </ol>
-      </section>
+  </section>
 
-      <!-- 02 ─────────────────────────────────────────────── -->
-      <section class="chapter" id="c2">
-        <div class="chx"><span class="n">02</span><span class="l">v1 &amp; v2</span><span class="r"></span></div>
-        <h2>Twice before: screens first, then the system</h2>
-        <div class="prose">
-          <p>v1 was designed the way a designer designs: screen by screen in Figma, then built. The first family test broke three assumptions in twenty minutes. Showing the video pulled everyone's eyes off each other. The guessing, the best bit of the table version, had quietly disappeared. And ranking songs by dragging them onto a leaderboard was precise, fiddly, and nobody enjoyed it. None of that was visual. It was a system I had never written down.</p>
-          <p>So for v2 I kept the idea, threw away every line of code, and wrote for three weeks before opening an editor: a product spec, a technical spec, scoring rules, what happens when a song won't play. The most useful thing in those documents was an order. One phone is the <strong>jukebox, the screen, the referee and the source of truth</strong>, and half its limits aren't mine to change, so I ranked them and let the ranking settle every later argument. The drag became a 1 to 10 slider, the guess came back, and the score reveal became an attributed moment: you see exactly who gave you a four.</p>
-        </div>
-        <div class="order">
-          <div><span class="top">01</span><h3>YouTube's rules</h3><p>Breaking them ends the product, not a feature. Search and playback live inside the terms.</p></div>
-          <div><span class="top">02</span><h3>Audio physics</h3><p>The host phone is the speaker source. No mechanic survives half a second of Bluetooth lag.</p></div>
-          <div><span class="top">03</span><h3>Fairness</h3><p>The host's phone shows the title, so the host never guesses. It's the one I control, so it bends to fit.</p></div>
-        </div>
-        <div class="prose" style="margin-top:clamp(1.6rem,3.5vw,2.4rem)">
-          <p>v2 shipped to the App Store and the web, passed every check I could write, and played well with friends and family. Which is exactly when you need people who don't know you.</p>
-        </div>
-      </section>
+  <section class="s" id="c2">
+    <p class="kick"><em>02</em>v1 &amp; v2</p>
+    <h2 class="rv">Twice before: screens first, then the system</h2>
+    <div class="body rv"><p>v1 was designed the way a designer designs: screen by screen in Figma, then built. The first family test broke three assumptions in twenty minutes. Showing the video pulled everyone's eyes off each other. The guessing, the best bit of the table version, had disappeared. And ranking songs by dragging them onto a leaderboard was precise, fiddly, and nobody enjoyed it. None of that was visual. It was a system I had never written down.</p>
+          <p>So for v2 I kept the idea, threw away every line of code, and wrote for three weeks before opening an editor: a product spec, a technical spec, scoring rules, what happens when a song won't play. The most useful thing in those documents was an order. One phone is the <strong>jukebox, the screen, the referee and the source of truth</strong>, and half its limits aren't mine to change, so I ranked them and let the ranking settle every later argument. The drag became a 1 to 10 slider, the guess came back, and the score reveal became an attributed moment: you see exactly who gave you a four.</p></div>
+    <ol class="pts four">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>YouTube's rules</h3><p>Breaking them ends the product, not a feature. Search and playback live inside the terms.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>Audio physics</h3><p>The host phone is the speaker source. No mechanic survives half a second of Bluetooth lag.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>Fairness</h3><p>The host's phone shows the title, so the host never guesses. It's the one I control, so it bends to fit.</p></div></li>
+    </ol>
+    <div class="body rv"><p>v2 shipped to the App Store and the web, passed every check I could write, and played well with friends and family. That is when you need people who don't know you.</p></div>
+  </section>
 
-      <!-- 03 ─────────────────────────────────────────────── -->
-      <section class="chapter" id="c3">
-        <div class="chx"><span class="n">03</span><span class="l">The night</span><span class="r"></span></div>
-        <h2>Twenty-four strangers, eleven games, <span class="o">one bar</span></h2>
-        <div class="prose">
-          <p>On 15 October 2026 I ran the first public playtest: a Solo Meets Social night with Yinyang Events, at the Chelsea Drugstore on George's Street. I printed host sheets so any table could run a game without me, feedback cards so people could be honest without saying it to my face, and set myself one rule: <strong>don't explain the game unless someone is genuinely stuck.</strong> Every question is a design problem I haven't solved yet.</p>
-          <p>The game held. Twenty-four people played eleven games across the tables. The round timers ran on time, every phone's clock agreed, and the argument about taste that started at the kitchen table started again, this time between strangers.</p>
-        </div>
-
-        <div class="photos">
-          <figure class="wide"><div class="ph-img"><img width="1170" height="658" src="assets/night/tables-wide.jpg" alt="The Chelsea Drugstore, every table playing" loading="lazy"></div><figcaption>The bar, mid-game. Every table running its own room.</figcaption></figure>
+  <section class="s" id="c3">
+    <p class="kick"><em>03</em>The night</p>
+    <h2 class="rv">Twenty-four players, eleven games, <span class="o">one bar</span></h2>
+    <div class="body rv"><p>On 15 October 2026 I ran the first public playtest: a social night run by an events organiser, in a bar. I printed host sheets so any table could run a game without me, feedback cards so people could be honest without saying it to my face, and set myself one rule: <strong>don't explain the game unless someone is stuck.</strong> Every question is a design problem I haven't solved yet.</p>
+          <p>The game held. Twenty-four people played eleven games across the tables. The round timers ran on time, every phone's clock agreed, and the argument about taste that started at the kitchen table started again, this time between strangers.</p></div>
+    <figure class="fig"><div class="plate wide bare"><div class="photos"><figure class="wide"><div class="ph-img"><img width="1170" height="658" src="assets/night/tables-wide.jpg" alt="The bar, every table playing" loading="lazy"></div><figcaption>The bar, mid-game. Every table running its own room.</figcaption></figure>
           <figure><div class="ph-img"><img width="1000" height="1333" src="assets/night/briefing.jpg" alt="Two hosts in Sonarchy t-shirts briefing the room, a how-to-play sheet on the table" loading="lazy"></div><figcaption>Thirty seconds of briefing, then hands off.</figcaption></figure>
           <figure><div class="ph-img"><img width="1000" height="1333" src="assets/night/phone-speaker.jpg" alt="A player holding a phone beside a portable speaker on a candlelit table" loading="lazy"></div><figcaption>The whole kit: one phone, one speaker.</figcaption></figure>
-          <figure><div class="ph-img"><img width="1000" height="1333" src="assets/night/laughing.jpg" alt="Two players laughing at a table with a how-to-play sheet" loading="lazy"></div><figcaption>The reveal doing its job.</figcaption></figure>
-        </div>
-
-        <div class="prose" style="margin-top:clamp(1.8rem,4vw,2.6rem)">
-          <p>Then, about an hour in, song search stopped. For everyone, at once. YouTube's Data API has a second, separate cap that only counts searches: <strong>100 a day</strong>. I'd been approved for a large daily budget of API units and was nowhere near it. The 100-search cap was the limit nobody had read, me included. Every game still running ended within minutes.</p>
-        </div>
-
-        <div class="viz">
-          <div class="vh">Searches per day: the cap vs what a night needs</div>
+          <figure><div class="ph-img"><img width="1000" height="1333" src="assets/night/laughing.jpg" alt="Two players laughing at a table with a how-to-play sheet" loading="lazy"></div><figcaption>The reveal doing its job.</figcaption></figure></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 02</em></figcaption></figure>
+    <div class="body rv"><p>Then, about 20 minutes in, song search stopped. For everyone, at once. YouTube's Data API has a second, separate cap that only counts searches: <strong>100 a day</strong>. I'd been approved for a large daily budget of API units and was nowhere near it. The 100-search cap was the limit nobody had read, me included. Every game still running ended within minutes.</p></div>
+    <figure class="fig"><div class="plate wide bare"><div class="viz"><div class="vh">Searches per day: the cap vs what a night needs</div>
           <div class="bars">
             <div class="bar-row qrow"><span class="bl">Daily search cap on the night</span><span class="bar-track"><span class="bar-fill hot" style="width:5%"></span></span><span class="bv">100</span></div>
-            <div class="bar-row qrow"><span class="bl">A 24-person, four-round night needs up to</span><span class="bar-track"><span class="bar-fill" style="width:10.5%"></span></span><span class="bv">210</span></div>
+            <div class="bar-row qrow"><span class="bl">A 24-person, four-round night needs about</span><span class="bar-track"><span class="bar-fill" style="width:8.15%"></span></span><span class="bv">163</span></div>
             <div class="bar-row qrow"><span class="bl">Cap requested from Google</span><span class="bar-track"><span class="bar-fill ghost" style="width:100%"></span></span><span class="bv">2,000</span></div>
           </div>
-          <p class="note">Measured on the night: <strong>1.7 searches per player per game</strong>, around 40 an hour at peak. The cap ran out about an hour in. That night every game was exported and the need measured. The next morning a quota increase went to Google. No venue nights until it lands.</p>
-        </div>
-
-        <div class="nums">
-          <div><div class="v">24</div><div class="c">players, most of them strangers to the game and to each other</div></div>
-          <div><div class="v">11</div><div class="c">games in one evening, on phones I'd never seen</div></div>
-          <div><div class="v">0</div><div class="c">clock drift or late timers across the night</div></div>
-          <div><div class="v hot">100</div><div class="c">searches a day: the limit that ended the night</div></div>
-        </div>
-
-        <div class="pull">
-          <span class="k">What the room showed me</span>
-          <p>The system held. The waiting didn't. Between your turns, the game gave you nothing to watch.</p>
-        </div>
-        <div class="prose">
-          <p>The organiser had asked for it before the night: shorter games, around six players, more turns, less waiting around. Earlier rehearsals had said the same thing more quietly: interest faded across a full game. On the night it was plain. When it wasn't your song, your guess or your rating, your phone was a waiting room, and phones are very good at offering somewhere else to be.</p>
-          <p>The v3 brief came out of that. Make the waiting part of the show. Make every screen readable from across a table, in bad light, at a glance. Give bigger groups a way to play together instead of queueing. And give the people who don't win something better than a list.</p>
-        </div>
-
-        <div class="photos" style="margin-top:clamp(1.4rem,3vw,2rem)">
-          <figure><div class="ph-img"><img width="1000" height="1333" src="assets/night/reaction.jpg" alt="A player clapping as scores come in" loading="lazy"></div><figcaption>A good score lands.</figcaption></figure>
+          <p class="note">Measured on the night: <strong>1.7 searches per player per game</strong>, around 40 a game. A four-round night for 24 works out at 24 × 1.7 × 4 = 163. The cap ran out about 20 minutes in. That night I exported every game and measured the need. The next morning I sent Google a quota increase request. No venue nights until it lands.</p></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 03</em></figcaption></figure>
+    <div class="glance">
+      <ul class="fw">
+        <li class="rv" style="--i:0"><b>24</b>players, most of them strangers to the game and to each other</li>
+        <li class="rv" style="--i:1"><b>11</b>games in one evening, on phones I'd never seen</li>
+        <li class="rv" style="--i:2"><b>0</b>clock drift or late timers across the night</li>
+        <li class="rv" style="--i:3"><b class="hot">100</b>searches a day: the limit that ended the night</li>
+      </ul>
+    </div>
+    <div class="call"><span class="cb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>What the room showed me</small><p>The system held. The waiting didn't. Between your turns, the game gave you nothing to watch.</p></div>
+    <div class="body rv"><p>The organiser had asked for it before the night: shorter games, around six players, more turns, less waiting around. Earlier rehearsals had said the same thing more quietly: interest faded across a full game. On the night it was plain. When it wasn't your song, your guess or your rating, your phone was a waiting room, and phones are very good at offering somewhere else to be.</p>
+          <p>The v3 brief came out of that. Make the waiting part of the show. Make every screen readable from across a table, in bad light, at a glance. Give bigger groups a way to play together instead of queueing. And give the people who don't win something better than a list.</p></div>
+    <figure class="fig"><div class="plate wide bare"><div class="photos"><figure><div class="ph-img"><img width="1000" height="1333" src="assets/night/reaction.jpg" alt="A player clapping as scores come in" loading="lazy"></div><figcaption>A good score lands.</figcaption></figure>
           <figure><div class="ph-img"><img width="1000" height="1333" src="assets/night/pair.jpg" alt="Two players at a table, one checking his phone" loading="lazy"></div><figcaption>One table, mid-round.</figcaption></figure>
-          <figure><div class="ph-img"><img width="1000" height="1333" src="assets/night/host-phone.jpg" alt="A host in a Sonarchy t-shirt holding up a phone to the room" loading="lazy"></div><figcaption>Watching, not explaining.</figcaption></figure>
-        </div>
-      </section>
+          <figure><div class="ph-img"><img width="1000" height="1333" src="assets/night/host-phone.jpg" alt="A host in a Sonarchy t-shirt holding up a phone to the room" loading="lazy"></div><figcaption>Watching, not explaining.</figcaption></figure></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 04</em></figcaption></figure>
+  </section>
 
-      <!-- 04 ─────────────────────────────────────────────── -->
-      <section class="chapter" id="c4">
-        <div class="chx"><span class="n">04</span><span class="l">Direction</span><span class="r"></span></div>
-        <h2>Three directions, one <span class="o">broadcast</span></h2>
-        <div class="prose">
-          <p>I explored three full directions: <strong>A</strong>, the existing look calmed down; <strong>B</strong>, a sticker book; and <strong>C</strong>, a broadcast. Each was drawn across the same set of real screens rather than a moodboard, so they could be compared like for like on the screens that matter most.</p>
-          <p>C won because it reads from across a table. A black field. A seven-bar colour spine taken from the SMPTE test bars the brand already used. Display type in Syncopate caps, numbers in Space Mono, square corners everywhere. Casey and Walker stay, but they present from the corner instead of decorating every surface. And colour stops being decoration: each one means one thing.</p>
-        </div>
-        <div class="board" aria-label="Direction C design tokens">
+  <section class="s" id="c4">
+    <p class="kick"><em>04</em>Direction</p>
+    <h2 class="rv">Three directions, one <span class="o">broadcast</span></h2>
+    <div class="body rv"><p>I explored three full directions: <strong>A</strong>, the existing look calmed down; <strong>B</strong>, a sticker book; and <strong>C</strong>, a broadcast. Each was drawn across the same set of real screens rather than a moodboard, so they could be compared like for like on the screens that matter most.</p>
+          <p>C won because it reads from across a table. A black field. A seven-bar colour spine taken from the SMPTE test bars the brand already used. Display type in Syncopate caps, numbers in Space Mono, square corners everywhere. Casey and Walker stay, but they present from the corner instead of decorating every surface. Each colour means one thing.</p></div>
+    <figure class="fig"><div class="plate wide bare"><div class="board" aria-label="Direction C design tokens">
           <div class="bars7">
             <div style="background:#ffffff"><span>#FFFFFF</span></div>
             <div style="background:#f5f04a"><span>#F5F04A</span></div>
@@ -356,76 +302,58 @@
               </ul>
             </div>
           </div>
-        </div>
-        <div class="prose" style="margin-top:clamp(1.8rem,4vw,2.6rem)">
-          <p>My first build of C was a theme pass: new colours and type on the old components. It was quick, it was cheap, and I rejected it on sight. It was <strong>the old app in new paint</strong>. The layouts were still v2's answers to v2's problems. So every screen was rebuilt from a small kit of parts (spine, label, headline, number, button, tag, a character that knows which way to face) and checked side by side against its Figma frame at phone width before I signed it off.</p>
-        </div>
-        <div class="ba">
-          <div class="pair">
-            <h4>Rating</h4>
-            <figure class="old"><div class="tag">v2</div><div class="shot"><img width="786" height="1704" src="assets/shots/rating.png" alt="v2 rating screen" loading="lazy"></div></figure>
-            <figure><div class="tag new">v3</div><div class="shot"><img width="780" height="1688" src="assets/v3/c7-rate.webp" alt="v3 rate screen" loading="lazy"></div></figure>
+        </div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 05</em></figcaption></figure>
+    <div class="body rv"><p>My first build of C was a theme pass: new colours and type on the old components. It was quick, it was cheap, and I rejected it on sight. It was <strong>the old app in new paint</strong>. The layouts were still v2's answers to v2's problems. So every screen was rebuilt from a small kit of parts (spine, label, headline, number, button, tag, a character that knows which way to face) and checked side by side against its Figma frame at phone width before I signed it off.</p></div>
+    <figure class="fig"><div class="plate wide bare"><div class="ba"><div class="pair">
+            <h3>Rating</h3>
+            <figure class="old"><div class="tag">v2</div><div class="dshot"><img width="786" height="1704" src="assets/shots/rating.png" alt="v2 rating screen" loading="lazy"></div></figure>
+            <figure><div class="tag new">v3</div><div class="dshot"><img width="780" height="1688" src="assets/v3/c7-rate.webp" alt="v3 rate screen" loading="lazy"></div></figure>
             <p>One question, one big number, one slider from awful to banger. The clock is yellow because it's yours.</p>
           </div>
           <div class="pair">
-            <h4>Standings</h4>
-            <figure class="old"><div class="tag">v2</div><div class="shot"><img width="786" height="1704" src="assets/shots/leaderboard.png" alt="v2 finish-line standings" loading="lazy"></div></figure>
-            <figure><div class="tag new">v3</div><div class="shot"><img width="780" height="1688" src="assets/v3/r1-race-solo.webp" alt="v3 round break as a race track" loading="lazy"></div></figure>
+            <h3>Standings</h3>
+            <figure class="old"><div class="tag">v2</div><div class="dshot"><img width="786" height="1704" src="assets/shots/leaderboard.png" alt="v2 finish-line standings" loading="lazy"></div></figure>
+            <figure><div class="tag new">v3</div><div class="dshot"><img width="780" height="1688" src="assets/v3/r1-race-solo.webp" alt="v3 round break as a race track" loading="lazy"></div></figure>
             <p>The round break became a race: everyone on a track, gaps you can read at a glance, and who leads by how much.</p>
-          </div>
-        </div>
-      </section>
+          </div></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 06</em></figcaption></figure>
+  </section>
 
-      <!-- 05 ─────────────────────────────────────────────── -->
-      <section class="chapter" id="c5">
-        <div class="chx"><span class="n">05</span><span class="l">The round</span><span class="r"></span></div>
-        <h2>Six beats. One round.</h2>
-        <div class="prose">
-          <p>v3 explains itself in one page instead of a stepped tutorial, and that page became the spine of the design. Six beats, each with one job, each readable in a glance.</p>
-        </div>
-        <div class="beats">
-          <figure><div class="bn"><span>01</span><b>One room</b></div><div class="shot"><img width="780" height="1688" src="assets/v3/c3-lobby.webp" alt="Lobby with a big room code, QR and players" loading="lazy"></div><figcaption>One speaker. Everyone else joins on their own phone with a code.</figcaption></figure>
-          <figure><div class="bn"><span>02</span><b>One brief</b></div><div class="shot"><img width="780" height="1688" src="assets/v3/cx1-category.webp" alt="Name the category: Songs for a road trip" loading="lazy"></div><figcaption>One player sets the category. Type it, or open the presets.</figcaption></figure>
-          <figure><div class="bn"><span>03</span><b>Dig deep</b></div><div class="shot"><img width="780" height="1688" src="assets/v3/s13-waiting-2.webp" alt="Waiting on 2: a checklist of who has picked" loading="lazy"></div><figcaption>Everybody finds a song that fits. You can see who's still digging.</figcaption></figure>
-          <figure><div class="bn"><span>04</span><b>Name it</b></div><div class="shot"><img width="780" height="1688" src="assets/v3/cx5-mary-got-it.webp" alt="Mary got it: the first correct guess, shown to everyone" loading="lazy"></div><figcaption>One pick plays. Race to name it. When someone does, everyone sees.</figcaption></figure>
-          <figure><div class="bn"><span>05</span><b>One to ten</b></div><div class="shot"><img width="780" height="1688" src="assets/v3/c7-rate.webp" alt="Rate how well the song fit the brief" loading="lazy"></div><figcaption>Score how well it answered the brief, not whether you like it.</figcaption></figure>
-          <figure><div class="bn"><span>06</span><b>No hiding</b></div><div class="shot"><img width="780" height="1688" src="assets/v3/s20-rate-reveal-guest.webp" alt="Song score 28, with each rater named" loading="lazy"></div><figcaption>Every rating, with a name on it.</figcaption></figure>
-        </div>
+  <section class="s" id="c5">
+    <p class="kick"><em>05</em>The round</p>
+    <h2 class="rv">One round in six beats</h2>
+    <div class="body rv"><p>v3 explains itself in one page instead of a stepped tutorial, and that page became the spine of the design. Six beats, each with one job, each readable in a glance.</p></div>
+    <figure class="fig"><div class="plate wide bare"><div class="beats"><figure><div class="bn"><span>01</span><b>One room</b></div><div class="dshot"><img width="780" height="1688" src="assets/v3/c3-lobby.webp" alt="Lobby with a big room code, QR and players" loading="lazy"></div><figcaption>One speaker. Everyone else joins on their own phone with a code.</figcaption></figure>
+          <figure><div class="bn"><span>02</span><b>One brief</b></div><div class="dshot"><img width="780" height="1688" src="assets/v3/cx1-category.webp" alt="Name the category: Songs for a road trip" loading="lazy"></div><figcaption>One player sets the category. Type it, or open the presets.</figcaption></figure>
+          <figure><div class="bn"><span>03</span><b>Dig deep</b></div><div class="dshot"><img width="780" height="1688" src="assets/v3/s13-waiting-2.webp" alt="Waiting on 2: a checklist of who has picked" loading="lazy"></div><figcaption>Everybody finds a song that fits. You can see who's still digging.</figcaption></figure>
+          <figure><div class="bn"><span>04</span><b>Name it</b></div><div class="dshot"><img width="780" height="1688" src="assets/v3/cx5-mary-got-it.webp" alt="Mary got it: the first correct guess, shown to everyone" loading="lazy"></div><figcaption>One pick plays. Race to name it. When someone does, everyone sees.</figcaption></figure>
+          <figure><div class="bn"><span>05</span><b>One to ten</b></div><div class="dshot"><img width="780" height="1688" src="assets/v3/c7-rate.webp" alt="Rate how well the song fit the brief" loading="lazy"></div><figcaption>Score how well it answered the brief, not whether you like it.</figcaption></figure>
+          <figure><div class="bn"><span>06</span><b>No hiding</b></div><div class="dshot"><img width="780" height="1688" src="assets/v3/s20-rate-reveal-guest.webp" alt="Song score 28, with each rater named" loading="lazy"></div><figcaption>Every rating, with a name on it.</figcaption></figure></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 07</em></figcaption></figure>
+    <ol class="pts four">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>The waiting is the show</h3><p>While a song plays, every phone shows a live feed: who's guessing, who's in, who's not yet. The first correct guess is announced to the whole room.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>A blank box, with help</h3><p>The category is typed, with a presets sheet and SURPRISE ME for when your mind goes blank. More creative, and faster than scrolling a list.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>Less dead air</h3><p>The host can jump 20 seconds past a long intro, and add 30 seconds once the guessing closes. Short rooms, more turns.</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><h3>Losing gets a moment</h3><p>A podium for the top three, and a "you placed 2nd" beat on every other phone, so finishing fourth still ends on your own screen.</p></div></li>
+      <li class="rv" style="--i:4"><em>05</em><div><h3>Ties get a face-off</h3><p>Sudden death: a random category drawn in three seconds, one song each, and everyone rates.</p></div></li>
+      <li class="rv" style="--i:5"><em>06</em><div><h3>Teams for big tables</h3><p>The game deals teams, one captain picks the team's song each round, and scoring is team totals plus one MVP line.</p></div></li>
+    </ol>
+    <figure class="fig"><div class="plate wide bare"><div class="embed-head"><span>New in v3 · team mode, sudden death, the endgame</span></div><div class="shotgrid">
+            <figure><div class="dshot"><img width="780" height="1688" src="assets/v3/tm05-host-lobby-teams.webp" alt="Host lobby with dealt teams" loading="lazy"></div><figcaption>Teams, dealt as they join</figcaption></figure>
+            <figure><div class="dshot"><img width="780" height="1688" src="assets/v3/tm11-captain-picks.webp" alt="You are captain: pick the team song" loading="lazy"></div><figcaption>The captain picks</figcaption></figure>
+            <figure><div class="dshot"><img width="780" height="1688" src="assets/v3/s10-sudden-announce.webp" alt="Sudden death: two players tied on 48" loading="lazy"></div><figcaption>Sudden death</figcaption></figure>
+            <figure><div class="dshot"><img width="780" height="1688" src="assets/v3/p1-you-placed.webp" alt="You placed 2nd, 9 behind James" loading="lazy"></div><figcaption>You placed 2nd</figcaption></figure>
+          </div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 08</em></figcaption></figure>
+  </section>
 
-        <div class="changes">
-          <div class="listing">
-            <div class="li"><span class="n">01</span><div><h4>The waiting is the show</h4><p>While a song plays, every phone shows a live feed: who's guessing, who's in, who's not yet. The first correct guess is announced to the whole room, not just the winner.</p></div></div>
-            <div class="li"><span class="n">02</span><div><h4>A blank box, with help</h4><p>The category is typed, with a presets sheet and SURPRISE ME for when your mind goes blank. More creative, and faster than scrolling a list.</p></div></div>
-            <div class="li"><span class="n">03</span><div><h4>Less dead air</h4><p>The host can jump 20 seconds past a long intro, and add 30 seconds once the guessing closes. Short rooms, more turns.</p></div></div>
-          </div>
-          <div class="listing">
-            <div class="li"><span class="n">04</span><div><h4>Losing gets a moment</h4><p>A podium for the top three, and a "you placed 2nd" beat on every other phone, so finishing fourth still ends on your own screen.</p></div></div>
-            <div class="li"><span class="n">05</span><div><h4>Ties get a face-off</h4><p>Sudden death: a random category drawn in three seconds, one song each, and everyone rates.</p></div></div>
-            <div class="li"><span class="n">06</span><div><h4>Teams for big tables</h4><p>The game deals teams, one captain picks the team's song each round, and scoring is team totals plus one MVP line.</p></div></div>
-          </div>
-        </div>
-
-        <div class="stage" style="margin-top:clamp(1.8rem,4vw,2.6rem)">
-          <div class="sh">New in v3 · team mode, sudden death, the endgame</div>
-          <div class="shotgrid">
-            <figure><div class="shot"><img width="780" height="1688" src="assets/v3/tm05-host-lobby-teams.webp" alt="Host lobby with dealt teams" loading="lazy"></div><figcaption>Teams, dealt as they join</figcaption></figure>
-            <figure><div class="shot"><img width="780" height="1688" src="assets/v3/tm11-captain-picks.webp" alt="You are captain: pick the team song" loading="lazy"></div><figcaption>The captain picks</figcaption></figure>
-            <figure><div class="shot"><img width="780" height="1688" src="assets/v3/s10-sudden-announce.webp" alt="Sudden death: two players tied on 48" loading="lazy"></div><figcaption>Sudden death</figcaption></figure>
-            <figure><div class="shot"><img width="780" height="1688" src="assets/v3/p1-you-placed.webp" alt="You placed 2nd, 9 behind James" loading="lazy"></div><figcaption>You placed 2nd</figcaption></figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- 06 ─────────────────────────────────────────────── -->
-      <section class="chapter" id="c6">
-        <div class="chx"><span class="n">06</span><span class="l">Ship</span><span class="r"></span></div>
-        <h2>Built in the dark, flipped in one afternoon</h2>
-        <div class="prose">
-          <p>A redesign this size can't ship as one big bang to a live game, so it didn't ship at all until it was finished. Every v3 screen went onto the main branch behind a switch that only staging and the test rig could see. Live players saw nothing change for three weeks, while bug fixes kept going straight to them. The rig ran every check against <strong>both</strong> designs, so v3 couldn't break v2 and neither could quietly drift.</p>
-          <p>On 6 November I checked nobody was mid-game, pushed, and production was serving v3 28 seconds later. The iOS release went out the same day. For seven days, adding <code>?ui=current</code> to the address brought back the old design for anyone who needed it. The rollback was rehearsed and never used.</p>
-        </div>
-        <div class="viz flip">
-          <div class="vh">How v3 shipped</div>
+  <section class="s" id="c6">
+    <p class="kick"><em>06</em>Ship</p>
+    <h2 class="rv">Built in the dark, flipped in one afternoon</h2>
+    <div class="body rv"><p>A redesign this size can't ship as one big bang to a live game, so it didn't ship at all until it was finished. Every v3 screen went onto the main branch behind a switch that only staging and the test rig could see. Live players saw nothing change for three weeks, while bug fixes kept going straight to them. The rig ran every check against <strong>both</strong> designs, so v3 couldn't break v2 and neither could drift.</p>
+          <p>On 6 November I checked nobody was mid-game, pushed, and production was serving v3 28 seconds later. The iOS release went out the same day. For seven days, adding <code>?ui=current</code> to the address brought back the old design for anyone who needed it. The rollback was rehearsed and never used.</p></div>
+    <figure class="fig"><div class="plate wide bare"><div class="viz flip"><div class="vh">How v3 shipped</div>
           <div class="flipscroll" tabindex="0">
           <svg viewBox="0 0 760 210" role="img" aria-label="Timeline: v3 built behind a switch from 16 October, flipped live on 6 November, escape hatch closed 13 November">
             <!-- axis -->
@@ -456,90 +384,66 @@
             <circle cx="700" cy="142" r="4" fill="#A8A39A"/>
           </svg>
           </div>
-          <p class="note">Then the terminal captured every screen from the release build, <strong>93 of 95</strong>, into Figma, replacing the design file's frames with what actually ships. New design work now starts from a real screen.</p>
-        </div>
-        <div class="prose" style="margin-top:clamp(1.6rem,3.5vw,2.4rem)">
-          <p>I'm open about how it was built. The design calls, product decisions and copy are mine. The code was written with Claude, argued out against specs I wrote first, and checked by a Playwright rig that now runs <strong>over 1,800 checks per browser engine</strong>. AI makes code cheap, and cheap code is a liability unless something is checking it. The rig can tell me a button exists. It can't tell me the room got bored. That's what the night out was for.</p>
-        </div>
-        <div class="stackline">
-          <span class="k">Stack</span>
-          <span class="v">React + TypeScript <i>(Vite)</i> · Supabase Realtime <i>(phase state machine, server-only writes)</i> · YouTube Data + IFrame APIs · Capacitor <i>(iOS)</i> · RevenueCat · Vercel · Playwright <i>(Chromium + WebKit, both designs)</i></span>
-        </div>
-      </section>
+          <p class="note">Then the terminal captured every screen from the release build, <strong>93 of 95</strong>, into Figma, replacing the design file's frames with what actually ships. New design work now starts from a real screen.</p></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 09</em></figcaption></figure>
+    <div class="body rv"><p>The design calls, product decisions and copy are mine. The code was written with Claude, argued out against specs I wrote first, and checked by a Playwright rig that now runs <strong>over 1,800 checks per browser engine</strong>. AI makes code cheap, and cheap code is a liability unless something is checking it. The rig can tell me a button exists. It can't tell me the room got bored. That's what the night out was for.</p></div>
+    <div class="call small"><span class="cb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>Stack</small><p>React + TypeScript <i>(Vite)</i> · Supabase Realtime <i>(phase state machine, server-only writes)</i> · YouTube Data + IFrame APIs · Capacitor <i>(iOS)</i> · RevenueCat · Vercel · Playwright <i>(Chromium + WebKit, both designs)</i></p></div>
+  </section>
 
-      <!-- 07 ─────────────────────────────────────────────── -->
-      <section class="chapter" id="c7">
-        <div class="chx"><span class="n">07</span><span class="l">Decisions</span><span class="r"></span></div>
-        <h2>The non-obvious calls</h2>
-        <div class="decisions">
-          <div class="decision"><span class="n">01</span><h3>Broadcast over sticker book</h3><p>The sticker book was more charming. The broadcast was more legible across a table in a dark bar. A party game is read at arm's length, in bad light, mid-argument.</p></div>
-          <div class="decision"><span class="n">02</span><h3>Rebuild, don't repaint</h3><p>The theme pass would have shipped in days. It also would have kept every layout decision v3 existed to undo.</p></div>
-          <div class="decision"><span class="n">03</span><h3>A captain, not a vote</h3><p>Team voting sounds fair and adds a wait to every round. One captain per round, rotating, keeps the pace and still spreads the choice.</p></div>
-          <div class="decision"><span class="n">04</span><h3>Ship dark, flip once</h3><p>No half-redesigned app in front of players. One flip, a seven-day way back, and a rollback rehearsed before it was needed.</p></div>
-        </div>
-      </section>
+  <section class="s" id="c7">
+    <p class="kick"><em>07</em>Decisions</p>
+    <h2 class="rv">The non-obvious calls</h2>
+    <ol class="pts four">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Broadcast over sticker book</h3><p>The sticker book was more charming. The broadcast was more legible across a table in a dark bar. A party game is read at arm's length, in bad light, mid-argument.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>Rebuild, don't repaint</h3><p>The theme pass would have shipped in days. It also would have kept every layout decision v3 existed to undo.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>A captain, not a vote</h3><p>Team voting sounds fair and adds a wait to every round. One captain per round, rotating, keeps the pace and still spreads the choice.</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><h3>Ship dark, flip once</h3><p>No half-redesigned app in front of players. One flip, a seven-day way back, and a rollback rehearsed before it was needed.</p></div></li>
+    </ol>
+  </section>
 
-      <!-- 08 ─────────────────────────────────────────────── -->
-      <section class="chapter" id="c8">
-        <div class="chx"><span class="n">08</span><span class="l">Reflection</span><span class="r"></span></div>
-        <h2>The room is still the product</h2>
-        <div class="prose">
-          <p>v1 taught me to plan the system before the pixels. v2 taught me the system can be right and the room can still drift. v3 is designed for whoever isn't holding the turn: the people watching, waiting, losing. That's most of the room, most of the time.</p>
-          <p>And a night out finds what a test rig can't. The rig checked every property I knew to ask for. The bar found a limit buried in someone else's quota page, and a boredom no test would ever fail on.</p>
-        </div>
-        <div class="stack" style="margin-top:clamp(1.5rem,3vw,2.5rem)">
-          <div class="listing">
-            <div class="lh">Lessons learned</div>
-            <div class="li"><span class="n">01</span><div><h4>Design the waiting, not just the turn</h4><p>In a group game most players are idle most of the time. That idle time is the experience.</p></div></div>
-            <div class="li"><span class="n">02</span><div><h4>Read every limit</h4><p>Not just the one you applied for. The cap that ended the night was on a different line of the same page.</p></div></div>
-            <div class="li"><span class="n">03</span><div><h4>Design from what ships</h4><p>Figma now holds captures of the release build. Mockups that drift from the product are how v1 happened.</p></div></div>
-          </div>
-          <div class="listing">
-            <div class="lh">What's next</div>
-            <div class="li"><span class="n">01</span><div><h4>Back in a bar</h4><p>More public nights as soon as the search quota is raised, with team mode at the bigger tables.</p></div></div>
-            <div class="li"><span class="n">02</span><div><h4>Android</h4><p>A Play Store build, so the host doesn't need an iPhone.</p></div></div>
-            <div class="li"><span class="n">03</span><div><h4>Original art and music</h4><p>Casey and Walker redrawn by an Irish illustrator, and a proper score.</p></div></div>
-          </div>
-        </div>
-
-        <div class="statline">Three versions, one night, one flip</div>
-        <div class="metrics">
-          <div class="metric"><div class="v">3</div><div class="c">Versions: screens first, system first, room first</div></div>
-          <div class="metric"><div class="v">24</div><div class="c">Players across 11 games on the first public night</div></div>
-          <div class="metric"><div class="v">93</div><div class="c">Release screens captured back into Figma after the flip</div></div>
-        </div>
-      </section>
-
-      <div class="next">
-        <a href="../3-letter-daily/3 Letter Daily Case Study.html">
-          <div><div class="eyebrow">Next project</div><div class="t">3 Letter Daily</div></div>
-          <span class="arrow">→</span>
-        </a>
-      </div>
-    </main>
-  </div></div>
-
-  <footer id="contact" class="contact">
-    <span class="creg" style="top:18px;left:18px"></span><span class="creg" style="top:18px;right:18px"></span>
-    <div class="wrap contact-in">
-      <div class="top">
-        <span class="cap">// Let's build</span>
-        <img width="46" height="46" src="assets/motifs/arrows-double.svg" alt="">
-      </div>
-      <a href="mailto:hello@roneill.me" class="email">hello@roneill.me</a>
-      <div class="clinks">
-        <a href="https://linkedin.com/in/roneillme">LinkedIn →</a>
-        <a href="../../cv.html">Download CV →</a>
-      </div>
-      <div class="crow">
-        <span class="cmark">ron</span>
-        <span>// Dublin // 2026</span>
-        <span>53.3498° N · 6.2603° W</span>
-        <span class="plus">+ + +</span>
-      </div>
+  <section class="s" id="c8">
+    <p class="kick"><em>08</em>Reflection</p>
+    <h2 class="rv">The room is still the product</h2>
+    <div class="body rv"><p>v1 taught me to plan the system before the pixels. v2 taught me the system can be right and the room can still drift. v3 is designed for whoever isn't holding the turn: the people watching, waiting, losing. That's most of the room, most of the time.</p>
+          <p>And a night out finds what a test rig can't. The rig checked every property I knew to ask for. The bar found a limit buried in someone else's quota page, and a boredom no test would ever fail on.</p></div>
+    <div class="lists">
+    <div><p class="lab quiet">Lessons</p>
+    <ol class="pts">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Design the waiting, not just the turn</h3><p>In a group game most players are idle most of the time. That idle time is the experience.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>Read every limit</h3><p>Not just the one you applied for. The cap that ended the night was on a different line of the same page.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>Design from what ships</h3><p>Figma now holds captures of the release build. Mockups that drift from the product are how v1 happened.</p></div></li>
+    </ol></div>
+    <div><p class="lab quiet">What's next</p>
+    <ol class="pts">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Back in a bar</h3><p>More public nights as soon as the search quota is raised, with team mode at the bigger tables.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>Android</h3><p>A Play Store build, so the host doesn't need an iPhone.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>Original art and music</h3><p>Casey and Walker redrawn by an Irish illustrator, and a proper score.</p></div></li>
+    </ol></div>
     </div>
-  </footer>
+    <div class="glance">
+      <p class="lab quiet">Three versions, one night, one flip</p>
+      <ul class="fw">
+        <li class="rv" style="--i:0"><b>3</b>Versions: screens first, system first, room first</li>
+        <li class="rv" style="--i:1"><b>24</b>Players across 11 games on the first public night</li>
+        <li class="rv" style="--i:2"><b>93</b>Release screens captured back into Figma after the flip</li>
+      </ul>
+    </div>
+  </section>
+</article>
 
-  <script src="case.js"></script>
+<a class="next" id="next" href="../spoken-for/index.html" data-lock="open case study">
+  <p class="kick">Next project</p>
+  <div class="nrow" id="nrow"><em>04</em><span class="tbj" data-lockbox>Spoken For</span></div>
+</a>
+<section class="contact" id="contact">
+  <h2>let's build</h2>
+  <a class="mail tbj" href="mailto:hello@roneill.me" data-lock="email me">hello@roneill<i>.me</i></a>
+  <div class="links"><a href="https://linkedin.com/in/roneillme" data-lock="open">LinkedIn →</a><a href="../../cv.html" data-lock="open">Download CV →</a></div>
+</section>
+<footer><span class="tbj">ron</span><span>dublin, 2026</span><span>53.3498° N, 6.2603° W</span></footer>
+</main>
+
+<script src="../../lockon.js"></script>
+<script src="../../case-study.js"></script>
 </body>
 </html>

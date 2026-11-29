@@ -3,42 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fidelity · VM Utilisation Dashboard, roneill.me</title>
+<title>Fidelity · VM Utilisation Dashboard · Richard O'Neill</title>
+<script>
+  /* .js gates the hidden start states in case-study.css. .vt marks an arrival by view transition, so the title skips its own entrance. */
+  document.documentElement.classList.add('js');
+  addEventListener('pagereveal', function(e){ if (e.viewTransition) document.documentElement.classList.add('vt'); });
+</script>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="case.css">
-<style>
-  /* page-local: prototype embed, figures, stat line (on-system) */
-  .proto { margin: clamp(1.8rem,4vw,3rem) 0 0; }
-  .proto-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px;
-    margin-bottom: clamp(0.9rem,2vw,1.2rem); }
-  .proto-head .cap { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--track-label); color: var(--text-faint);
-    display: inline-flex; align-items: center; gap: 9px; }
-  .proto-head .cap::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
-  .proto-head a { font-family: var(--font-display); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
-    color: var(--text-muted); text-decoration: none; border-bottom: 1px solid var(--border-strong); padding-bottom: 2px;
-    transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out); }
-  .proto-head a:hover { color: var(--orange); border-color: var(--orange); }
-  .proto-frame { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-strong);
-    background: var(--bg-sunken); box-shadow: 0 16px 44px rgba(0,0,0,.5); }
-  .proto-frame iframe { width: 100%; height: 1060px; border: 0; display: block; }
-
-  @media (max-width: 700px){ .proto-frame iframe { height: 640px; } }
-  .hero-fig { margin-top: clamp(1.8rem,4vw,3rem); }
-  .fig img + img { margin-top: 12px; }
-  .narrow-only { display: none !important; }
-  @media (max-width: 700px){ .narrow-only { display: block !important; } .wide-only { display: none !important; } }
-  .changes { list-style: none; padding: 0; margin: 1.6rem 0; max-width: 62ch; border-top: 1px solid var(--border); }
-  .changes li { padding: 0.9rem 0; border-bottom: 1px solid var(--border); color: var(--text-muted); line-height: 1.5; }
-  .changes li strong { color: var(--text); font-weight: 600; display: block; }
-
-  /* in-chapter figures */
-  .fig { margin: 1.8rem 0; }
-  .fig img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-sunken); }
-  .fig figcaption { font-size: var(--fs-caption); color: var(--text-muted); margin-top: 0.7em; line-height: 1.4; max-width: 60ch; }
-
-  .statline { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--track-label);
-    color: var(--text-faint); margin: clamp(2rem,4vw,3rem) 0 1.4rem; }
-</style>
+<link rel="stylesheet" href="../../lockon.css">
+<link rel="stylesheet" href="../../case-study.css">
+<link rel="preload" href="assets/fonts/tbj-ultra-centric-extrabold.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- ── Favicons + manifest (roneill.me) ─────────────────────── -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -49,256 +23,190 @@
   <meta name="theme-color" content="#EE5622">
 
   <!-- ── Open Graph / Twitter ─────────────────────────────────── -->
+  <meta name="description" content="I designed a VM Utilisation Dashboard for an AI/ML FinOps chatbot at Fidelity. It shows what needs attention before anyone types a question.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://roneill.me/case-studies/fidelity-finops/">
-  <meta property="og:title" content="Fidelity · VM Utilisation Dashboard — Richard O'Neill">
-  <meta property="og:description" content="From FinOps chatbot to a VM utilisation dashboard going to release, plus the cost-action concept that comes next.">
+  <meta property="og:title" content="Fidelity · VM Utilisation Dashboard, Richard O'Neill">
+  <meta property="og:description" content="I designed a VM Utilisation Dashboard for an AI/ML FinOps chatbot at Fidelity. It shows what needs attention before anyone types a question.">
   <meta property="og:image" content="https://roneill.me/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Richard O'Neill — Product designer bridging design, code and AI.">
+  <meta property="og:image:alt" content="Richard O'Neill, product designer.">
   <meta property="og:locale" content="en_IE">
   <meta property="og:site_name" content="roneill.me">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fidelity · VM Utilisation Dashboard — Richard O'Neill">
-  <meta name="twitter:description" content="From FinOps chatbot to a VM utilisation dashboard going to release, plus the cost-action concept that comes next.">
+  <meta name="twitter:title" content="Fidelity · VM Utilisation Dashboard, Richard O'Neill">
+  <meta name="twitter:description" content="I designed a VM Utilisation Dashboard for an AI/ML FinOps chatbot at Fidelity. It shows what needs attention before anyone types a question.">
   <meta name="twitter:image" content="https://roneill.me/og-image.png">
-  <meta name="twitter:image:alt" content="Richard O'Neill — Product designer bridging design, code and AI.">
-  <!-- Motion: shared reveal tokens + dormant IntersectionObserver driver -->
-  <link rel="stylesheet" href="/tokens/motion.css">
-  <script defer src="/motion-observe.js"></script>
+  <meta name="twitter:image:alt" content="Richard O'Neill, product designer.">
 </head>
 <body>
-  <div class="bar"><div class="wrap bar-in">
-    <a href="../../index.html" class="mark">ron</a>
-    <nav class="topnav">
-      <a href="../../index.html#work" class="nav-link">Work</a>
-      <a href="../../index.html#about" class="nav-link">About</a>
-      <a href="#contact" class="nav-link">Contact</a>
-      <a href="../../cv.html" class="nav-link">CV</a>
-      <span class="avail"><span class="dot"></span>Available</span>
-    </nav>
-  </div></div>
+<a class="skip" href="#article">Skip to content</a>
+<header class="chrome">
+  <nav class="primary" aria-label="Primary">
+    <a class="logo tbj" href="../../index.html" data-lock="home">ron</a>
+    <ul>
+      <li><a href="../../index.html#work" data-lock="go">work</a></li>
+      <li><a href="../../index.html#process" data-lock="go">process</a></li>
+      <li><a href="../../index.html#about" data-lock="go">about</a></li>
+      <li><a href="../../index.html#contact" data-lock="go">contact</a></li>
+    </ul>
+  </nav>
+  <!-- Reading-progress ruler. The fill, marker and percentage are drawn by case-study.js; the links are the section nav. -->
+  <nav class="rbar" aria-label="Sections" style="--stations:8">
+    <div class="rtk"></div><div class="rtk2"></div><div class="rline"></div><div class="rfill" id="rfill"></div>
+    <div class="rmk bk" id="rmk" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span id="rpc">0%</span></div>
+    <ol class="rst" id="rst">
+      <li><a href="#c1" data-lock="jump"><em>01</em>Overview</a></li>
+      <li><a href="#c2" data-lock="jump"><em>02</em>Research</a></li>
+      <li><a href="#c3" data-lock="jump"><em>03</em>The design</a></li>
+      <li><a href="#c4" data-lock="jump"><em>04</em>Insight to action</a></li>
+      <li><a href="#c5" data-lock="jump"><em>05</em>Into production</a></li>
+      <li><a href="#c6" data-lock="jump"><em>06</em>What comes next</a></li>
+      <li><a href="#c7" data-lock="jump"><em>07</em>Testing the concept</a></li>
+      <li><a href="#c8" data-lock="jump"><em>08</em>Where it stands</a></li>
+    </ol>
+  </nav>
+</header>
 
-  <header class="hero"><div class="wrap">
-    <div class="kicker">Case study <b>[ 02 ]</b> · the full story</div>
-    <div class="num-big">02</div>
-    <h1 data-rise class="tw-pending">Turning VM utilisation data into <span class="o">clear next steps</span></h1>
-    <p class="summary">The AI/ML FinOps chatbot let engineering teams ask questions about their cloud estate. It worked, but only if you knew what to ask. I shaped the chatbot's front-end UX, then designed a <strong>VM Utilisation Dashboard</strong> that surfaces what needs attention <em>before</em> anyone types a question. I prototyped it, rebuilt it in the design system, and handed it to engineering. It goes to release in December 2026. The cost-action concept that follows it is at the end of this page.</p>
-    <dl class="meta">
+<main id="top">
+<article id="article" tabindex="-1">
+  <div class="hero">
+    <p class="kick"><em>02</em>Case study</p>
+    <h1 class="title tbj long"><span><b>A dashboard that shows what needs attention <i>before anyone asks</i></b></span><span class="tb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h1>
+    <div class="hgrid">
+      <div class="rv in"><p class="lede sm">The AI/ML FinOps chatbot let engineering teams ask questions about their cloud estate. It worked, but only if you knew what to ask. I shaped the chatbot's front-end UX, then designed a <strong>VM Utilisation Dashboard</strong> that shows what needs attention first. I prototyped it, rebuilt it in the design system, and handed it to engineering. It goes to release in December 2026.</p></div>
+      <dl class="meta rv in" style="--i:2">
       <div><dt>Company</dt><dd>Fidelity Investments</dd></div>
       <div><dt>Year</dt><dd>2026</dd></div>
       <div><dt>Status</dt><dd>Releasing December 2026 · user testing to follow</dd></div>
       <div><dt>Type</dt><dd>AI product · Data viz · Internal tooling</dd></div>
       <div><dt>Role</dt><dd>Product designer: chatbot UX, dashboard design, prototype, developer handoff</dd></div>
-    </dl>
-
-    <figure class="fig hero-fig">
-      <img class="wide-only" src="assets/img/release-application.png" width="2720" height="3636"
+      </dl>
+    </div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="assets/img/release-application.png" width="2720" height="3636"
         alt="The application page of the VM Utilisation Dashboard: a utilisation score, status counts, and VM cards grouped by environment, with a detail panel open for one VM">
       <img class="narrow-only" src="assets/img/release-summary.png" width="1824" height="680"
         alt="Utilisation score of 50 percent with counts of healthy, underutilised and severe VMs">
       <img class="narrow-only" src="assets/img/release-cards.png" width="1154" height="1522"
-        alt="VM cards showing average and maximum CPU and memory with a traffic-light status">
-      <figcaption>The release design, redrawn with fictional data. Real screens stay private.</figcaption>
-    </figure>
-  </div></header>
+        alt="VM cards showing average and maximum CPU and memory with a traffic-light status"></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 01</em>The release design, redrawn with fictional data. Real screens stay private.</figcaption></figure>
+  </div>
 
-  <div class="wrap"><div class="doc">
-    <aside class="rail"><nav>
-      <div class="rh">Sections</div>
-      <ol>
-        <li><a href="#c1"><span class="mono">01</span> Overview</a></li>
-        <li><a href="#c2"><span class="mono">02</span> Research</a></li>
-        <li><a href="#c3"><span class="mono">03</span> The design</a></li>
-        <li><a href="#c4"><span class="mono">04</span> Insight to action</a></li>
-        <li><a href="#c5"><span class="mono">05</span> Into production</a></li>
-        <li><a href="#c6"><span class="mono">06</span> What comes next</a></li>
-        <li><a href="#c7"><span class="mono">07</span> Testing the concept</a></li>
-        <li><a href="#c8"><span class="mono">08</span> Where it stands</a></li>
-      </ol>
-    </nav></aside>
-
-    <main>
-      <section class="chapter" id="c1">
-        <div class="chx"><span class="n">01</span><span class="l">Overview</span><span class="r"></span></div>
-        <h2>A conversational product that made users do the hard part</h2>
-        <div class="prose">
-          <p>Behind the AI/ML FinOps chatbot, a daily pipeline pulled utilisation metrics from virtual machines across the cloud estate. I owned the chatbot's front-end UX: <strong>prompt patterns, context gathering, feedback loops</strong>.</p>
+  <section class="s" id="c1">
+    <p class="kick"><em>01</em>Overview</p>
+    <h2 class="rv">The chatbot only worked if you knew what to ask</h2>
+    <div class="body rv"><p>Behind the AI/ML FinOps chatbot, a daily pipeline pulled utilisation metrics from virtual machines across the cloud estate. I owned the chatbot's front-end UX: <strong>prompt patterns, context gathering, feedback loops</strong>.</p>
           <p>But the product had a structural limit. It could answer detailed FinOps questions, yet the value was locked behind knowing the right question. To find underused machines, you already had to <em>suspect</em> they were there.</p>
-          <p>That is a lot to ask of a busy engineer who just wants to know whether their estate is healthy. So I designed a visual layer to sit alongside it.</p>
-        </div>
-      </section>
+          <p>That is a lot to ask of a busy engineer who wants to know whether their estate is healthy. So I designed a visual layer to sit alongside it.</p></div>
+  </section>
 
-      <section class="chapter" id="c2">
-        <div class="chx"><span class="n">02</span><span class="l">Research</span><span class="r"></span></div>
-        <h2>“Show me, don't make me ask”</h2>
-        <div class="prose">
-          <p>I ran the chatbot through moderated usability sessions. One theme surfaced again and again: people wanted to <em>see</em> the data, not interrogate it. <strong>“Would love a graph to visualise this.” “Add labels and structure so I can scan it.” “Just show me what needs attention.”</strong></p>
-          <p>Answers that were accurate but dense made users work to interpret them. The research pointed clearly past a better chatbot, toward a visual layer.</p>
-        </div>
-        <div class="pull">
-          <span class="k">The signal</span>
-          <p>It wasn't “make the chatbot smarter.” It was “let me scan before I ask.”</p>
-        </div>
-      </section>
+  <section class="s" id="c2">
+    <p class="kick"><em>02</em>Research</p>
+    <h2 class="rv">“Show me, don't make me ask”</h2>
+    <div class="body rv"><p>I ran the chatbot through moderated usability sessions. One theme kept coming up: people wanted to <em>see</em> the data before asking about it. <strong>“Would love a graph to visualise this.” “Add labels and structure so I can scan it.” “Just show me what needs attention.”</strong></p>
+          <p>Answers that were accurate but dense made users work to interpret them. The research pointed to a visual layer.</p></div>
+    <div class="call"><span class="cb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>The signal</small><p>It wasn't “make the chatbot smarter.” It was “let me scan before I ask.”</p></div>
+  </section>
 
-      <section class="chapter" id="c3">
-        <div class="chx"><span class="n">03</span><span class="l">The design</span><span class="r"></span></div>
-        <h2>A dashboard that answers one question first</h2>
-        <div class="prose">
-          <p>I designed the dashboard around a single question: <em>what needs attention, and what should I do next?</em> You enter an <strong>Application, Product, or Product Line ID</strong>; the dashboard resolves the right level of data and shows a colour-coded summary.</p>
-          <p>For an application, every VM appears as a card grouped by environment, <strong>DEV, QA, PROD</strong>, showing its name, CPU usage, a traffic-light status, and a review flag where relevant.</p>
-        </div>
-        <figure class="fig">
-          <img class="wide-only" src="assets/img/vm-states.png" width="2624" height="680" loading="lazy"
+  <section class="s" id="c3">
+    <p class="kick"><em>03</em>The design</p>
+    <h2 class="rv">A dashboard that answers one question first</h2>
+    <div class="body rv"><p>I designed the dashboard around a single question: <em>what needs attention?</em> What should I do next is the follow-on. You enter an <strong>Application, Product, or Product Line ID</strong>; the dashboard resolves the right level of data and shows a colour-coded summary.</p>
+          <p>For an application, every VM appears as a card grouped by environment, <strong>DEV, QA, PROD</strong>, showing its name, CPU usage, a traffic-light status, and a review flag where relevant.</p></div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="assets/img/vm-states.png" width="2624" height="680" loading="lazy"
             alt="Five VM card states: healthy, underutilised, severe, not scored, flagged">
-          <img class="narrow-only" src="assets/img/vm-states-m.png" width="1373" height="969" loading="lazy" alt="Five VM card states: healthy, underutilised, severe, not scored, flagged">
-          <figcaption>The traffic-light model does the interpreting so the user doesn't have to.</figcaption>
-        </figure>
-        <div class="prose">
-          <p>A simple score, the ratio of green machines, rolls the same logic up the hierarchy: <strong>Product Line → Product → Application → VM</strong>. Whatever level you enter at, status reads the same way.</p>
-        </div>
-      </section>
+          <img class="narrow-only" src="assets/img/vm-states-m.png" width="1373" height="969" loading="lazy" alt="Five VM card states: healthy, underutilised, severe, not scored, flagged"></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 02</em>The traffic-light model does the interpreting.</figcaption></figure>
+    <div class="body rv"><p>A simple score, the ratio of green machines, rolls the same logic up the hierarchy: <strong>Product Line → Product → Application → VM</strong>. Whatever level you enter at, status reads the same way.</p></div>
+  </section>
 
-      <section class="chapter" id="c4">
-        <div class="chx"><span class="n">04</span><span class="l">Insight to action</span><span class="r"></span></div>
-        <h2>Connecting insight to action</h2>
-        <div class="prose">
-          <p>The dashboard wasn't built to report; it was built to move people to the next step. For an underutilised machine, the design put the actions right there: <strong>right-sizing guidance</strong>, a button to open the chatbot <em>pre-scoped to that VM</em>, and a button to <strong>raise a resizing ticket</strong>.</p>
-          <p>That join is the point, scan visually first, drop into chat for the follow-up, escalate without leaving the page.</p>
-        </div>
-        <div class="pull">
-          <span class="k">A decision</span>
-          <p>After the usability round, VM cards gained Max CPU alongside Average CPU. Average alone could make a machine look idle when it was actually spiking periodically; Max CPU let reviewers tell “genuinely underused” from “quiet most of the time, critical occasionally.”</p>
-        </div>
-        <div class="pull">
-          <span class="k">The shift</span>
-          <p>From “here is the data” to “here is what needs attention, and here is what you can do about it.”</p>
-        </div>
-      </section>
+  <section class="s" id="c4">
+    <p class="kick"><em>04</em>Insight to action</p>
+    <h2 class="rv">Connecting insight to action</h2>
+    <div class="body rv"><p>I designed the dashboard to move people to the next step. For an underutilised machine, the design put the actions on the card: <strong>rightsizing guidance</strong>, a button to open the chatbot <em>pre-scoped to that VM</em>, and a button to <strong>raise a resizing ticket</strong>.</p>
+          <p>The three connect: scan first, drop into chat for the follow-up, escalate without leaving the page.</p></div>
+    <div class="call"><span class="cb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>A decision</small><p>After the usability round, VM cards gained Max CPU alongside Average CPU. Average alone could make a machine look idle when it was spiking periodically; Max CPU let reviewers tell “underused” from “quiet most of the time, critical occasionally.”</p></div>
+    <div class="call"><span class="cb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>The shift</small><p>From “here is the data” to “here is what needs attention, and here is what you can do about it.”</p></div>
+  </section>
 
-      <section class="chapter" id="c5">
-        <div class="chx"><span class="n">05</span><span class="l">Into production</span><span class="r"></span></div>
-        <h2>From prototype to a release build</h2>
-        <div class="prose">
-          <p>The prototype made the case. To get it built, I redrew the dashboard in the company design system and handed it over as an annotated spec. <strong>Eleven component types</strong> are marked on the page: six map straight to standard design-system components, and five are custom, each documented by the standard parts it is assembled from. Developers were assembling, not interpreting.</p>
-          <p>Review calls in September, October and November then changed the design in ways the prototype had not anticipated.</p>
-        </div>
-        <ul class="changes">
-          <li><strong>Memory joined CPU</strong>Each VM card now shows average and maximum for both, so a machine that is quiet on CPU but full on memory is not flagged for downsizing.</li>
-          <li><strong>A data range switch</strong>Three, six or twelve months, with each card stating how many days of data its score rests on.</li>
-          <li><strong>“Not scored” explains itself</strong>A new VM says how far along it is: “12 of 30 days collected. Scored at 30.”</li>
-          <li><strong>Scoring is explained in place</strong>A “How scoring works” explainer, plus a short definition on every status label.</li>
-          <li><strong>A detail panel that separates two kinds of help</strong>Actions for this VM sit apart from general guidance that applies to every VM.</li>
-          <li><strong>The edges got designed</strong>Applications with no VMs, and a reworked ticket form.</li>
-        </ul>
-        <div class="pull">
-          <span class="k">Status</span>
-          <p>The dashboard goes to release in December 2026. Testing with users on the released version comes next.</p>
-        </div>
-      </section>
+  <section class="s" id="c5">
+    <p class="kick"><em>05</em>Into production</p>
+    <h2 class="rv">From prototype to a release build</h2>
+    <div class="body rv"><p>The prototype made the case. To get it built, I redrew the dashboard in the company design system and handed it over as an annotated spec. <strong>Eleven component types</strong> are marked on the page: six map straight to standard design-system components, and five are custom, each documented by the standard parts it is assembled from. Developers were assembling, not interpreting.</p>
+          <p>Review calls in September, October and November then changed the design in ways the prototype had not anticipated.</p></div>
+    <ol class="pts four">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Memory joined CPU</h3><p>Each VM card now shows average and maximum for both, so a machine that is quiet on CPU but full on memory is not flagged for downsizing.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>A data range switch</h3><p>Three, six or twelve months, with each card stating how many days of data its score rests on.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>“Not scored” explains itself</h3><p>A new VM says how far along it is: “12 of 30 days collected. Scored at 30.”</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><h3>Scoring is explained in place</h3><p>A “How scoring works” explainer, plus a short definition on every status label.</p></div></li>
+      <li class="rv" style="--i:4"><em>05</em><div><h3>A detail panel that separates two kinds of help</h3><p>Actions for this VM sit apart from general guidance that applies to every VM.</p></div></li>
+      <li class="rv" style="--i:5"><em>06</em><div><h3>The edges got designed</h3><p>Applications with no VMs, and a reworked ticket form.</p></div></li>
+    </ol>
+    <div class="call"><span class="cb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>Status</small><p>The dashboard goes to release in December 2026. Testing with users on the released version comes next.</p></div>
+  </section>
 
-      <section class="chapter" id="c6">
-        <div class="chx"><span class="n">06</span><span class="l">What comes next</span><span class="r"></span></div>
-        <h2>From utilisation to cost action</h2>
-        <div class="prose">
-          <p>The release answers <em>what needs attention</em>. The obvious next question is <em>what it is worth to fix</em>. This part is a concept, not a commitment. I built it independently, beyond the brief.</p>
-          <p>I researched how FinOps tools like <strong>CloudZero, Kubecost, and Vantage</strong> turn cost data into engineer action, and extended the dashboard with the patterns the space converges on: a ranked opportunities table where every row carries an estimated saving, an owner, and an action; a utilisation-versus-cost scatter for rightsizing calls; and commitment coverage tracked against target.</p>
-          <p>One rule governed all of it: <strong>every visualisation ends in an action with a dollar value</strong>, not a chart to admire.</p>
-        </div>
-        <figure class="fig">
-          <img class="wide-only" src="assets/img/opportunities-table.png" width="2624" height="1850" loading="lazy"
+  <section class="s" id="c6">
+    <p class="kick"><em>06</em>What comes next</p>
+    <h2 class="rv">From utilisation to cost action</h2>
+    <div class="body rv"><p>The release answers <em>what needs attention</em>. The obvious next question is <em>what it is worth to fix</em>. This part is a concept, not a commitment. I built it independently, beyond the brief.</p>
+          <p>I researched how FinOps tools like <strong>CloudZero, Kubecost, and Vantage</strong> turn cost data into engineer action, and extended the dashboard with the patterns these tools share: a ranked opportunities table where every row carries an estimated saving, an owner, and an action; a utilisation-versus-cost scatter for rightsizing calls; and commitment coverage tracked against target.</p>
+          <p>One rule governed all of it: <strong>every visualisation ends in an action with a dollar value</strong>.</p></div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="assets/img/opportunities-table.png" width="2624" height="1850" loading="lazy"
             alt="Ranked optimisation opportunities table with estimated savings and actions">
-          <img class="narrow-only" src="assets/img/opportunities-table-m.png" width="1303" height="836" loading="lazy" alt="The top four optimisation opportunities with estimated monthly savings, effort and action">
-        </figure>
-        <figure class="fig">
-          <img class="wide-only" src="assets/img/rightsizing-scatter.png" width="3196" height="1438" loading="lazy"
+          <img class="narrow-only" src="assets/img/opportunities-table-m.png" width="1303" height="836" loading="lazy" alt="The top four optimisation opportunities with estimated monthly savings, effort and action"></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 03</em></figcaption></figure>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="assets/img/rightsizing-scatter.png" width="3196" height="1438" loading="lazy"
             alt="Utilisation versus cost scatter with rightsizing drawer open">
           <img class="narrow-only" src="assets/img/rightsizing-scatter-m1.png" width="1353" height="883" loading="lazy" alt="Scatter of monthly cost against CPU utilisation with rightsizing targets highlighted">
-          <img class="narrow-only" src="assets/img/rightsizing-scatter-m2.png" width="835" height="1130" loading="lazy" alt="Detail panel for one VM: current cost, recommended size, saving, and a resize action">
-        </figure>
-        <section class="proto">
-      <div class="proto-head">
-        <span class="cap">The concept, interactive</span>
-        <a href="https://factor-feast-34821257.figma.site" target="_blank" rel="noopener">Open in new tab ↗</a>
-      </div>
-      <div class="proto-frame">
-        <iframe
-          src="https://factor-feast-34821257.figma.site"
-          title="VM Utilisation Dashboard, interactive prototype"
-          loading="lazy"
-          allowfullscreen></iframe>
-      </div>
-        </section>
-        <div class="prose">
-          <p>I showed the concept to an internal stakeholder. Some parts landed. The ask was for more validation before committing to it, and feedback from the released dashboard is where that evidence will come from.</p>
-        </div>
-      </section>
+          <img class="narrow-only" src="assets/img/rightsizing-scatter-m2.png" width="835" height="1130" loading="lazy" alt="Detail panel for one VM: current cost, recommended size, saving, and a resize action"></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 04</em></figcaption></figure>
+    <figure class="fig"><div class="plate wide embed"><div class="embed-head"><span>The concept, interactive</span><a href="https://factor-feast-34821257.figma.site" target="_blank" rel="noopener" data-lock="open">Open in new tab ↗</a></div><iframe src="https://factor-feast-34821257.figma.site" title="VM Utilisation Dashboard, interactive prototype" loading="lazy" allowfullscreen></iframe><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 05</em></figcaption></figure>
+    <div class="body rv"><p>I showed the concept to an internal stakeholder. Some parts landed. The ask was for more validation before committing to it, and feedback from the released dashboard is where that evidence will come from.</p></div>
+  </section>
 
-      <section class="chapter" id="c7">
-        <div class="chx"><span class="n">07</span><span class="l">Testing the concept</span><span class="r"></span></div>
-        <h2>Three AI personas, one hierarchy problem</h2>
-        <div class="prose">
-          <p>Before polishing the concept, I wanted evidence its hierarchy worked. A heuristic pass predicted a problem: the page led with a health score while savings figures sat scattered at different scroll depths. I pressure-tested the prediction with agentic AI evaluation, running three AI personas configured as platform engineers through a task: <strong>find the biggest saving and action it</strong>.</p>
+  <section class="s" id="c7">
+    <p class="kick"><em>07</em>Testing the concept</p>
+    <h2 class="rv">Three AI personas, one hierarchy problem</h2>
+    <div class="body rv"><p>Before polishing the concept, I wanted evidence its hierarchy worked. A heuristic pass predicted a problem: the page led with a health score while savings figures sat scattered at different scroll depths. I tested the prediction with agentic AI evaluation, running three AI personas configured as platform engineers through a task: <strong>find the biggest saving and action it</strong>.</p>
           <p>All three completed it. All three also picked a different number as the biggest saving, and one hit action buttons that failed silently. <em>“That kind of dead button is how people stop trusting the page.”</em></p>
-          <p>Three changes followed: the commitment recommendation became the top-ranked table row, the savings total moved into the page header above the health score, and every action was wired to one confirm-and-ticket pattern. The retest with fresh personas: <strong>3 of 3 completed in 6 to 8 steps, all named the same top opportunity, verdict clean</strong>.</p>
-        </div>
-        <figure class="fig">
-          <img src="assets/img/verdict-before-after.png" width="1558" height="1485" loading="lazy"
-            alt="Swarm evaluation verdicts before and after the redesign">
-        </figure>
-        <div class="prose">
-          <p>AI agents are not users, and this is not user testing. It is a fast way to test a hierarchy hypothesis before spending anyone's time. But when three evaluators fail the same way, then stop failing after one structural change, that is signal.</p>
-        </div>
-      </section>
+          <p>Three changes followed: the commitment recommendation became the top-ranked table row, the savings total moved into the page header above the health score, and every action was wired to one confirm-and-ticket pattern. The retest with fresh personas: <strong>3 of 3 completed in 6 to 8 steps, all named the same top opportunity, verdict clean</strong>.</p></div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img src="assets/img/verdict-before-after.png" width="1558" height="1485" loading="lazy"
+            alt="Swarm evaluation verdicts before and after the redesign"></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 06</em></figcaption></figure>
+    <div class="body rv"><p>AI agents are not users, and this is not user testing. It is a fast way to test a hierarchy hypothesis before spending anyone's time. Three evaluators failed the same way, then stopped failing after the changes. I treat that as signal.</p></div>
+  </section>
 
-      <section class="chapter" id="c8">
-        <div class="chx"><span class="n">08</span><span class="l">Where it stands</span><span class="r"></span></div>
-        <h2>Question-led to discovery-led to action-led</h2>
-        <div class="prose">
-          <p>The chatbot asked users to arrive with the perfect prompt. The dashboard surfaces what needs attention first, and it is the part now going to users. The cost-action concept prices each problem and hands over the action. It is the next bet, not a result.</p>
-          <p>What I do not have yet is usage data. That arrives after release, and it decides which parts of the concept get built.</p>
-        </div>
-
-        <div class="statline">The dashboard at a glance</div>
-        <div class="metrics">
-          <div class="metric"><div class="v">4</div><div class="c">Levels of hierarchy, Product Line to Product to App to VM</div></div>
-          <div class="metric"><div class="v">11</div><div class="c">Component types annotated for developer handoff, five of them custom</div></div>
-          <div class="metric"><div class="v">3 <span class="u">of</span> 3</div><div class="c">AI personas named the same top saving in the concept after its redesign, up from three different answers</div></div>
-        </div>
-      </section>
-
-      <div class="next">
-        <a href="../fidelity-exercise-flow/index.html">
-          <div><div class="eyebrow">Next project</div><div class="t">Fidelity · Exercise flow</div></div>
-          <span class="arrow">→</span>
-        </a>
-      </div>
-    </main>
-  </div></div>
-
-  <footer id="contact" class="contact">
-    <span class="creg" style="top:18px;left:18px"></span><span class="creg" style="top:18px;right:18px"></span>
-    <div class="wrap contact-in">
-      <div class="top">
-        <span class="cap">// Let's build</span>
-        <img src="assets/motifs/arrows-double.svg" alt="">
-      </div>
-      <a href="mailto:hello@roneill.me" class="email">hello@roneill.me</a>
-      <div class="clinks">
-        <a href="https://linkedin.com/in/roneillme">LinkedIn →</a>
-        <a href="../../cv.html">Download CV →</a>
-      </div>
-      <div class="crow">
-        <span class="cmark">ron</span>
-        <span>// Dublin // 2026</span>
-        <span>53.3498° N · 6.2603° W</span>
-        <span class="plus">+ + +</span>
-      </div>
+  <section class="s" id="c8">
+    <p class="kick"><em>08</em>Where it stands</p>
+    <h2 class="rv">Question-led to discovery-led to action-led</h2>
+    <div class="body rv"><p>The chatbot asked users to arrive with the perfect prompt. The dashboard surfaces what needs attention first, and it is the part now going to users. The cost-action concept prices each problem and hands over the action. It is the next bet, not a result.</p>
+          <p>What I do not have yet is usage data. That arrives after release, and it decides which parts of the concept get built.</p></div>
+    <div class="glance">
+      <p class="lab quiet">The dashboard at a glance</p>
+      <ul class="fw">
+        <li class="rv" style="--i:0"><b>4</b>Levels of hierarchy, Product Line to Product to App to VM</li>
+        <li class="rv" style="--i:1"><b>11</b>Component types annotated for developer handoff, five of them custom</li>
+        <li class="rv" style="--i:2"><b>3 of 3</b>AI personas named the same top saving in the concept after its redesign, up from three different answers</li>
+      </ul>
     </div>
-  </footer>
+  </section>
+</article>
 
-  <script src="case.js"></script>
+<a class="next" id="next" href="../sonarchy/Sonarchy%20Case%20Study.html" data-lock="open case study">
+  <p class="kick">Next project</p>
+  <div class="nrow" id="nrow"><em>03</em><span class="tbj" data-lockbox>Sonarchy</span></div>
+</a>
+<section class="contact" id="contact">
+  <h2>let's build</h2>
+  <a class="mail tbj" href="mailto:hello@roneill.me" data-lock="email me">hello@roneill<i>.me</i></a>
+  <div class="links"><a href="https://linkedin.com/in/roneillme" data-lock="open">LinkedIn →</a><a href="../../cv.html" data-lock="open">Download CV →</a></div>
+</section>
+<footer><span class="tbj">ron</span><span>dublin, 2026</span><span>53.3498° N, 6.2603° W</span></footer>
+</main>
+
+<script src="../../lockon.js"></script>
+<script src="../../case-study.js"></script>
 </body>
 </html>

@@ -66,11 +66,11 @@ function TopBar(){
     <div style={{ position:'sticky', top:0, zIndex:50, borderBottom:`1px solid ${FR}`, background:'color-mix(in srgb, var(--espresso) 82%, transparent)', backdropFilter:'blur(10px)', WebkitBackdropFilter:'blur(10px)' }}>
       <div style={{ height:'var(--nav-h)', padding:`0 ${EDGE}`, display:'flex', alignItems:'center', justifyContent:'space-between' }}>
         <span style={{ ...DISP, fontWeight:800, fontSize:24, letterSpacing:'-0.05em', color:'var(--paper)' }}>ron</span>
-        <div style={{ display:'flex', alignItems:'center', gap:'clamp(1rem,2.5vw,2rem)' }}>
+        <nav aria-label="Primary" style={{ display:'flex', alignItems:'center', gap:'clamp(1rem,2.5vw,2rem)' }}>
           {['Work','About','Contact'].map(l=> <a key={l} href={'#'+l.toLowerCase()} style={link}>{l}</a>)}
           <a href="cv.html" style={link}>CV</a>
           <span className="topbar-avail" style={{ display:'inline-flex' }}><BBadge status="available">Available</BBadge></span>
-        </div>
+        </nav>
       </div>
     </div>
   );
@@ -107,13 +107,13 @@ function Capabilities(){
   );
 }
 
-/* the results, three linked proof points */
+/* the results, three proof points */
 function Catalog(){
-  // Proof, not process: three results, each linked to the case study that backs it.
+  // Proof, not process: three results. A card links to its case study only when one case study backs all of it.
   const proof = [
-    { v:'+64', u:'%', c:'Award acceptance in the Guided Tracker pilot at Fidelity', href:'case-studies/guided-tracker/index.html', link:'Guided Tracker' },
-    { v:'9', u:'', c:'Guided journeys built on the framework I designed', href:'case-studies/guided-tracker/index.html', link:'Guided Tracker' },
-    { v:'3', u:'', c:'Products of my own shipped solo with AI: Sonarchy, 3 Letter Daily and Exit\u00b70', href:'case-studies/treble-games/index.html', link:'Treble Games' },
+    { v:'+64', u:'%', c:"Award acceptance in the Guided Tracker pilot at Fidelity. My team's result.", href:'case-studies/guided-tracker/index.html', link:'Guided Tracker' },
+    { v:'9', u:'', c:'Guided journeys built on the framework I designed, after handoff', href:'case-studies/guided-tracker/index.html', link:'Guided Tracker' },
+    { v:'4', u:'', c:'Products of my own shipped solo with AI: Sonarchy, 3 Letter Daily, Exit\u00b70 and Spoken For' },
   ];
   return (
     <section style={{ borderTop:`1px solid ${FR}`, padding:`clamp(2.5rem,5vw,4rem) ${EDGE}`, background:'var(--espresso-deep)', position:'relative' }}>
@@ -121,19 +121,22 @@ function Catalog(){
       <div style={{ position:'relative', zIndex:1 }}>
         <div style={{ display:'flex', alignItems:'baseline', gap:14, marginBottom:'clamp(2rem,4vw,3rem)', flexWrap:'wrap' }}>
           <span className="cap" style={{ fontSize:12, color:'var(--orange)' }}>(02)</span>
-          <span className="cap" style={{ fontSize:12, color:'var(--grey-400)', letterSpacing:'0.08em' }}>The results, in numbers</span>
+          <h2 className="cap" style={{ fontSize:12, lineHeight:'inherit', color:'var(--grey-400)', letterSpacing:'0.08em' }}>The results, in numbers</h2>
           <span style={{ flex:1, height:1, background:FR, minWidth:40 }} />
-          <span className="cap" style={{ fontSize:11, color:'var(--text-faint)' }}>03 results // each linked</span>
+          <span className="cap" style={{ fontSize:11, color:'var(--text-faint)' }}>03 results</span>
         </div>
         <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(240px,1fr))', gap:'clamp(0.9rem,1.6vw,1.4rem)' }}>
-          {proof.map((p)=>(
-            <a key={p.c} href={p.href} style={{ display:'flex', flexDirection:'column', textDecoration:'none', border:`1px solid ${FR}`, padding:'clamp(1.4rem,2.6vw,2rem)', position:'relative', minWidth:0 }}>
+          {proof.map((p)=>{
+            const Card = p.href ? 'a' : 'div';
+            return (
+            <Card key={p.c} href={p.href} style={{ display:'flex', flexDirection:'column', textDecoration:'none', border:`1px solid ${FR}`, padding:'clamp(1.4rem,2.6vw,2rem)', position:'relative', minWidth:0 }}>
               <Corners inset={9} c={FR2} />
               <span className="disp" style={{ fontWeight:800, fontSize:'clamp(3rem,6vw,5rem)', lineHeight:0.9, letterSpacing:'-0.04em', color:'var(--paper)', whiteSpace:'nowrap' }}>{p.v}<span style={{ color:'var(--orange)' }}>{p.u}</span></span>
               <span style={{ marginTop:'1rem', fontSize:'clamp(14px,1.1vw,16px)', lineHeight:1.5, color:'var(--text-muted)', maxWidth:'30ch', textWrap:'pretty' }}>{p.c}</span>
-              <span className="cap" style={{ marginTop:'auto', paddingTop:'1.4rem', fontSize:11, color:'var(--orange)', letterSpacing:'0.08em' }}>{p.link} →</span>
-            </a>
-          ))}
+              {p.href && <span className="cap" style={{ marginTop:'auto', paddingTop:'1.4rem', fontSize:11, color:'var(--orange)', letterSpacing:'0.08em' }}>{p.link} →</span>}
+            </Card>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -154,7 +157,7 @@ function About(){
         <Reveal>
           <div style={{ display:'flex', alignItems:'baseline', gap:14, marginBottom:'clamp(1.5rem,3vw,2.2rem)', flexWrap:'wrap' }}>
             <span className="cap" style={{ fontSize:12, color:'var(--orange)' }}>(03)</span>
-            <span className="cap" style={{ fontSize:12, color:'var(--grey-400)', letterSpacing:'0.08em' }}>About, my story</span>
+            <span className="cap" style={{ fontSize:12, color:'var(--grey-400)', letterSpacing:'0.08em' }}>My story</span>
             <span style={{ flex:1, height:1, background:FR, minWidth:40 }} />
             <span className="cap" style={{ fontSize:11, color:'var(--text-faint)' }}>{RCB.location} // since 2013</span>
           </div>
@@ -201,7 +204,7 @@ function Contact({ index = '04' }){
       <Reg style={{ top:18, left:18 }} c={'rgba(26,19,16,0.5)'} /><Reg style={{ top:18, right:18 }} c={'rgba(26,19,16,0.5)'} />
       <div style={{ position:'relative', zIndex:1 }}>
         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'clamp(1.5rem,4vw,2.5rem)', flexWrap:'wrap', gap:16 }}>
-          <span className="cap" style={{ fontSize:12, letterSpacing:'0.08em' }}>({index}) // Let's build</span>
+          <h2 className="cap" style={{ fontSize:12, lineHeight:'inherit', letterSpacing:'0.08em' }}>({index}) // Let's build</h2>
           <BMotif name="arrows-double" size={46} opacity={0.75} />
         </div>
         <a href={'mailto:'+RCB.email} className="disp" style={{ display:'block', textDecoration:'none', fontWeight:800, fontSize:'clamp(2rem,9vw,8rem)', lineHeight:0.9, letterSpacing:'-0.05em', color:'var(--espresso)', textTransform:'lowercase', textWrap:'balance', overflowWrap:'anywhere', ...(RCB.email.length > 22 ? { fontSize:'clamp(1.6rem,5vw,4.5rem)' } : {}) }}>{RCB.email}</a>

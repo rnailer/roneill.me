@@ -2,7 +2,8 @@
    COLOR TOKENS — roneill.me
    Base palette: Paper · Espresso · Orange + warm neutral greys.
    Rule: base everything in paper + espresso; orange is sharp
-   punctuation, never wallpaper. One full-orange field max.
+   punctuation, never wallpaper. Full-orange fields only at the
+   top and bottom of a page (hero, contact band), never mid-page.
    ============================================================ */
 
 :root {
@@ -119,6 +120,7 @@
 
   --field:        var(--paper);
   --field-border: var(--espresso);
+  --focus-ring:   var(--espresso);   /* orange ring is invisible on an orange field */
 
   --motif:        rgba(26, 19, 16, 0.3);
 }

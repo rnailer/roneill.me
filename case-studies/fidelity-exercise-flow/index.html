@@ -3,38 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fidelity · Exercise-flow redesign, roneill.me</title>
+<title>Fidelity · Exercise-flow redesign · Richard O'Neill</title>
+<script>
+  /* .js gates the hidden start states in case-study.css. .vt marks an arrival by view transition, so the title skips its own entrance. */
+  document.documentElement.classList.add('js');
+  addEventListener('pagereveal', function(e){ if (e.viewTransition) document.documentElement.classList.add('vt'); });
+</script>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="../../lockon.css">
+<link rel="stylesheet" href="../../case-study.css">
+<link rel="preload" href="assets/fonts/tbj-ultra-centric-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+
 <style>
-  /* page-local: research-finding list, prototype screen sequence, stat line (on-system) */
-  .findings { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1px;
-    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--border); max-width: 70ch; }
-  .findings li { background: var(--bg); display: flex; gap: 16px; align-items: baseline;
-    padding: 1.1rem clamp(1rem,2.4vw,1.4rem); }
-  .findings .fn { font-family: ui-monospace, monospace; font-size: 12px; color: var(--orange); flex: none; padding-top: 3px; }
-  .findings h4 { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-body); letter-spacing: -0.01em;
-    margin: 0; color: var(--paper); }
-  .findings p { font-size: var(--fs-body-sm); line-height: 1.55; color: var(--text-muted); margin: 0.4em 0 0; text-wrap: pretty; }
-  .findings em { color: var(--paper); font-style: italic; }
-
-  /* prototype screen sequence, light artboards matted on dark */
-  .screens { display: grid; gap: clamp(1.6rem,3.5vw,2.8rem); margin: clamp(1.8rem,4vw,2.6rem) 0 0; }
-  .screen { margin: 0; }
-  .screen .frame { border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden;
-    background: var(--bg-sunken); padding: clamp(0.9rem,2.2vw,1.6rem); box-shadow: 0 16px 44px rgba(0,0,0,.5); }
-  .screen .frame img { display: block; width: 100%; height: auto; border-radius: 8px; }
-  .screen figcaption { display: flex; gap: 13px; align-items: baseline; margin-top: 0.95em;
-    font-size: var(--fs-body-sm); color: var(--text-muted); line-height: 1.5; text-wrap: pretty; }
-  .screen figcaption .sn { font-family: ui-monospace, monospace; font-size: 12px; color: var(--orange); flex: none; padding-top: 2px; }
-  .screen figcaption b { color: var(--paper); font-weight: 600; }
-  .illus-note { font-style: italic; font-size: var(--fs-caption); color: var(--text-faint);
-    margin: clamp(1.2rem,2.6vw,1.6rem) 0 0; line-height: 1.5; }
-
-  .statline { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--track-label);
-    color: var(--text-faint); margin: clamp(2rem,4vw,3rem) 0 1.4rem; }
+  /* page-local: the dummy-data note under the screens, and the step number in each screen caption */
+  .illus-note{font-style:italic;font-size:13px;color:var(--grey-400);margin:2.4vh 0 0;line-height:1.5}
+  figcaption .sn{display:none}  /* the step number is already in the caption text ("Step 1."), and FIG numbers the plate */
 </style>
-
   <!-- ── Favicons + manifest (roneill.me) ─────────────────────── -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -46,193 +30,146 @@
   <!-- ── Open Graph / Twitter ─────────────────────────────────── -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://roneill.me/case-studies/fidelity-exercise-flow/">
-  <meta property="og:title" content="Fidelity · Exercise-flow redesign — Richard O'Neill">
-  <meta property="og:description" content="Helping people exercise stock options with clarity and confidence.">
+  <meta property="og:title" content="Fidelity · Exercise-flow redesign, Richard O'Neill">
+  <meta property="og:description" content="Stock option exercise, rebuilt around one number: what you'll receive.">
   <meta property="og:image" content="https://roneill.me/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Richard O'Neill — Product designer bridging design, code and AI.">
+  <meta property="og:image:alt" content="Richard O'Neill, product designer.">
   <meta property="og:locale" content="en_IE">
   <meta property="og:site_name" content="roneill.me">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fidelity · Exercise-flow redesign — Richard O'Neill">
-  <meta name="twitter:description" content="Helping people exercise stock options with clarity and confidence.">
+  <meta name="twitter:title" content="Fidelity · Exercise-flow redesign, Richard O'Neill">
+  <meta name="twitter:description" content="Stock option exercise, rebuilt around one number: what you'll receive.">
   <meta name="twitter:image" content="https://roneill.me/og-image.png">
-  <meta name="twitter:image:alt" content="Richard O'Neill — Product designer bridging design, code and AI.">
-  <!-- Motion: shared reveal tokens + dormant IntersectionObserver driver -->
-  <link rel="stylesheet" href="/tokens/motion.css">
-  <script defer src="/motion-observe.js"></script>
+  <meta name="twitter:image:alt" content="Richard O'Neill, product designer.">
 </head>
 <body>
-  <div class="bar"><div class="wrap bar-in">
-    <a href="../../index.html" class="mark">ron</a>
-    <nav class="topnav">
-      <a href="../../index.html#work" class="nav-link">Work</a>
-      <a href="../../index.html#about" class="nav-link">About</a>
-      <a href="#contact" class="nav-link">Contact</a>
-      <a href="../../cv.html" class="nav-link">CV</a>
-      <span class="avail"><span class="dot"></span>Available</span>
-    </nav>
-  </div></div>
+<a class="skip" href="#article">Skip to content</a>
+<header class="chrome">
+  <nav class="primary" aria-label="Primary">
+    <a class="logo tbj" href="../../index.html" data-lock="home">ron</a>
+    <ul>
+      <li><a href="../../index.html#work" data-lock="go">work</a></li>
+      <li><a href="../../index.html#process" data-lock="go">process</a></li>
+      <li><a href="../../index.html#about" data-lock="go">about</a></li>
+      <li><a href="../../index.html#contact" data-lock="go">contact</a></li>
+    </ul>
+  </nav>
+  <!-- Reading-progress ruler. The fill, marker and percentage are drawn by case-study.js; the links are the section nav. -->
+  <nav class="rbar" aria-label="Sections" style="--stations:6">
+    <div class="rtk"></div><div class="rtk2"></div><div class="rline"></div><div class="rfill" id="rfill"></div>
+    <div class="rmk bk" id="rmk" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span id="rpc">0%</span></div>
+    <ol class="rst" id="rst">
+      <li><a href="#c1" data-lock="jump"><em>01</em>The problem</a></li>
+      <li><a href="#c2" data-lock="jump"><em>02</em>The research</a></li>
+      <li><a href="#c3" data-lock="jump"><em>03</em>The sprint</a></li>
+      <li><a href="#c4" data-lock="jump"><em>04</em>The redesign</a></li>
+      <li><a href="#c5" data-lock="jump"><em>05</em>A non-obvious call</a></li>
+      <li><a href="#c6" data-lock="jump"><em>06</em>Design system rebuild &amp; outcome</a></li>
+    </ol>
+  </nav>
+</header>
 
-  <header class="hero"><div class="wrap">
-    <div class="kicker">Case study <b>[ 03 ]</b> · the full story</div>
-    <div class="num-big">03</div>
-    <h1 data-rise class="tw-pending">Helping people exercise stock options with <span class="o">clarity and confidence</span></h1>
-    <p class="summary">Exercising vested stock options is one of the highest-stakes things a person does in a financial product, real money, real tax, and a real fear of getting it wrong. Fidelity's existing flow was accurate but cold: a wall of figures, jargon, and a calculator buried three clicks from the transaction it was meant to inform. I led the redesign, <strong>co-facilitating a four-week design sprint, then owning the flow through to an FDS-ready prototype</strong>, built on a deep research base and one goal: let people exercise with clarity and confidence.</p>
-    <dl class="meta">
+<main id="top">
+<article id="article" tabindex="-1">
+  <div class="hero">
+    <p class="kick"><em>05</em>Case study</p>
+    <h1 class="title tbj long"><span><b>Stock option exercise, rebuilt around one number: <i>what you'll receive</i></b></span><span class="tb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h1>
+    <div class="hgrid">
+      <div class="rv in"><p class="lede sm">I led the redesign of Fidelity's stock option exercise flow. I <strong>co-facilitated a four-week design sprint, then owned the flow through to a prototype built in the design system</strong>, working from research run by Fidelity's research team. The flow now opens with a plain choice, cash or shares, brings the calculator into the transaction, and ends on what you'll receive. It was shelved, then picked up again and released in November 2026. Another designer took it through release, and the released flow is very close to my design.</p></div>
+      <dl class="meta rv in" style="--i:2">
       <div><dt>Company</dt><dd>Fidelity Investments</dd></div>
-      <div><dt>Year</dt><dd>2025 · research base from 2024</dd></div>
+      <div><dt>Year</dt><dd>2025 · research base from 2024 · released November 2026</dd></div>
       <div><dt>Type</dt><dd>Design sprint · Equity-comp UX · Flow redesign</dd></div>
-      <div><dt>Role</dt><dd>Lead designer, sprint co-facilitator → owned design through FDS build</dd></div>
+      <div><dt>Role</dt><dd>Lead designer and sprint co-facilitator, then owned design through to the design system prototype</dd></div>
       <div><dt>Confidential</dt><dd>Sanitised · dummy data</dd></div>
-    </dl>
-  </div></header>
-
-  <div class="wrap"><div class="doc">
-    <aside class="rail"><nav>
-      <div class="rh">Sections</div>
-      <ol>
-        <li><a href="#c1"><span class="mono">01</span> The problem</a></li>
-        <li><a href="#c2"><span class="mono">02</span> The research</a></li>
-        <li><a href="#c3"><span class="mono">03</span> The sprint</a></li>
-        <li><a href="#c4"><span class="mono">04</span> The redesign</a></li>
-        <li><a href="#c5"><span class="mono">05</span> A non-obvious call</a></li>
-        <li><a href="#c6"><span class="mono">06</span> FDS rebuild &amp; outcome</a></li>
-      </ol>
-    </nav></aside>
-
-    <main>
-      <section class="chapter" id="c1">
-        <div class="chx"><span class="n">01</span><span class="l">The problem</span><span class="r"></span></div>
-        <h2>Being “factual” wasn't enough</h2>
-        <div class="prose">
-          <p>SOP/SAR participants split into two camps. Novices, the majority, were frightened: they'd avoid exercising entirely for fear of an irreversible mistake, and the screens did nothing to reassure them. Experienced participants wanted to model tax outcomes and time the market, but the tools to do it were buried or disconnected.</p>
-          <p>Both hit the same walls: a calculator divorced from the transaction, tax shown as raw percentages with no <em>“here's what you actually keep,”</em> and language like <em>Fair Market Value at Exercise Per Share</em> where plain words would do.</p>
-        </div>
-      </section>
-
-      <section class="chapter" id="c2">
-        <div class="chx"><span class="n">02</span><span class="l">The research</span><span class="r"></span></div>
-        <h2>What the research showed</h2>
-        <div class="prose">
-          <p>I designed from a deep evidence base: a discovery study and two rounds of evaluative testing, <strong>25 participants in all</strong>, that put the existing experience in front of real option-holders. The findings were unusually clear, and they pointed straight at the design.</p>
-        </div>
-        <ul class="findings">
-          <li><span class="fn">01</span><div><h4>Most people are novices who “learn by doing”</h4><p>The experience had to guide them to an outcome, not assume fluency.</p></div></li>
-          <li><span class="fn">02</span><div><h4>Tax was the number-one fear</h4><p>A real deterrent to transacting at all. Every interviewee was unsure <em>when</em> tax applied; people wanted the impact on <em>them</em>, in net not gross, as early as possible. As one put it: “I don't want the technical detail; I just want an explanation of what it means to me.”</p></div></li>
-          <li><span class="fn">03</span><div><h4>The calculator was the single most-valued feature</h4><p>Named the best part of the experience by nearly every participant, because it let them “work in reverse”: enter the cash they wanted and see what it would take. Yet it sat buried mid-flow and was routinely skipped.</p></div></li>
-          <li><span class="fn">04</span><div><h4>At the final step, people wouldn't press submit</h4><p>Not because the flow was broken, but because they still couldn't answer the only question that mattered: how much do I actually walk away with?</p></div></li>
-        </ul>
-        <div class="pull">
-          <span class="k">At the last screen, before confirming</span>
-          <p>“I'm still not sure how much cash I'm going to come away with.”</p>
-        </div>
-      </section>
-
-      <section class="chapter" id="c3">
-        <div class="chx"><span class="n">03</span><span class="l">The sprint</span><span class="r"></span></div>
-        <h2>Understand before solving</h2>
-        <div class="prose">
-          <p>With that base, we ran the classic four-week sprint: <strong>understand, explore, refine, prototype.</strong> Lightning talks from phone reps and analytics, a review of six competitor platforms, a “temperature check” against Fidelity's design principles, affinity mapping into How-Might-We statements, journey mapping, Crazy 8s, and solution sketches the team voted on.</p>
-          <p>I came in as co-facilitator and, when our facilitator rolled off, took it over as the lead designer who carried the chosen direction into detailed design and the FDS build.</p>
-        </div>
-      </section>
-
-      <section class="chapter" id="c4">
-        <div class="chx"><span class="n">04</span><span class="l">The redesign</span><span class="r"></span></div>
-        <h2>Answer each failure directly</h2>
-        <div class="prose">
-          <p>Almost every move maps to a documented finding. The flow now opens with a plain-language choice, <em>cash or shares?</em>, instead of <em>Exercise &amp; Sell</em> vs <em>Exercise &amp; Hold</em>, because research showed people arrive already knowing the outcome they want, and that “sell” is understood where “exercise” isn't.</p>
-          <p>The most-valued calculator was pulled to the front and wired <em>into</em> the transaction, so modelling an outcome carries its numbers straight through instead of forcing a re-entry. The review step makes proceeds legible, every tax line broken out, then a single highlighted <em>you'll receive</em> figure, so the question that stopped people from submitting is answered before they're asked to submit. And a clear <strong>three-step progress indicator</strong> replaced the “am I done?” ambiguity the research flagged on the old pending and confirmation screens.</p>
-        </div>
-
-        <div class="screens">
-          <figure class="screen">
-            <div class="frame">
-              <img src="assets/shots/exercise-flow-01-cash-or-shares.svg" loading="lazy"
-                alt="Step 1 of the redesigned flow, a plain-language first question asking whether the user wants cash or shares, replacing the Exercise &amp; Sell versus Exercise &amp; Hold jargon.">
-            </div>
-            <figcaption><span class="sn">01</span><div><b>Step 1, Lead with the goal:</b> cash or shares, in plain language.</div></figcaption>
-          </figure>
-          <figure class="screen">
-            <div class="frame">
-              <img src="assets/shots/exercise-flow-02-enter-details.svg" loading="lazy"
-                alt="Step 2 of the redesigned flow, the calculator pulled into the transaction, letting the user enter details and see the numbers update live.">
-            </div>
-            <figcaption><span class="sn">02</span><div><b>Step 2, The calculator,</b> pulled into the flow and updating live.</div></figcaption>
-          </figure>
-          <figure class="screen">
-            <div class="frame">
-              <img src="assets/shots/exercise-flow-03-review.svg" loading="lazy"
-                alt="Step 3 of the redesigned flow, the review screen breaking out every tax line and highlighting a single you'll-receive figure: what the user will actually walk away with.">
-            </div>
-            <figcaption><span class="sn">03</span><div><b>Step 3, The one number people came for:</b> what you'll receive.</div></figcaption>
-          </figure>
-        </div>
-        <p class="illus-note">Illustrative, sanitised, with dummy data.</p>
-
-        <div class="pull" style="margin-top:clamp(1.8rem,4vw,2.6rem)">
-          <span class="k">The shift the research demanded</span>
-          <p>From “here are the figures, good luck” to “here's what you'll receive, and here's what to do next.”</p>
-        </div>
-      </section>
-
-      <section class="chapter" id="c5">
-        <div class="chx"><span class="n">05</span><span class="l">A non-obvious call</span><span class="r"></span></div>
-        <h2>Lead with the user's goal, not the product's vocabulary</h2>
-        <div class="prose">
-          <p>The strongest decision looked the smallest: making the very first question about the user's <em>goal</em>, not the product's vocabulary. Research showed most people already know whether they want cash or shares, so leading with that stripped the up-front cognitive load and let everything downstream tailor to the path they'd chosen.</p>
-          <p>The exercise types still exist; they just stopped being the price of entry.</p>
-        </div>
-      </section>
-
-      <section class="chapter" id="c6">
-        <div class="chx"><span class="n">06</span><span class="l">FDS rebuild &amp; outcome</span><span class="r"></span></div>
-        <h2>Years of research, turned into a guided experience</h2>
-        <div class="prose">
-          <p>I rebuilt the concept in <strong>FDS, Fidelity's current design system</strong>, so it shipped as real components ready for engineering rather than a one-off mockup, and handed off layouts and tooltip content to development.</p>
-          <p>Because every move answered a specific, documented failure, the redesign became the reference the wider SOP/SAR initiative built against, turning years of research into a guided experience a nervous first-timer could actually finish.</p>
-        </div>
-
-        <div class="statline">The work at a glance</div>
-        <div class="metrics">
-          <div class="metric"><div class="v">1</div><div class="c">Reference flow the wider SOP/SAR initiative built against, shipped as FDS components</div></div>
-          <div class="metric"><div class="v">25</div><div class="c">Real option-holders across three research studies</div></div>
-          <div class="metric"><div class="v">4<span class="u">wk</span></div><div class="c">Design sprint → FDS-ready 3-step flow</div></div>
-        </div>
-      </section>
-
-      <div class="next">
-        <a href="../treble-games/index.html">
-          <div><div class="eyebrow">Next project</div><div class="t">Treble Games Studio</div></div>
-          <span class="arrow">→</span>
-        </a>
-      </div>
-    </main>
-  </div></div>
-
-  <footer id="contact" class="contact">
-    <span class="creg" style="top:18px;left:18px"></span><span class="creg" style="top:18px;right:18px"></span>
-    <div class="wrap contact-in">
-      <div class="top">
-        <span class="cap">// Let's build</span>
-        <img src="assets/motifs/arrows-double.svg" alt="">
-      </div>
-      <a href="mailto:hello@roneill.me" class="email">hello@roneill.me</a>
-      <div class="clinks">
-        <a href="https://linkedin.com/in/roneillme">LinkedIn →</a>
-        <a href="../../cv.html">Download CV →</a>
-      </div>
-      <div class="crow">
-        <span class="cmark">ron</span>
-        <span>// Dublin // 2026</span>
-        <span>53.3498° N · 6.2603° W</span>
-        <span class="plus">+ + +</span>
-      </div>
+      </dl>
     </div>
-  </footer>
 
-  <script src="case.js"></script>
+  </div>
+
+  <section class="s" id="c1">
+    <p class="kick"><em>01</em>The problem</p>
+    <h2 class="rv">Accurate wasn't enough</h2>
+    <div class="body rv"><p>People holding stock options and stock appreciation rights split into two camps. Novices, the majority, were frightened: they'd avoid exercising entirely for fear of an irreversible mistake, and the screens did nothing to reassure them. Experienced participants wanted to model tax outcomes and time the market, but the tools to do it were buried or disconnected.</p>
+          <p>Both hit the same walls: a calculator divorced from the transaction, tax shown as raw percentages with no <em>“here's what you keep,”</em> and language like <em>Fair Market Value at Exercise Per Share</em> where plain words would do.</p></div>
+  </section>
+
+  <section class="s" id="c2">
+    <p class="kick"><em>02</em>The research</p>
+    <h2 class="rv">What the research showed</h2>
+    <div class="body rv"><p>Fidelity's research team ran a discovery study and two rounds of evaluative testing, <strong>25 participants in all</strong>, that put the existing experience in front of real option-holders. I worked with them and designed from the findings.</p></div>
+    <ol class="pts four">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Most people are novices who “learn by doing”</h3><p>The experience had to guide them to an outcome.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>Tax was the number-one fear</h3><p>A real deterrent to transacting at all. Every interviewee was unsure <em>when</em> tax applied; people wanted the impact on <em>them</em>, in net not gross, as early as possible. As one put it: “I don't want the technical detail; I just want an explanation of what it means to me.”</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>The calculator was the most-valued feature</h3><p>Named the best part of the experience by nearly every participant, because it let them “work in reverse”: enter the cash they wanted and see what it would take. Yet it sat buried mid-flow and was routinely skipped.</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><h3>At the final step, people wouldn't press submit</h3><p>The flow worked, but they still couldn't answer one question: how much do I walk away with?</p></div></li>
+    </ol>
+    <div class="call"><span class="cb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>At the last screen, before confirming</small><p>“I'm still not sure how much cash I'm going to come away with.”</p></div>
+  </section>
+
+  <section class="s" id="c3">
+    <p class="kick"><em>03</em>The sprint</p>
+    <h2 class="rv">Understand before solving</h2>
+    <div class="body rv"><p>With that base, we ran a four-week sprint: <strong>understand, explore, refine, prototype.</strong> Lightning talks from phone reps and analytics, a review of six competitor platforms, a “temperature check” against Fidelity's design principles, affinity mapping into How-Might-We statements, journey mapping, Crazy 8s, and solution sketches the team voted on.</p>
+          <p>I came in as co-facilitator. When our facilitator left, I took the sprint over as lead designer and carried the chosen direction into detailed design and the design system prototype.</p></div>
+  </section>
+
+  <section class="s" id="c4">
+    <p class="kick"><em>04</em>The redesign</p>
+    <h2 class="rv">Answer each failure directly</h2>
+    <div class="body rv"><p>Almost every move maps to a documented finding. The flow now opens with a plain-language choice, <em>cash or shares?</em>, instead of <em>Exercise &amp; Sell</em> vs <em>Exercise &amp; Hold</em>, because research showed people arrive already knowing the outcome they want, and that “sell” is understood where “exercise” isn't.</p>
+          <p>The calculator was pulled to the front and wired <em>into</em> the transaction, so modelling an outcome carries its numbers straight through instead of forcing a re-entry. The review step makes proceeds legible, every tax line broken out, then a single highlighted <em>you'll receive</em> figure, so the question that stopped people from submitting is answered before they're asked to submit. And a clear <strong>three-step progress indicator</strong> replaced the “am I done?” ambiguity the research flagged on the old pending and confirmation screens.</p></div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img width="760" height="560" src="assets/shots/exercise-flow-01-cash-or-shares.svg" loading="lazy"
+                alt="Step 1 of the redesigned flow, a plain-language first question asking whether the user wants cash or shares, replacing the Exercise &amp; Sell versus Exercise &amp; Hold jargon."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 01</em><span class="sn">01</span><div>Step 1. Lead with the goal: cash or shares, in plain language.</div></figcaption></figure>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img width="760" height="560" src="assets/shots/exercise-flow-02-enter-details.svg" loading="lazy"
+                alt="Step 2 of the redesigned flow, the calculator pulled into the transaction, letting the user enter details and see the numbers update live."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 02</em><span class="sn">02</span><div>Step 2. The calculator, pulled into the flow and updating live.</div></figcaption></figure>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img width="760" height="560" src="assets/shots/exercise-flow-03-review.svg" loading="lazy"
+                alt="Step 3 of the redesigned flow, the review screen breaking out every tax line and highlighting a single you'll-receive figure: what the user will walk away with."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 03</em><span class="sn">03</span><div>Step 3. The one number people came for: what you'll receive.</div></figcaption></figure>
+    <p class="illus-note">Illustrative, sanitised, with dummy data.</p>
+    <div class="call"><span class="cb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>The shift the research demanded</small><p>From “here are the figures, good luck” to “here's what you'll receive, and here's what to do next.”</p></div>
+  </section>
+
+  <section class="s" id="c5">
+    <p class="kick"><em>05</em>A non-obvious call</p>
+    <h2 class="rv">Lead with the user's goal</h2>
+    <div class="body rv"><p>The strongest decision looked the smallest: the first question asks what the user wants. Research showed most people already know whether they want cash or shares, so leading with that stripped the up-front cognitive load and let everything downstream tailor to the path they'd chosen.</p>
+          <p>The exercise types still exist; they just stopped being the price of entry.</p></div>
+  </section>
+
+  <section class="s" id="c6">
+    <p class="kick"><em>06</em>Design system rebuild &amp; outcome</p>
+    <h2 class="rv">Existing research, turned into a guided experience</h2>
+    <div class="body rv"><p>I rebuilt the concept as a prototype in <strong>Fidelity's current design system</strong>, so it was made of real components ready for engineering rather than a one-off mockup, and handed off layouts and tooltip content to development. It was released in November 2026 by another designer, very close to my design.</p>
+          <p>Because almost every move answered a specific, documented failure, the redesign became the reference the wider stock options and appreciation rights initiative built against.</p></div>
+    <div class="glance">
+      <p class="lab quiet">The work at a glance</p>
+      <ul class="fw">
+        <li class="rv" style="--i:0"><b>1</b>Reference flow the wider stock options and appreciation rights initiative built against, prototyped in design system components. Released by another designer, November 2026</li>
+        <li class="rv" style="--i:1"><b>25</b>Real option-holders across three studies run by Fidelity's research team</li>
+        <li class="rv" style="--i:2"><b>4wk</b>Design sprint, then a 3-step prototype, built in the design system</li>
+      </ul>
+    </div>
+  </section>
+</article>
+
+<a class="next" id="next" href="../treble-games/index.html" data-lock="open case study">
+  <p class="kick">Next project</p>
+  <div class="nrow" id="nrow"><em>06</em><span class="tbj" data-lockbox>Treble Games</span></div>
+</a>
+<section class="contact" id="contact">
+  <h2>let's build</h2>
+  <a class="mail tbj" href="mailto:hello@roneill.me" data-lock="email me">hello@roneill<i>.me</i></a>
+  <div class="links"><a href="https://linkedin.com/in/roneillme" data-lock="open">LinkedIn →</a><a href="../../cv.html" data-lock="open">Download CV →</a></div>
+</section>
+<footer><span class="tbj">ron</span><span>dublin, 2026</span><span>53.3498° N, 6.2603° W</span></footer>
+</main>
+
+<script src="../../lockon.js"></script>
+<script src="../../case-study.js"></script>
 </body>
 </html>
