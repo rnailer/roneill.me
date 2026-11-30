@@ -154,16 +154,21 @@ nav ul a:hover{color:var(--o)}
 .foot .tbj{font-size:18px;color:var(--p)}
 
 @media (max-width:760px){
-  /* phones: the ring sits low enough to show under the orange field from the first screen */
+  /* phones: the ring sits below the small claim and proof line */
   :root{--cx:50%;--cy:60%;--d:min(64vw,34vh)}
   .statlabel{right:auto;left:20px;top:calc(var(--cy) + var(--d)*.5 + 22px);transform:none;text-align:left;max-width:70vw}
   .statidx{left:auto;right:20px;top:calc(var(--cy) + var(--d)*.5 + 22px);transform:none}
   .meta{display:none}
-  /* phones: the orange field is only as tall as its content, and the instrument shows beneath it from the start.
-     The small claim and proof line take the orange field's place at the top once the iris has closed. */
+  /* phones: the orange field fills the first screen, claim at the top and the "ron" outline on the bottom edge;
+     the instrument only shows as the iris closes. The stage is the large viewport, so no strip opens under the
+     orange when Safari's toolbar hides; the instrument and the outline keep to the small viewport, so the
+     toolbar never covers them. The small claim and proof line take the orange field's place once the iris has closed. */
+  .stage{height:100vh;height:100lvh}
+  .inst{bottom:calc(100lvh - 100svh)}
+  .ghost{bottom:calc(100lvh - 100svh - 9vw)}
   .claim-s{top:28px;bottom:auto}
   .proof-s{top:118px;bottom:auto}
-  .orange{bottom:auto;padding:clamp(28px,7vh,72px) var(--pad) 30vw}
+  .orange{padding:clamp(28px,7vh,72px) var(--pad) 0}
   .heroflow{position:relative;left:auto;right:auto;top:auto}
   /* the small claim and proof line arrive as the iris closes, so the claim is never on screen twice (--k is set by home.js) */
   .js .claim-s,.js .proof-s{opacity:var(--k,0)}
@@ -208,6 +213,7 @@ html:not(.js) .st,html:not(.js) .st small{opacity:1}
 html:not(.js) .gnum,html:not(.js) .gstep,html:not(.js) .mk{display:none}
 @media (max-width:760px){
   /* the stat list would sit on the claim at phone widths: put it under the ring instead */
-  :is(.rm,html:not(.js)) .orange{min-height:0}
+  :is(.rm,html:not(.js)) .orange{min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav))}
+  :is(.rm,html:not(.js)) .ghost{bottom:-9vw}
   :is(.rm,html:not(.js)) .statlist{right:20px;left:20px;bottom:auto;top:calc(var(--cy) + var(--d)*.5 + 110px);max-width:none}
 }

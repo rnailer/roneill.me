@@ -35,15 +35,15 @@ var STATS=[
  {pre:'',v:4,unit:'',l:'products shipped',s:'Of my own: Sonarchy, 3 Letter Daily, Exit·0 and Spoken For.',arc:.16}
 ];
 var scene=$('scene'),inst=scene.querySelector('.inst'),orange=$('orange'),num=$('num'),arc=$('arc'),sl=$('sl'),ss=$('ss'),si=$('si'),ghost=$('ghost'),claimb=$('claimb'),hint=$('hint');
-var lastStat=-1,lastNum='',PHONE=matchMedia('(max-width:760px)');
+var lastStat=-1,lastNum='';
 function pad(n){return n<10?'0'+n:''+n}
 function drawScene(){
   var p=RM?0:prog(scene);   /* reduced motion: hold on the first stat; all three are listed beside it */
   /* iris: the orange field closes onto the ring centre between .03 and .24 */
-  var st=inst.getBoundingClientRect();
+  var st=inst.getBoundingClientRect(), ob=orange.getBoundingClientRect();   /* on phones the orange runs past .inst, under Safari's toolbar */
   var cs=getComputedStyle(document.documentElement);
   var cx=parseFloat(cs.getPropertyValue('--cx'))/100*st.width, cy=parseFloat(cs.getPropertyValue('--cy'))/100*st.height;
-  var maxR=Math.hypot(Math.max(cx,st.width-cx),Math.max(cy,st.height-cy))+4;
+  var maxR=Math.hypot(Math.max(cx,ob.width-cx),Math.max(cy,ob.height-cy))+4;
   var k=clamp((p-.03)/.21); var R=maxR*(1-ease(k));
   orange.style.clipPath='circle('+R.toFixed(1)+'px at '+cx.toFixed(1)+'px '+cy.toFixed(1)+'px)';
   orange.style.visibility=R<1?'hidden':'visible';
@@ -56,7 +56,6 @@ function drawScene(){
   /* the three stats share .24 to 1; each counts up over the first 55% of its third */
   var q=clamp((p-.24)/.76); var idx=Math.min(2,Math.floor(q*3)); var local=clamp(q*3-idx);
   var S=STATS[idx]; var e=RM?1:ease(clamp(local/.55));
-  if(idx===0&&PHONE.matches) e=1;   /* phones show the instrument under the orange field from the start, so the first stat is already counted */
   var val=Math.round(S.v*e);
   var html=S.pre+(S.unit?val:pad(val))+(S.unit?'<small>'+S.unit+'</small>':'');
   if(html!==lastNum){lastNum=html;num.innerHTML=html}
