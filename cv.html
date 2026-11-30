@@ -169,6 +169,13 @@
     .stint + .stint{margin-top:5pt;padding-top:5pt}
     .caps li{padding:2pt 0}
     .rows li{padding:3pt 0}
+    /* fewer rules in print: keep the lines between sections and between employers,
+       drop the hairlines inside lists, bullets, toolkit groups and the meta block */
+    .role .pl,.role .pl li,.caps ul,.caps li,.rows,.rows li,dl.meta,dl.meta > div{border:0!important}
+    .stint + .stint{border-top:0}
+    #education{margin-top:9pt}
+    .xp > .role:last-child{padding-bottom:0}
+    .caps h3{padding-bottom:2pt}
     .rows{margin-top:6pt;border-color:#E4E0D8}
     .rows li{grid-template-columns:27.8% 1fr;gap:16pt;padding:5pt 0;font-size:10pt;border-color:#E4E0D8;break-inside:avoid}
     .rows .yr{font-size:8.5pt;color:#6b635c;padding-top:1pt}.rows .yr span{color:#C2410C}
