@@ -79,6 +79,9 @@
   .tk li{display:inline;white-space:nowrap}
   .tk li:not(:last-child)::after{content:",";color:var(--g)}
   .contact{margin-top:14vh}
+  /* the last role closes on its tags: no rule under it, and Education follows closer */
+  .xp > .role:last-child{border-bottom:0;padding-bottom:0}
+  #education{margin-top:6vh}
   /* one employer, several titles: each title is a stint with its own dates */
   .stint + .stint{margin-top:clamp(28px,4vh,40px);padding-top:clamp(28px,4vh,40px);border-top:1px solid rgba(236,234,228,.14)}
   .stint .yr{margin-bottom:10px}
