@@ -16,14 +16,14 @@
 <text x="892" y="102" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="500" fill="#6B675F" text-anchor="end" style="">Log out</text>
 <line x1="88" y1="128" x2="892" y2="128" stroke="#ECE8E1" stroke-width="1.2" stroke-linecap="round"/>
 <g stroke="#1A1310" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="110" cy="186" r="11"/><circle cx="110" cy="186" r="5"/><path d="M105,195 L102,205 L110,200 L118,205 L115,195"/></g>
-<text x="150" y="188" font-family="'TBJ Ultra Centric','Arial Black','Helvetica Neue',sans-serif" font-size="27" font-weight="800" fill="#1A1310" letter-spacing="-0.4" style="">Welcome to your stock plan, Jenny</text>
+<text x="150" y="188" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="27" font-weight="700" fill="#1A1310" letter-spacing="-0.3" style="">Welcome to your stock plan, Jenny</text>
 <text x="150" y="220" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="400" fill="#6B675F" style="">You&#x27;ve got a new stock award from Theta Corporation. Open your brokerage</text>
 <text x="150" y="241" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="400" fill="#6B675F" style="">account and accept your award terms. We&#x27;ll walk you through each step.</text>
-<rect x="678" y="158" width="214" height="38" rx="19" fill="#FFFFFF" stroke="#EE5622" stroke-width="1.4"/>
-<circle cx="702" cy="177" r="8" fill="none" stroke="#EE5622" stroke-width="1.6"/>
-<line x1="702" y1="177" x2="702" y2="172" stroke="#EE5622" stroke-width="1.6" stroke-linecap="round"/>
-<line x1="702" y1="177" x2="706" y2="179" stroke="#EE5622" stroke-width="1.6" stroke-linecap="round"/>
-<text x="720" y="182" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#1A1310" style="">Accept by Nov 15, 2023</text>
+<rect x="150" y="256" width="214" height="38" rx="19" fill="#FFFFFF" stroke="#EE5622" stroke-width="1.4"/>
+<circle cx="174" cy="275" r="8" fill="none" stroke="#EE5622" stroke-width="1.6"/>
+<line x1="174" y1="275" x2="174" y2="270" stroke="#EE5622" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="174" y1="275" x2="178" y2="277" stroke="#EE5622" stroke-width="1.6" stroke-linecap="round"/>
+<text x="192" y="280" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#1A1310" style="">Accept by Nov 15, 2023</text>
 <line x1="112" y1="358" x2="112" y2="492" stroke="#EE5622" stroke-width="2.6" stroke-linecap="round"/>
 <line x1="112" y1="528" x2="112" y2="662" stroke="#CFCBC2" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 6"/>
 <circle cx="112" cy="340" r="15" fill="#EE5622"/>
