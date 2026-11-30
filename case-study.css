@@ -73,7 +73,10 @@ main{padding-top:var(--top)}
    brackets close in. */
 .fig{position:relative;margin-top:7vh}
 .plate{position:relative;background:var(--e2);padding:clamp(18px,4vw,60px);display:flex;justify-content:center;overflow:hidden}
-.plate > .shot{position:relative;width:min(100%,640px);background:var(--o);will-change:transform}
+/* the orange backing is only the duotone print; once the figure resolves it goes,
+   so any transparent part of an image shows the plate behind it */
+.plate > .shot{position:relative;width:min(100%,640px);will-change:transform;transition:background-color .9s var(--ease) .25s}
+.js .fig:not(.in) .plate > .shot{background-color:var(--o)}
 .plate.wide > .shot{width:min(100%,980px)}
 .plate img{display:block;width:100%;height:auto;transition:filter .9s var(--ease) .25s}
 .js .plate img{filter:grayscale(1) contrast(1.12);mix-blend-mode:multiply}
