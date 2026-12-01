@@ -144,7 +144,7 @@ window.RON_CONTENT = {
       client: "Exit·0",
       year: "2026 to now",
       lead: false,
-      headline: "A mac + iphone app for one person's itch, Mac and iPhone apps out now.",
+      headline: "A Mac and iPhone app for one person's itch. Out now.",
       tags: ["Native app"],
       metrics: [
         { value: "16h 58m", unit: "", caption: "First commit to v1" },
