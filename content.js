@@ -117,7 +117,7 @@ window.RON_CONTENT = {
       cover: "3 Letter Daily · word game",
       motif: "target",
       shot: { kind: "mark", src: "assets/marks/three-letter-daily.svg" },
-      href: "case-studies/3-letter-daily/3 Letter Daily Case Study.html",
+      href: "case-studies/3-letter-daily/index.html",
       link: { label: "View case study", kind: "case", gated: false },
     },
     {

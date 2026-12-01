@@ -9,6 +9,11 @@
       "source": "/work/spoken-for",
       "destination": "/case-studies/spoken-for/",
       "permanent": true
+    },
+    {
+      "source": "/case-studies/3-letter-daily/3%20Letter%20Daily%20Case%20Study.html",
+      "destination": "/case-studies/3-letter-daily/",
+      "permanent": true
     }
   ]
 }
