@@ -78,7 +78,7 @@ nav ul a:hover{color:var(--o)}
    other five as a strip of equal columns. The panel follows whichever project was last hovered or
    focused. Each new image arrives in the orange duotone (.duo) and fades once to full colour over
    300ms, on the case study figure reveal's ease-out. */
-.work{position:relative;padding:14vh var(--pad) 12vh;border-top:1px solid rgba(236,234,228,.12);overflow-x:clip}
+.work{position:relative;padding:14vh var(--pad) 0;border-top:1px solid rgba(236,234,228,.12);overflow-x:clip}
 .work h2,.proc h2{font-family:var(--font-text);font-size:14px;font-weight:500;color:var(--g);margin-bottom:5vh}
 .wall{--gap:clamp(28px,3.4vw,56px);container-type:inline-size;display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:var(--gap);align-items:start}
 /* the list is as tall as the image beside it: the panel column is 65% of the wall less the gap, the image 16:10 of that */
@@ -108,8 +108,11 @@ nav ul a:hover{color:var(--o)}
 
 /* the strip: equal columns between thin rules; the current one gets an orange top rule and white text.
    Grey (#A8A39A on espresso) is 7.4:1. */
-.strip{margin-top:8vh}
-.strip ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;border-top:1px solid rgba(236,234,228,.16);border-bottom:1px solid rgba(236,234,228,.16)}
+/* edge to edge; no bottom rule of its own: the process section's top rule closes it */
+.strip{margin:8vh calc(var(--pad)*-1) 0}
+.strip ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;border-top:1px solid rgba(236,234,228,.16)}
+.strip li:first-child a{padding-left:var(--pad)}
+.strip li:last-child a{padding-right:var(--pad)}
 .strip li + li{border-left:1px solid rgba(236,234,228,.16)}
 .strip a{display:block;position:relative;height:100%;box-sizing:border-box;padding:20px clamp(14px,1.4vw,22px) 26px;text-decoration:none;color:var(--g)}
 .strip a::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--o);opacity:0}
@@ -214,6 +217,7 @@ nav ul a:hover{color:var(--o)}
   .strip ul::-webkit-scrollbar{display:none}
   .strip li{flex:0 0 66vw;scroll-snap-align:start}
   .strip li:last-child{border-right:1px solid rgba(236,234,228,.16)}
+  .strip li:first-child a,.strip li:last-child a{padding-left:clamp(14px,1.4vw,22px);padding-right:clamp(14px,1.4vw,22px)}
   .strip .thumb{margin-bottom:14px}
   .strip .nm{color:var(--p)}
   .gnum{font-size:min(44vw,26vh)}
