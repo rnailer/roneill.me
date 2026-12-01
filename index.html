@@ -146,16 +146,18 @@
     <h2>process</h2>
     <p class="ptitle tbj">how I build with <i>AI</i></p>
     <div class="gnum tbj" aria-hidden="true"><span class="reel" id="reel"><span>01</span><span>02</span><span>03</span><span><i>04</i></span></span></div>
-    <div class="gstep" id="gstep" aria-hidden="true"><div class="t tbj" id="gt">brief</div><p class="l" id="gl">I find out who's stuck, and where.</p></div>
+    <div class="gstep" id="gstep" aria-hidden="true"><div class="t tbj" id="gt">brief</div><p class="l" id="gl">I find out who's stuck, and where.</p>
+      <!-- all four stacked in one grid cell, so the panel is always as tall as the longest; home.js shows one -->
+      <p class="d" id="gd"><span class="on">Before any screens, I find the exact step where people give up. On Guided Tracker, that step was the same across flows, so I designed a pattern instead of a fix.</span><span>I use AI to explore directions fast, then pick, cut and refine by hand. This site started as three Figma directions.</span><span>I write the rules and the checks, and Claude Code writes most of the code. That's how Exit·0 went from first commit to a shipped Mac app.</span><span>AI agents catch the obvious breaks first, so people's time goes on the real questions. Sonarchy's first live night had 24 players, most of them strangers.</span></p></div>
     <div class="ruler">
       <div class="tk"></div><div class="tk2"></div><div class="fill" id="fill"></div>
       <div class="mk bk" id="mk" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span id="mkv">0%</span></div>
-      <!-- home.js reads each step's name and line from this list -->
+      <!-- home.js reads each step's name and line from this list; the detail (.dt) is read out here and shown in the panel above -->
       <ol class="sts">
-        <li class="st"><b>01 brief</b><small>I find out who's stuck, and where.</small></li>
-        <li class="st"><b>02 design</b><small>AI makes the options. I make the calls.</small></li>
-        <li class="st"><b>03 build</b><small>Built with Claude Code, in the real stack.</small></li>
-        <li class="st"><b>04 ship</b><small>Tested with AI agents, then with people.</small></li>
+        <li class="st"><b>01 brief</b><small>I find out who's stuck, and where.</small><span class="sr dt">Before any screens, I find the exact step where people give up. On Guided Tracker, that step was the same across flows, so I designed a pattern instead of a fix.</span></li>
+        <li class="st"><b>02 design</b><small>AI makes the options. I make the calls.</small><span class="sr dt">I use AI to explore directions fast, then pick, cut and refine by hand. This site started as three Figma directions.</span></li>
+        <li class="st"><b>03 build</b><small>Built with Claude Code, in the real stack.</small><span class="sr dt">I write the rules and the checks, and Claude Code writes most of the code. That's how Exit·0 went from first commit to a shipped Mac app.</span></li>
+        <li class="st"><b>04 ship</b><small>Tested with AI agents, then with people.</small><span class="sr dt">AI agents catch the obvious breaks first, so people's time goes on the real questions. Sonarchy's first live night had 24 players, most of them strangers.</span></li>
       </ol>
     </div>
   </div>

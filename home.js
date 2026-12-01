@@ -99,6 +99,7 @@ addEventListener('pageshow',function(){picks.forEach(function(p){p.querySelector
    each part, then rolls to the next. Names and lines come from the ruler's list in index.html. */
 var proc=$('process'),reel=$('reel'),gstep=$('gstep'),fill=$('fill'),mk=$('mk'),mkv=$('mkv'),sts=[].slice.call(document.querySelectorAll('.st')),lastC=-1;
 var NM=sts.map(function(s){return s.querySelector('b').textContent.replace(/^\d+\s*/,'')}),LN=sts.map(function(s){return s.querySelector('small').textContent});
+var GD=[].slice.call(document.querySelectorAll('#gd span'));
 var io=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
 function drawProc(){
   var p=RM?1:prog(proc),q=p*4,idx=Math.min(3,Math.floor(q)),local=clamp(q-idx);
@@ -106,7 +107,7 @@ function drawProc(){
   reel.style.transform='translate3d(0,'+(-r)+'em,0)';
   fill.style.width=(p*100)+'%';mk.style.left=(p*100)+'%';mkv.textContent=Math.round(p*100)+'%';
   sts.forEach(function(s,i){if(RM||i<=idx)s.classList.add('seen')});
-  var shown=Math.round(r); if(shown!==lastC){lastC=shown;$('gt').textContent=NM[shown];$('gl').textContent=LN[shown];gstep.classList.remove('sw');void gstep.offsetWidth;if(!RM)gstep.classList.add('sw');}
+  var shown=Math.round(r); if(shown!==lastC){lastC=shown;$('gt').textContent=NM[shown];$('gl').textContent=LN[shown];GD.forEach(function(g,i){g.classList.toggle('on',i===shown)});gstep.classList.remove('sw');void gstep.offsetWidth;if(!RM)gstep.classList.add('sw');}
 }
 
 /* ---------- contact ---------- */

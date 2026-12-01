@@ -136,7 +136,11 @@ nav ul a:hover{color:var(--o)}
 .gstep{position:absolute;right:var(--pad);top:calc(var(--nav) + 30vh);width:min(34vw,440px)}
 .gstep .t{font-size:clamp(26px,4.4vw,72px)}
 .gstep .l{font-size:clamp(14px,1.3vw,19px);color:var(--g);line-height:1.5;margin-top:16px}
-.gstep.sw .t,.gstep.sw .l{animation:gin .45s cubic-bezier(.2,.8,.2,1)}
+/* the step's detail: smaller and grey (#A8A39A on espresso, 7.4:1) */
+.gstep .d{display:grid;margin-top:14px;max-width:45ch;font-size:clamp(13px,1vw,15px);line-height:1.55;color:var(--g)}
+.gstep .d span{grid-area:1/1;visibility:hidden}
+.gstep .d span.on{visibility:visible}
+.gstep.sw .t,.gstep.sw .l,.gstep.sw .d{animation:gin .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes gin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .ruler{position:absolute;left:var(--pad);right:var(--pad);bottom:15vh;height:1px;background:rgba(236,234,228,.3)}
 .ruler .tk{position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,rgba(236,234,228,.4) 0 1px,transparent 1px 2.5%)}
@@ -219,6 +223,9 @@ nav ul a:hover{color:var(--o)}
   /* the lines do not fit under the ruler on a phone: off screen, still read out */
   .st small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+/* short phones (Safari with its bars showing): a smaller step number keeps the step's detail clear of the ruler */
+@media (max-width:760px) and (max-height:740px){.gnum{font-size:min(44vw,19vh)}}
+@media (max-width:760px) and (max-height:600px){.gnum{font-size:min(44vw,13vh);margin-top:12px}.gstep .d{margin-top:8px;line-height:1.45}}
 /* above the phone layout the row's line is shown under the panel; keep it in the link for assistive tech */
 @media (min-width:761px){.row p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 
