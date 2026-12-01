@@ -76,15 +76,16 @@ nav ul a:hover{color:var(--o)}
 /* ---------- scene 2: work ----------
    Desktop: the four selected projects (about 35%) beside one sticky image panel (about 65%), then the
    other five as a strip of equal columns. The panel follows whichever project was last hovered or
-   focused; on each swap home.js flickers the orange duotone (.duo) for about 200ms, then the image
-   rests in full colour. */
+   focused. Each new image arrives in the orange duotone (.duo) and fades once to full colour over
+   300ms, on the case study figure reveal's ease-out. */
 .work{position:relative;padding:14vh var(--pad) 12vh;border-top:1px solid rgba(236,234,228,.12);overflow-x:clip}
 .work h2,.proc h2{font-family:var(--font-text);font-size:14px;font-weight:500;color:var(--g);margin-bottom:5vh}
-.wall{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:clamp(28px,3.4vw,56px);align-items:start}
-.rows{list-style:none}
-.rows li{border-top:1px solid rgba(236,234,228,.1)}
+.wall{--gap:clamp(28px,3.4vw,56px);container-type:inline-size;display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:var(--gap);align-items:start}
+/* the list is as tall as the image beside it: the panel column is 65% of the wall less the gap, the image 16:10 of that */
+.rows{list-style:none;display:flex;flex-direction:column;height:calc((100cqw - var(--gap))*.65*.625)}
+.rows li{flex:1;display:flex;border-top:1px solid rgba(236,234,228,.1)}
 .rows li:last-child{border-bottom:1px solid rgba(236,234,228,.1)}
-.row{display:flex;align-items:baseline;gap:14px;padding:3vh 0 2.4vh;text-decoration:none}
+.row{flex:1;display:flex;flex-wrap:wrap;align-content:center;align-items:baseline;gap:0 14px;text-decoration:none}
 .row em{font-style:normal;font-size:13px;font-weight:500;color:var(--o);width:24px;flex:none}
 /* unlit names: .37 is the lowest opacity that clears 3:1 for large text (paper over espresso gives #68635E, 3.09:1) */
 .row .nm{font-size:clamp(22px,2.5vw,40px);opacity:.37;transition:opacity .3s;white-space:nowrap}
@@ -92,16 +93,16 @@ nav ul a:hover{color:var(--o)}
 .row .inline{display:none}
 .panel{position:sticky;top:calc(var(--nav) + 6vh)}
 /* fixed ratio, so nothing below moves when the image changes */
-.card{display:block;position:relative;aspect-ratio:16/10;background:var(--e2);overflow:hidden}
-.card img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0;opacity:0}
+.card{display:block;position:relative;aspect-ratio:16/10;background:var(--e2);overflow:hidden;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0;opacity:0;transition:filter .3s cubic-bezier(.2,.8,.2,1)}
 .card img.on{opacity:1}
-/* the Treble Games mark sits inside the frame; the 3 Letter Daily and Exit·0 covers show whole, on their own edge colour */
-.card img.mark,.strip .thumb.mark img{object-fit:contain;padding:16% 22%;box-sizing:border-box}
-.card img.fit,.strip .thumb img.fit{object-fit:contain;object-position:50% 50%}
-.card.duo{background:var(--o)}
-.card.duo img{filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
-.card .plus{position:absolute;right:16px;bottom:12px;color:#fff;font-size:20px;letter-spacing:.4em;z-index:2;opacity:0}
-.card.duo .plus{opacity:1}
+/* duotone: the image in greyscale, multiplied by an orange layer. .duo sets it with no transition;
+   removing .duo lets the greyscale and the orange fade out together (cubic-bezier(.2,.8,.2,1) is --ease in case-study.css) */
+.card::after{content:"";position:absolute;inset:0;background:var(--o);mix-blend-mode:multiply;opacity:0;pointer-events:none;transition:opacity .3s cubic-bezier(.2,.8,.2,1)}
+.card.duo::after{opacity:1;transition:none}
+.card.duo img{filter:grayscale(1) contrast(1.15);transition:none}
+.card .plus{position:absolute;right:16px;bottom:12px;color:#fff;font-size:20px;letter-spacing:.4em;z-index:2;opacity:0;transition:opacity .3s cubic-bezier(.2,.8,.2,1)}
+.card.duo .plus{opacity:1;transition:none}
 .pmeta{margin-top:22px;font-size:14px;font-weight:500;color:var(--g)}
 .pline{margin-top:6px;font-size:16px;line-height:1.5;color:rgba(236,234,228,.88);min-height:3em}
 
@@ -195,7 +196,8 @@ nav ul a:hover{color:var(--o)}
   /* phones: no panel and no hover. Each selected project is a card, image first; the strip scrolls sideways */
   .wall{grid-template-columns:minmax(0,1fr)}
   .panel{display:none}
-  .rows li,.rows li:last-child{border:0}
+  .rows{display:block;height:auto}
+  .rows li,.rows li:last-child{display:block;border:0}
   .rows li + li{margin-top:44px}
   .row{flex-wrap:wrap;padding:0;gap:0 12px}
   .row .inline,.strip .thumb{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--e2)}
@@ -209,8 +211,6 @@ nav ul a:hover{color:var(--o)}
   .strip li{flex:0 0 66vw;scroll-snap-align:start}
   .strip li:last-child{border-right:1px solid rgba(236,234,228,.16)}
   .strip .thumb{margin-bottom:14px}
-  .strip .thumb.mark img{object-fit:contain}
-  .strip .thumb img.fit{object-fit:contain;object-position:50% 50%}
   .strip .nm{color:var(--p)}
   .gnum{font-size:min(44vw,26vh)}
   .gstep{position:static;width:auto;margin-top:2vw}

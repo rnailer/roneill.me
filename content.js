@@ -22,7 +22,7 @@ window.RON_CONTENT = {
       client: "Fidelity",
       year: "2023",
       lead: true,
-      headline: "Collapsed two broken flows into one guided experience, acceptance up 64%",
+      headline: "Collapsed two broken flows into one guided experience. Award acceptance up 64%, my team's result.",
       tags: ["Systems design"],
       metrics: [
         { value: "64", unit: "%", caption: "Lift in award acceptance (SPS pilot)" },
@@ -126,7 +126,7 @@ window.RON_CONTENT = {
       client: "Lonán",
       year: "2026",
       lead: false,
-      headline: "a practice companion for kids, tested before it's built",
+      headline: "A practice companion for kids, tested before it's built",
       tags: ["In testing"],
       metrics: [
         { value: "32", unit: "s", caption: "Film that explains the whole idea" },
@@ -144,7 +144,7 @@ window.RON_CONTENT = {
       client: "Exit·0",
       year: "2026 to now",
       lead: false,
-      headline: "a mac + iphone app for one person's itch, now looking for testers",
+      headline: "A mac + iphone app for one person's itch, Mac and iPhone apps out now.",
       tags: ["Native app"],
       metrics: [
         { value: "16h 58m", unit: "", caption: "First commit to v1" },

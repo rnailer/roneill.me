@@ -67,19 +67,19 @@ function drawScene(){
    Every project link (the four rows and the five strip columns) has data-k, its image in the panel.
    Hovering or focusing one swaps the panel to it and it stays there until another is chosen; Guided
    Tracker is the default. The caption under the panel repeats the link's data-meta (client and year)
-   and its own line. On each swap the orange duotone flickers on, off, on, off over about 200ms
-   (.duo on the card), then the image rests in full colour; reduced motion swaps with no flicker. */
+   and its own line. Each new image starts in the orange duotone and fades once to full colour over
+   300ms (.duo on the card); reduced motion swaps instantly with no orange. */
 var picks=[].slice.call(document.querySelectorAll('#work [data-k]:not(img)')),
-    card=$('card'),cimgs=[].slice.call(card.querySelectorAll('img')),current=0,flick=[];
+    card=$('card'),cimgs=[].slice.call(card.querySelectorAll('img')),current=0;
 function show(k){ if(k===current) return; current=k;
   var a=picks.filter(function(p){return +p.getAttribute('data-k')===k})[0];
   picks.forEach(function(p){var on=p===a;p.classList.toggle(p.classList.contains('row')?'lit':'on',on)});
   cimgs.forEach(function(m){m.classList.toggle('on',+m.getAttribute('data-k')===k)});
   card.href=a.getAttribute('href'); card.setAttribute('aria-label',a.querySelector('.nm').textContent);
   $('pmeta').textContent=a.getAttribute('data-meta'); $('pline').textContent=a.querySelector('p').textContent;
-  flick.forEach(clearTimeout); flick=[]; card.classList.remove('duo');
-  if(RM) return;
-  [[0,1],[70,0],[120,1],[200,0]].forEach(function(s){flick.push(setTimeout(function(){card.classList.toggle('duo',!!s[1])},s[0]))});
+  /* start in the duotone with no transition, then let it fade (home.css) */
+  card.classList.remove('duo'); if(RM) return;
+  card.classList.add('duo'); void card.offsetWidth; card.classList.remove('duo');
 }
 picks.forEach(function(p){
   var k=+p.getAttribute('data-k');
