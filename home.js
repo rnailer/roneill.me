@@ -2,9 +2,8 @@
    home.js — scroll-driven motion for the homepage (index.html).
    Built from designRef/motion-prototype.html. Vanilla, no dependencies.
 
-   One requestAnimationFrame pass per scroll or resize draws four things:
+   One requestAnimationFrame pass per scroll or resize draws three things:
      drawScene    hero iris, then the three stats on the instrument
-     drawWork     row slide-in, and which row the image panel follows
      drawProc     the process gauge: rolling step number, step name, ruler
      drawContact  the email address sliding in
    With prefers-reduced-motion, <html> gets .rm: nothing is pinned or
@@ -64,46 +63,36 @@ function drawScene(){
   if(idx!==lastStat){lastStat=idx;sl.textContent=S.l;ss.textContent=S.s;si.textContent='00'+(idx+1)}
 }
 
-/* ---------- scene 2: work wall ----------
-   Each row's own <p> is the source for the panel's meta and line: "Fidelity, 2023. Collapsed…"
-   splits at the first full stop. */
-var rows=[].slice.call(document.querySelectorAll('.row')),imgs=[].slice.call(document.querySelectorAll('#card img'));
-var META=[],LINE=[];
-rows.forEach(function(r){var t=r.querySelector('p').textContent,c=t.indexOf('. ');META.push(t.slice(0,c));LINE.push(t.slice(c+2))});
-var hovered=-1,current=0;
-function light(i){ if(i===current) return; current=i;
-  rows.forEach(function(r,j){r.classList.toggle('lit',j===i)});
-  imgs.forEach(function(m,j){m.classList.toggle('on',j===i);if(j===i)m.removeAttribute('aria-hidden');else m.setAttribute('aria-hidden','true')});
-  $('pmeta').textContent=META[i]; $('pline').textContent=LINE[i]; $('bar').style.setProperty('--w',((i+1)*100/rows.length)+'%'); }
-rows.forEach(function(r,i){
-  r.addEventListener('mouseenter',function(){hovered=i;light(i)});
-  r.addEventListener('mouseleave',function(){hovered=-1});
-  r.addEventListener('focus',function(){hovered=i;light(i)});
-  r.addEventListener('blur',function(){hovered=-1});
-  /* [data-vt] rows lead to a page that names its title "case-title": naming the clicked project
-     name the same lets the browser carry it across. Ignored where cross-document view transitions
-     are unsupported, and switched off for reduced motion in the CSS. */
-  if(r.hasAttribute('data-vt')) r.addEventListener('click',function(){r.querySelector('.tbj').style.viewTransitionName='case-title'});
-});
-addEventListener('pageshow',function(){rows.forEach(function(r){r.querySelector('.tbj').style.viewTransitionName=''})});
-/* "more work" links in the same way: the link text itself carries into the case study title */
-var moreVT=[].slice.call(document.querySelectorAll('.more a[data-vt]'));
-moreVT.forEach(function(a){a.addEventListener('click',function(){a.style.viewTransitionName='case-title'})});
-addEventListener('pageshow',function(){moreVT.forEach(function(a){a.style.viewTransitionName=''})});
-var card=$('card');
-$('work').addEventListener('mousemove',function(e){ if(RM) return;
-  var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
-  card.style.setProperty('--tx',(x*-18).toFixed(1)+'px'); card.style.setProperty('--ty',(y*-12).toFixed(1)+'px'); });
-function drawWork(){
-  var mid=innerHeight*.5,best=0,bd=1e9;
-  rows.forEach(function(r,i){var b=r.getBoundingClientRect();var c=b.top+b.height/2;
-    var d=Math.abs(c-mid); if(d<bd){bd=d;best=i}
-    if(!RM){var vis=clamp((innerHeight-b.top)/(innerHeight*.55)); var off=(1-ease(vis))*(i%2?1:-1)*14;
-      r.style.transform='translate3d('+off.toFixed(2)+'vw,0,0)';}
-  });
-  /* the row nearest the middle of the screen is lit, unless one is hovered or focused */
-  if(hovered<0) light(best);
+/* ---------- scene 2: work ----------
+   Every project link (the four rows and the five strip columns) has data-k, its image in the panel.
+   Hovering or focusing one swaps the panel to it and it stays there until another is chosen; Guided
+   Tracker is the default. The caption under the panel repeats the link's data-meta (client and year)
+   and its own line. On each swap the orange duotone flickers on, off, on, off over about 200ms
+   (.duo on the card), then the image rests in full colour; reduced motion swaps with no flicker. */
+var picks=[].slice.call(document.querySelectorAll('#work [data-k]:not(img)')),
+    card=$('card'),cimgs=[].slice.call(card.querySelectorAll('img')),current=0,flick=[];
+function show(k){ if(k===current) return; current=k;
+  var a=picks.filter(function(p){return +p.getAttribute('data-k')===k})[0];
+  picks.forEach(function(p){var on=p===a;p.classList.toggle(p.classList.contains('row')?'lit':'on',on)});
+  cimgs.forEach(function(m){m.classList.toggle('on',+m.getAttribute('data-k')===k)});
+  card.href=a.getAttribute('href'); card.setAttribute('aria-label',a.querySelector('.nm').textContent);
+  $('pmeta').textContent=a.getAttribute('data-meta'); $('pline').textContent=a.querySelector('p').textContent;
+  flick.forEach(clearTimeout); flick=[]; card.classList.remove('duo');
+  if(RM) return;
+  [[0,1],[70,0],[120,1],[200,0]].forEach(function(s){flick.push(setTimeout(function(){card.classList.toggle('duo',!!s[1])},s[0]))});
 }
+picks.forEach(function(p){
+  var k=+p.getAttribute('data-k');
+  p.addEventListener('mouseenter',function(){show(k)});
+  p.addEventListener('focus',function(){show(k)});
+});
+/* [data-vt] links lead to a page that names its title "case-title": naming the clicked project's name
+   the same lets the browser carry it across. The panel link borrows the name of the project it shows.
+   Ignored where cross-document view transitions are unsupported, and off for reduced motion in the CSS. */
+function vt(a){var n=a.querySelector('.nm'); if(n) n.style.viewTransitionName='case-title'}
+picks.forEach(function(p){p.addEventListener('click',function(){vt(p)})});
+card.addEventListener('click',function(){vt(picks.filter(function(p){return +p.getAttribute('data-k')===current})[0])});
+addEventListener('pageshow',function(){picks.forEach(function(p){p.querySelector('.nm').style.viewTransitionName=''})});
 
 /* ---------- scene 3: process gauge ----------
    The scroll is split into four equal parts, one per step. The number holds for the first 62% of
@@ -125,7 +114,7 @@ var mail=$('mail'),contact=$('contact');
 function drawContact(){ if(RM) return; var b=contact.getBoundingClientRect(); var v=clamp((innerHeight-b.top)/(innerHeight*.9)); mail.style.transform='translate3d('+((1-ease(v))*22).toFixed(2)+'vw,0,0)'; }
 
 var ticking=false;
-function frame(){ticking=false;drawScene();drawWork();drawProc();drawContact();}
+function frame(){ticking=false;drawScene();drawProc();drawContact();}
 function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
 frame();

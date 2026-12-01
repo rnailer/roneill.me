@@ -93,39 +93,47 @@
   </div>
 </section>
 
-<!-- Scene 2. Work wall: names on the left, one sticky image panel on the right that follows the lit row.
-     On phones the panel is hidden and each row carries its own image and line. -->
+<!-- Scene 2. Work: four selected projects on the left, one sticky image panel on the right, and the other
+     five in a strip underneath. Hovering or focusing any project swaps the panel to it (home.js).
+     Names, lines and years come from content.js. On phones the panel is hidden: each selected project
+     is a card with its own image, and the strip scrolls sideways with a small image on each column. -->
 <section class="work" id="work" tabindex="-1">
-  <h2>selected work</h2>
   <div class="wall">
-    <ul class="rows" id="rows">
-      <li><a class="row lit" href="case-studies/guided-tracker/index.html" data-i="0" data-vt data-lock="open case study"><em>01</em><span class="tbj" data-lockbox>Guided Tracker</span><span class="inline"><img src="case-studies/guided-tracker/assets/guided-tracker-02-progress.svg" alt="" loading="lazy" decoding="async"></span><p>Fidelity, 2023. Collapsed two broken flows into one guided experience. Award acceptance up 64%, my team's result.</p></a></li>
-      <li><a class="row" href="case-studies/fidelity-finops/index.html" data-i="1" data-vt data-lock="open case study"><em>02</em><span class="tbj" data-lockbox>FinOps</span><span class="inline"><img src="case-studies/fidelity-finops/assets/img/opportunities-table.png" alt="" loading="lazy" decoding="async"></span><p>Fidelity, 2026. Gave a FinOps chatbot a dashboard that shows engineers what to fix first.</p></a></li>
-      <li><a class="row" href="case-studies/sonarchy/Sonarchy%20Case%20Study.html" data-i="2" data-vt data-lock="open case study"><em>03</em><span class="tbj" data-lockbox>Sonarchy</span><span class="inline"><img src="case-studies/sonarchy/assets/og-sonarchy.jpg" alt="" loading="lazy" decoding="async"></span><p>2026 to now. A party game I designed three times.</p></a></li>
-      <li><a class="row" href="case-studies/spoken-for/index.html" data-i="3" data-vt data-lock="open case study"><em>04</em><span class="tbj" data-lockbox>Spoken For</span><span class="inline"><img src="case-studies/spoken-for/img/hero-three-directions.jpg" alt="" loading="lazy" decoding="async"></span><p>2026 to now. A wedding website studio where an AI asks the questions and I do the design.</p></a></li>
-    </ul>
-    <aside class="panel" id="panel" aria-label="Project preview">
-      <div class="card" id="card">
-        <div class="bar" id="bar"></div>
-        <img class="on" alt="Guided Tracker progress screen for Theta Corporation" src="case-studies/guided-tracker/assets/guided-tracker-02-progress.svg" decoding="async">
-        <img aria-hidden="true" alt="FinOps opportunities table for Theta" src="case-studies/fidelity-finops/assets/img/opportunities-table.png" loading="lazy" decoding="async">
-        <img aria-hidden="true" alt="Sonarchy phone screens" src="case-studies/sonarchy/assets/og-sonarchy.jpg" loading="lazy" decoding="async">
-        <img aria-hidden="true" alt="Three Spoken For wedding site directions" src="case-studies/spoken-for/img/hero-three-directions.jpg" loading="lazy" decoding="async">
+    <div class="pick">
+      <h2>selected work</h2>
+      <ul class="rows" id="rows">
+        <li><a class="row lit" href="case-studies/guided-tracker/index.html" data-k="0" data-meta="Fidelity, 2023" data-vt data-lock="open case study"><span class="inline"><img src="case-studies/guided-tracker/assets/guided-tracker-02-progress.svg" alt="" loading="lazy" decoding="async"></span><em>01</em><span class="tbj nm" data-lockbox>Guided Tracker</span><p>Collapsed two broken flows into one guided experience, acceptance up 64%</p></a></li>
+        <li><a class="row" href="case-studies/fidelity-finops/index.html" data-k="1" data-meta="Fidelity, 2026" data-vt data-lock="open case study"><span class="inline"><img src="case-studies/fidelity-finops/assets/img/release-application.png" alt="" loading="lazy" decoding="async"></span><em>02</em><span class="tbj nm" data-lockbox>FinOps</span><p>Gave a FinOps chatbot a dashboard that shows engineers what to fix first</p></a></li>
+        <li><a class="row" href="case-studies/sonarchy/Sonarchy%20Case%20Study.html" data-k="2" data-meta="2026 to now" data-vt data-lock="open case study"><span class="inline"><img src="case-studies/sonarchy/assets/og-sonarchy.jpg" alt="" loading="lazy" decoding="async"></span><em>03</em><span class="tbj nm" data-lockbox>Sonarchy</span><p>A party game I designed three times</p></a></li>
+        <li><a class="row" href="case-studies/spoken-for/index.html" data-k="3" data-meta="2026 to now" data-vt data-lock="open case study"><span class="inline"><img src="case-studies/spoken-for/img/hero-three-directions.jpg" alt="" loading="lazy" decoding="async"></span><em>04</em><span class="tbj nm" data-lockbox>Spoken For</span><p>A wedding website studio where an AI asks the questions and I do the design</p></a></li>
+      </ul>
+    </div>
+    <div class="panel" id="panel">
+      <a class="card" id="card" href="case-studies/guided-tracker/index.html" aria-label="Guided Tracker" data-lock="open case study">
+        <img class="on" data-k="0" alt="" src="case-studies/guided-tracker/assets/guided-tracker-02-progress.svg" decoding="async">
+        <img data-k="1" alt="" src="case-studies/fidelity-finops/assets/img/release-application.png" decoding="async">
+        <img data-k="2" alt="" src="case-studies/sonarchy/assets/og-sonarchy.jpg" decoding="async">
+        <img data-k="3" alt="" src="case-studies/spoken-for/img/hero-three-directions.jpg" decoding="async" style="object-position:50% 30%">
+        <img data-k="4" alt="" src="case-studies/fidelity-exercise-flow/assets/shots/exercise-flow-01-cash-or-shares.svg" decoding="async">
+        <img data-k="5" alt="" src="case-studies/treble-games/img/treble-logomark-dark.svg" decoding="async" class="mark">
+        <img data-k="6" alt="" src="case-studies/treble-games/img/og-3ld.png" decoding="async" class="fit" style="background:#FFD22F">
+        <img data-k="7" alt="" src="case-studies/lonan/assets/intro-poster.webp" decoding="async">
+        <img data-k="8" alt="" src="case-studies/exit0/img/og-exit0.jpg" decoding="async" class="fit" style="background:#0E0E0E">
         <span class="plus" aria-hidden="true">+ + +</span>
-      </div>
-      <!-- repeats the lit row's own line, which assistive tech already has from the link -->
+      </a>
+      <!-- repeats the current project's own year and line, which assistive tech already has from its link -->
       <p class="pmeta" id="pmeta" aria-hidden="true">Fidelity, 2023</p>
-      <p class="pline" id="pline" aria-hidden="true">Collapsed two broken flows into one guided experience. Award acceptance up 64%, my team's result.</p>
-    </aside>
+      <p class="pline" id="pline" aria-hidden="true">Collapsed two broken flows into one guided experience, acceptance up 64%</p>
+    </div>
   </div>
-  <div class="more">
-    <b id="more-h">more work</b>
+  <div class="strip">
+    <h3 class="sr" id="more-h">more work</h3>
     <ul aria-labelledby="more-h">
-      <li><a href="case-studies/fidelity-exercise-flow/index.html" data-vt data-lock="open case study">exercise flow</a></li>
-      <li><a href="case-studies/treble-games/index.html" data-vt data-lock="open case study">treble games</a></li>
-      <li><a href="case-studies/3-letter-daily/3%20Letter%20Daily%20Case%20Study.html" data-vt data-lock="open case study">3 letter daily</a></li>
-      <li><a href="case-studies/lonan/index.html" data-vt data-lock="open case study">lonán</a></li>
-      <li><a href="case-studies/exit0/index.html" data-vt data-lock="open case study">exit·0</a></li>
+      <li><a href="case-studies/fidelity-exercise-flow/index.html" data-k="4" data-meta="Fidelity, 2025" data-vt data-lock="open case study"><span class="thumb"><img src="case-studies/fidelity-exercise-flow/assets/shots/exercise-flow-01-cash-or-shares.svg" alt="" loading="lazy" decoding="async"></span><em>05</em><b class="nm">Exercise flow</b><p>Rebuilt stock-option exercise around one number: what you'll receive</p></a></li>
+      <li><a href="case-studies/treble-games/index.html" data-k="5" data-meta="2026 to now" data-vt data-lock="open case study"><span class="thumb mark"><img src="case-studies/treble-games/img/treble-logomark-dark.svg" alt="" loading="lazy" decoding="async"></span><em>06</em><b class="nm">Treble Games</b><p>Where I build with AI outside work, and ship</p></a></li>
+      <li><a href="case-studies/3-letter-daily/3%20Letter%20Daily%20Case%20Study.html" data-k="6" data-meta="2026" data-vt data-lock="open case study"><span class="thumb"><img src="case-studies/treble-games/img/og-3ld.png" alt="" loading="lazy" decoding="async" class="fit" style="background:#FFD22F"></span><em>07</em><b class="nm">3 Letter Daily</b><p>A daily word puzzle shipped in a weekend</p></a></li>
+      <li><a href="case-studies/lonan/index.html" data-k="7" data-meta="2026" data-vt data-lock="open case study"><span class="thumb"><img src="case-studies/lonan/assets/intro-poster.webp" alt="" loading="lazy" decoding="async"></span><em>08</em><b class="nm">Lonán</b><p>a practice companion for kids, tested before it's built</p></a></li>
+      <li><a href="case-studies/exit0/index.html" data-k="8" data-meta="2026 to now" data-vt data-lock="open case study"><span class="thumb"><img src="case-studies/exit0/img/og-exit0.jpg" alt="" loading="lazy" decoding="async" class="fit" style="background:#0E0E0E"></span><em>09</em><b class="nm">Exit·0</b><p>a mac + iphone app for one person's itch, now looking for testers</p></a></li>
     </ul>
   </div>
 </section>

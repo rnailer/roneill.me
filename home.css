@@ -73,33 +73,52 @@ nav ul a:hover{color:var(--o)}
 .reg{position:absolute;color:var(--e);font-size:20px;line-height:1}
 .reg.a{left:18px;top:14px}.reg.b{right:18px;top:14px}.reg.c{left:18px;bottom:14px}.reg.d{right:18px;bottom:14px}
 
-/* ---------- scene 2: work wall ---------- */
+/* ---------- scene 2: work ----------
+   Desktop: the four selected projects (about 35%) beside one sticky image panel (about 65%), then the
+   other five as a strip of equal columns. The panel follows whichever project was last hovered or
+   focused; on each swap home.js flickers the orange duotone (.duo) for about 200ms, then the image
+   rests in full colour. */
 .work{position:relative;padding:14vh var(--pad) 12vh;border-top:1px solid rgba(236,234,228,.12);overflow-x:clip}
 .work h2,.proc h2{font-family:var(--font-text);font-size:14px;font-weight:500;color:var(--g);margin-bottom:5vh}
-.wall{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,32vw);gap:4vw;align-items:start}
+.wall{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:clamp(28px,3.4vw,56px);align-items:start}
 .rows{list-style:none}
 .rows li{border-top:1px solid rgba(236,234,228,.1)}
 .rows li:last-child{border-bottom:1px solid rgba(236,234,228,.1)}
-.row{display:flex;align-items:baseline;gap:18px;padding:3.4vh 0 2.6vh;text-decoration:none;will-change:transform}
-.row em{font-style:normal;font-size:14px;font-weight:500;color:var(--o);width:28px;flex:none}
+.row{display:flex;align-items:baseline;gap:14px;padding:3vh 0 2.4vh;text-decoration:none}
+.row em{font-style:normal;font-size:13px;font-weight:500;color:var(--o);width:24px;flex:none}
 /* unlit names: .37 is the lowest opacity that clears 3:1 for large text (paper over espresso gives #68635E, 3.09:1) */
-.row .tbj{font-size:clamp(34px,5.5vw,96px);opacity:.37;transition:opacity .35s;white-space:nowrap}
-.row.lit .tbj{opacity:1}
+.row .nm{font-size:clamp(22px,2.5vw,40px);opacity:.37;transition:opacity .3s;white-space:nowrap}
+.row.lit .nm{opacity:1}
 .row .inline{display:none}
-.panel{position:sticky;top:calc(var(--nav) + 9vh)}
-.card{position:relative;aspect-ratio:4/3;background:var(--o);overflow:hidden;transform:translate3d(var(--tx,0px),var(--ty,0px),0);transition:transform .3s ease-out}
-.card img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top left;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;opacity:0;transition:opacity .45s,filter .45s}
+.panel{position:sticky;top:calc(var(--nav) + 6vh)}
+/* fixed ratio, so nothing below moves when the image changes */
+.card{display:block;position:relative;aspect-ratio:16/10;background:var(--e2);overflow:hidden}
+.card img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0;opacity:0}
 .card img.on{opacity:1}
-.card:hover img{filter:none;mix-blend-mode:normal}
-.card .plus{position:absolute;right:16px;bottom:12px;color:#fff;font-size:20px;letter-spacing:.4em;mix-blend-mode:normal;z-index:2}
-.card .bar{position:absolute;left:0;top:0;height:3px;background:var(--e);width:var(--w,25%);transition:width .45s;z-index:2}
-.pmeta{margin-top:26px;font-size:14px;font-weight:500;color:var(--g)}
-.pline{margin-top:8px;font-size:16px;line-height:1.5;color:rgba(236,234,228,.88);min-height:4.5em}
-.more{margin-top:7vh;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 28px;font-size:14px;color:var(--g)}
-.more b{color:var(--p);font-weight:500}
-.more ul{display:contents;list-style:none}
-.more a{display:inline-block;padding:8px 0;text-decoration:none}
-.more a:hover{color:var(--o)}
+/* the Treble Games mark sits inside the frame; the 3 Letter Daily and Exit·0 covers show whole, on their own edge colour */
+.card img.mark,.strip .thumb.mark img{object-fit:contain;padding:16% 22%;box-sizing:border-box}
+.card img.fit,.strip .thumb img.fit{object-fit:contain;object-position:50% 50%}
+.card.duo{background:var(--o)}
+.card.duo img{filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.card .plus{position:absolute;right:16px;bottom:12px;color:#fff;font-size:20px;letter-spacing:.4em;z-index:2;opacity:0}
+.card.duo .plus{opacity:1}
+.pmeta{margin-top:22px;font-size:14px;font-weight:500;color:var(--g)}
+.pline{margin-top:6px;font-size:16px;line-height:1.5;color:rgba(236,234,228,.88);min-height:3em}
+
+/* the strip: equal columns between thin rules; the current one gets an orange top rule and white text.
+   Grey (#A8A39A on espresso) is 7.4:1. */
+.strip{margin-top:8vh}
+.strip ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;border-top:1px solid rgba(236,234,228,.16);border-bottom:1px solid rgba(236,234,228,.16)}
+.strip li + li{border-left:1px solid rgba(236,234,228,.16)}
+.strip a{display:block;position:relative;height:100%;box-sizing:border-box;padding:20px clamp(14px,1.4vw,22px) 26px;text-decoration:none;color:var(--g)}
+.strip a::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--o);opacity:0}
+.strip a.on::before{opacity:1}
+.strip em{display:block;font-style:normal;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.strip .nm{display:block;margin-top:14px;font-size:15px;font-weight:500}
+.strip p{margin-top:8px;font-size:13px;line-height:1.5}
+.strip a.on{color:var(--p)}
+.strip a.on em{color:var(--o)}
+.strip .thumb{display:none}
 
 /* ---------- scene 3: process (gauge) ----------
    One giant step number rolls 01 to 04, the step's name and line sit beside it, and a ruler along
@@ -173,13 +192,26 @@ nav ul a:hover{color:var(--o)}
   /* the small claim and proof line arrive as the iris closes, so the claim is never on screen twice (--k is set by home.js) */
   .js .claim-s,.js .proof-s{opacity:var(--k,0)}
   .rm .claim-s,.rm .proof-s{opacity:1}
+  /* phones: no panel and no hover. Each selected project is a card, image first; the strip scrolls sideways */
   .wall{grid-template-columns:minmax(0,1fr)}
   .panel{display:none}
-  .row{flex-wrap:wrap}
-  .row .tbj{font-size:8.5vw}  /* the prototype's 11.2vw pushed "guided tracker" off a 390px screen */
-  .row .inline{display:block;flex-basis:100%;margin-top:14px;aspect-ratio:16/10;background:var(--o);position:relative;overflow:hidden}
-  .row .inline img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top left;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+  .rows li,.rows li:last-child{border:0}
+  .rows li + li{margin-top:44px}
+  .row{flex-wrap:wrap;padding:0;gap:0 12px}
+  .row .inline,.strip .thumb{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--e2)}
+  .row .inline{flex-basis:100%;margin-bottom:18px}
+  .row .inline img,.strip .thumb img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0}
+  .row .nm{font-size:8.5vw;opacity:1}
   .row p{flex-basis:100%;font-size:14px;color:var(--g);margin-top:10px;line-height:1.45}
+  .strip{margin:56px calc(var(--pad)*-1) 0}
+  .strip ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+  .strip ul::-webkit-scrollbar{display:none}
+  .strip li{flex:0 0 66vw;scroll-snap-align:start}
+  .strip li:last-child{border-right:1px solid rgba(236,234,228,.16)}
+  .strip .thumb{margin-bottom:14px}
+  .strip .thumb.mark img{object-fit:contain}
+  .strip .thumb img.fit{object-fit:contain;object-position:50% 50%}
+  .strip .nm{color:var(--p)}
   .gnum{font-size:min(44vw,26vh)}
   .gstep{position:static;width:auto;margin-top:2vw}
   .ruler{bottom:16vh}
@@ -187,7 +219,7 @@ nav ul a:hover{color:var(--o)}
   /* the lines do not fit under the ruler on a phone: off screen, still read out */
   .st small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
-/* above the phone layout the row's description lives in the side panel; keep it for assistive tech */
+/* above the phone layout the row's line is shown under the panel; keep it in the link for assistive tech */
 @media (min-width:761px){.row p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 
 /* a project name carries into its case study title (cross-document view transition, where supported) */
@@ -207,8 +239,7 @@ nav ul a:hover{color:var(--o)}
 :is(.rm,html:not(.js)) .claim-b span b{animation:none;transform:none}
 :is(.rm,html:not(.js)) .statlist{width:auto;height:auto;overflow:visible;clip-path:none;right:var(--pad);bottom:120px;font-size:13px;color:var(--g);line-height:1.7;max-width:320px}
 :is(.rm,html:not(.js)) .pstage{min-height:100vh}
-:is(.rm,html:not(.js)) .row{transform:none!important}
-html:not(.js) .row .tbj{opacity:1}
+html:not(.js) .row .nm{opacity:1}
 html:not(.js) .st,html:not(.js) .st small{opacity:1}
 html:not(.js) .gnum,html:not(.js) .gstep,html:not(.js) .mk{display:none}
 @media (max-width:760px){
