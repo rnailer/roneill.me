@@ -28,7 +28,7 @@ window.RON_CONTENT = {
         { value: "64", unit: "%", caption: "Lift in award acceptance (SPS pilot)" },
         { value: "9", unit: "", caption: "Guided journeys built on the framework, after handoff" },
       ],
-      summary: "An onboarding redesign that lifted award acceptance by 64%, and the orchestration pattern behind it became a reusable framework across the platform. The brief was one flow; the delivery was an enterprise pattern adopted across nine guided journeys and three business units.",
+      summary: "An onboarding redesign that lifted award acceptance by 64% in the pilot. The tracker at its centre later became a pattern that other teams used to build nine guided journeys across three business units.",
       cover: "Fidelity · Guided Tracker",
       motif: "network",
       shot: { kind: "mark", src: "assets/marks/guided-tracker.svg", big: true },

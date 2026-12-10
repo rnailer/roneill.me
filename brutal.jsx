@@ -112,7 +112,7 @@ function Catalog(){
   // Proof, not process: three results. A card links to its case study only when one case study backs all of it.
   const proof = [
     { v:'+64', u:'%', c:"Award acceptance in the Guided Tracker pilot at Fidelity. My team's result.", href:'case-studies/guided-tracker/index.html', link:'Guided Tracker' },
-    { v:'9', u:'', c:'Guided journeys built on the framework I designed, after handoff', href:'case-studies/guided-tracker/index.html', link:'Guided Tracker' },
+    { v:'9', u:'', c:'Guided journeys other teams built on the tracker pattern, after handoff', href:'case-studies/guided-tracker/index.html', link:'Guided Tracker' },
     { v:'4', u:'', c:'Products of my own shipped solo with AI: Sonarchy, 3 Letter Daily, Exit\u00b70 and Spoken For' },
   ];
   return (
