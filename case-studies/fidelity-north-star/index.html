@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blackout">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fidelity · North Star for award events · Richard O'Neill</title>
+<!-- DRAFT: not linked from the home page. Remove this noindex when the page is approved. -->
+<meta name="robots" content="noindex">
+<script>
+  /* .js gates the hidden start states in case-study.css. .vt marks an arrival by view transition, so the title skips its own entrance. */
+  document.documentElement.classList.add('js');
+  addEventListener('pagereveal', function(e){ if (e.viewTransition) document.documentElement.classList.add('vt'); });
+</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="../../lockon.css">
+<link rel="stylesheet" href="../../case-study.css">
+<link rel="preload" href="/assets/fonts/tbj-ultra-centric-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- ── Favicons + manifest (roneill.me) ─────────────────────── -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#EE5622">
+
+  <!-- ── Open Graph / Twitter ─────────────────────────────────── -->
+  <meta name="description" content="An in-progress North Star vision for how plan administrators at Fidelity handle award events such as retirement. One review pattern, prototyped in code across three jobs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://roneill.me/case-studies/fidelity-north-star/">
+  <meta property="og:title" content="Fidelity · North Star for award events, Richard O'Neill">
+  <meta property="og:description" content="An in-progress North Star vision for how plan administrators at Fidelity handle award events such as retirement. One review pattern, prototyped in code across three jobs.">
+  <meta property="og:image" content="https://roneill.me/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Richard O'Neill, product designer.">
+  <meta property="og:locale" content="en_IE">
+  <meta property="og:site_name" content="roneill.me">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fidelity · North Star for award events, Richard O'Neill">
+  <meta name="twitter:description" content="An in-progress North Star vision for how plan administrators at Fidelity handle award events such as retirement. One review pattern, prototyped in code across three jobs.">
+  <meta name="twitter:image" content="https://roneill.me/og-image.png">
+  <meta name="twitter:image:alt" content="Richard O'Neill, product designer.">
+<style>
+  /* page-local: the today/proposed pairs in section 03, and the draft markers. */
+  .pts.tp li > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4vw;row-gap:6px}
+  .s > .pts.tp{margin-top:5vh}
+  .pts.tp h3{grid-column:1 / -1;margin-bottom:6px}
+  .pts.tp p{margin-top:0}
+  .pts.tp p b{display:block;font-size:13px;font-weight:500;margin-bottom:4px;color:var(--g)}
+  .pts.tp p.to{color:rgba(236,234,228,.92)}
+  .pts.tp p.to b{color:var(--o)}
+  @media (max-width:700px){.pts.tp li > div{grid-template-columns:minmax(0,1fr)}}
+  /* DRAFT ONLY: marks a fact still to be confirmed. Delete the rule and every .gap before publishing. */
+  .gap{display:inline;background:none;color:var(--o);border:1px dashed var(--o);padding:1px 6px;font-size:.82em;font-weight:500}
+</style>
+</head>
+<body>
+<a class="skip" href="#article">Skip to content</a>
+<header class="chrome">
+  <nav class="primary" aria-label="Primary">
+    <a class="logo tbj" href="../../index.html" data-lock="home">ron</a>
+    <ul>
+      <li><a href="../../index.html#work" data-lock="go">work</a></li>
+      <li><a href="../../index.html#process" data-lock="go">process</a></li>
+      <li><a href="../../index.html#about" data-lock="go">about</a></li>
+      <li><a href="../../index.html#contact" data-lock="go">contact</a></li>
+      <li><a href="../../cv.html" data-lock="open">cv</a></li>
+    </ul>
+  </nav>
+  <!-- Reading-progress ruler. The fill, marker and percentage are drawn by case-study.js; the links are the section nav. -->
+  <nav class="rbar" aria-label="Sections" style="--stations:8">
+    <div class="rtk"></div><div class="rtk2"></div><div class="rline"></div><div class="rfill" id="rfill"></div>
+    <div class="rmk bk" id="rmk" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span id="rpc">0%</span></div>
+    <ol class="rst" id="rst">
+      <li><a href="#c1" data-lock="jump"><em>01</em>The problem</a></li>
+      <li><a href="#c2" data-lock="jump"><em>02</em>The team</a></li>
+      <li><a href="#c3" data-lock="jump"><em>03</em>The story</a></li>
+      <li><a href="#c4" data-lock="jump"><em>04</em>One pattern</a></li>
+      <li><a href="#c5" data-lock="jump"><em>05</em>Lenses</a></li>
+      <li><a href="#c6" data-lock="jump"><em>06</em>AI-led version</a></li>
+      <li><a href="#c7" data-lock="jump"><em>07</em>How I worked</a></li>
+      <li><a href="#c8" data-lock="jump"><em>08</em>Where it stands</a></li>
+    </ol>
+  </nav>
+</header>
+
+<main id="top">
+<article id="article" tabindex="-1">
+  <div class="hero">
+    <p class="kick"><em>10</em>Case study</p>
+    <h1 class="title tbj long"><span><b>What a retirement does to an award, shown <i>before it happens</i></b></span><span class="tb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h1>
+    <div class="hgrid">
+      <div class="rv in"><p class="lede sm">A North Star vision for how plan administrators handle award events such as retirement on Fidelity's stock plan platform. The aim is to remove the manual fixes and service requests those events cause today. I structured the journey as a story, then tested in code whether <strong>one review pattern could run three very different jobs</strong>. It is in progress. It has been reviewed internally, not with customers, and nothing has shipped.</p></div>
+      <dl class="meta rv in" style="--i:2">
+      <div><dt>Company</dt><dd>Fidelity Investments</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Status</dt><dd>In progress · leadership session January 2027</dd></div>
+      <div><dt>Type</dt><dd>North Star vision · Enterprise · AI concept</dd></div>
+      <div><dt>Role</dt><dd>Principal UX Designer: journey stories, slides, three prototypes</dd></div>
+      </dl>
+    </div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="img/vision-fix-plan.png" width="2880" height="1800"
+        alt="A participant's page showing his awards on a timeline. A forfeited performance award is marked, and a panel beside it proposes a fix in three numbered steps, one of which waits for an answer from the administrator.">
+      <img class="narrow-only" src="img/vision-fix-plan-m.png" width="808" height="1420"
+        alt="A proposed fix plan in three steps: reverse the forfeiture, pro-rate for time worked, true up the expense. The second step asks whether to count time in full months or in days."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 01</em>The vision prototype: a forfeiture caught and a fix proposed in one step. Scripted, with fictional people and numbers.</figcaption></figure>
+  </div>
+
+  <section class="s" id="c1">
+    <p class="kick"><em>01</em>The problem</p>
+    <h2 class="rv">A code entered blind</h2>
+    <div class="body rv"><p>When an employee retires, the plan rules run on a code that HR enters, often without knowing its effect on that person's awards. Performance awards can be <strong>forfeited in full by mistake</strong>.</p>
+          <p>The plan administrator sees only the current state. To work out what happened they dig through reports, then raise a service request so operations can put it right. Operations reinstate the award and pro-rate it as <em>two separate jobs</em>.</p>
+          <p>I do not have numbers for what this costs: no service request volumes, and no time to fix.</p></div>
+    <div class="call"><span class="cb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>The brief</small><p>A North Star vision of how award events should work, commissioned by the head of product for the platform, to share with leadership in January 2027.</p></div>
+  </section>
+
+  <section class="s" id="c2">
+    <p class="kick"><em>02</em>The team</p>
+    <h2 class="rv">Who did what</h2>
+    <div class="body rv"><p>This was shared work, and the parts are worth separating.</p></div>
+    <ol class="pts four">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Me</h3><p>Structured both journey stories and the slides. Prototyped one review pattern across three jobs, a lens layer on top of it, and an AI-led version.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>My manager</h3><p>Set direction, reviewed every iteration, and owns the leadership presentation.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>A UX designer, patterns</h3><p>Defined eight interaction patterns, and challenged how the story was framed.</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><h3>A UX designer, prototype</h3><p>Built the awards prototype: dashboard, lenses and the termination flow. It is the baseline for leadership, and it is not shown here.</p></div></li>
+      <li class="rv" style="--i:4"><em>05</em><div><h3>The product lead</h3><p>Case studies of performance awards, feedback on the story, and extra context when we needed it.</p></div></li>
+      <li class="rv" style="--i:5"><em>06</em><div><h3>Jointly</h3><p>The story content, and the rule for when a row is an event and when it is a participant.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="s" id="c3">
+    <p class="kick"><em>03</em>The story</p>
+    <h2 class="rv">Eight steps became five</h2>
+    <div class="body rv"><p>I structured the journey as a story: <strong>today against proposed</strong>, one step at a time, and took it through several rounds of review. My first version had eight steps and led with the error, because that is where the pain is.</p>
+          <p>The patterns designer argued the wrong code should never get through in the first place. So the story now leads with the path where nothing goes wrong, and the fix is a branch off it. The trade-off is less drama.</p></div>
+    <div class="call"><span class="cb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>The biggest change</small><p>Lead with the happy path, because that is the point of the vision.</p></div>
+    <ol class="pts tp">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Eligibility</h3><p><b>Today</b>Nobody is told.</p><p class="to"><b>Proposed</b>The administrator is told what changes.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>Tax</h3><p><b>Today</b>A spreadsheet.</p><p class="to"><b>Proposed</b>Estimated, reviewed and approved on one screen.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>Retirement</h3><p><b>Today</b>HR enters a code blind.</p><p class="to"><b>Proposed</b>Its effect on each award shows before the date.</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><h3>Payout</h3><p><b>Today</b>A report and a call.</p><p class="to"><b>Proposed</b>Holds and options shown.</p></div></li>
+      <li class="rv" style="--i:4"><em>05</em><div><h3>If it goes wrong</h3><p><b>Today</b>Two operations jobs.</p><p class="to"><b>Proposed</b>One record, adjusted in one step.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="s" id="c4">
+    <p class="kick"><em>04</em>One pattern</p>
+    <h2 class="rv">One review pattern, three jobs</h2>
+    <div class="body rv"><p>Then I tested a question in code: can <strong>one review and approve pattern</strong> run very different jobs? The page opens in review. Nothing is editable until you say what you want to do. Approve acts on everything that is ready, and names what it leaves alone.</p>
+          <p>I prototyped three jobs on it: a grant load, a distribution approval and a performance adjustment. The group judged that it holds, with tweaks.</p></div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="img/review-distributions.png" width="2880" height="1800" loading="lazy"
+            alt="A distribution approval page: 16,912 records ready to approve, a status snapshot whose counts filter the table, and an action bar stating what Approve will and will not act on.">
+          <img class="narrow-only" src="img/review-distributions-m.png" width="948" height="512" loading="lazy" alt="Status snapshot for a distribution: 16,912 ready to approve, 184 on client hold, 96 blocked by an issue, 48 approved.">
+          <img class="wide-only" src="img/review-performance.png" width="2880" height="1800" loading="lazy"
+            alt="A performance adjustment on the same page layout: a notice that one award changed since the administrator last looked, an estimate by group, and the same action bar.">
+          <img class="narrow-only" src="img/review-performance-m.png" width="948" height="552" loading="lazy" alt="Estimate for a performance adjustment by group, totalling 429,390 shares."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 02</em>Two of the three jobs on the same pattern. Fictional Theta Corporation data.</figcaption></figure>
+    <div class="body rv"><p>Three things from the review changed the design.</p></div>
+    <ol class="pts four">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Rows follow the work</h3><p>My manager's point: distributions come in tranches, retirement is driven by a person. So some tables list events and some list people.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>Termination is one place in several states</h3><p>The prototype designer's proposal, in place of a separate screen for each stage.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>Leave designed work alone</h3><p>A senior leader's guardrail: do not redesign what project teams have already designed.</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><h3>Keep both prototypes</h3><p>I argued against merging mine with my colleague's. Theirs is the leadership baseline. The trade-off is two artefacts.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="s" id="c5">
+    <p class="kick"><em>05</em>Lenses</p>
+    <h2 class="rv">The same data, sliced by task</h2>
+    <div class="body rv"><p>I added a layer above the review pages so administrators can slice the same awards by task: retirement, tax, distributions, performance, grant loads. The page keeps the same shape whichever lens you pick.</p>
+          <p>We kept the work list as well. The list mixes every kind of work that is waiting for you. A lens shows one kind at a time, including what is not waiting. The trade-off is one more level.</p></div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="img/lens-retirement.png" width="2880" height="1800" loading="lazy"
+            alt="The retirement lens: 42 people who reach the plan's retirement rule this year, with unvested units, how many are retiring, and a table where each row is a person and states what retirement changes for them.">
+          <img class="narrow-only" src="img/lens-retirement-m.png" width="1400" height="524" loading="lazy" alt="The lens switcher with Retirement selected, showing a retirement population of 42 and 124,300 unvested units."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 03</em>The retirement lens. Each row is a person, because retirement is driven by a person.</figcaption></figure>
+  </section>
+
+  <section class="s" id="c6">
+    <p class="kick"><em>06</em>AI-led version</p>
+    <h2 class="rv">How far could the same pattern go?</h2>
+    <div class="body rv"><p>The third prototype is a provocation for the team, not a design proposal. It asks what happens if an agent does the noticing, gathering and preparing, and the administrator explores, decides and signs. It is scripted: no model is called, and the company in it is fictional. So far it has been shown to the design team. It goes to the wider product team in the new year.</p>
+          <p>It opens with a briefing ranked by what could cost a participant money or time. When something has gone wrong, the fix arrives as a plan with every step previewed: before, after and source.</p></div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="img/vision-briefing.png" width="2880" height="1800" loading="lazy"
+            alt="A morning briefing with three ranked items. The first says an employee is retirement eligible from today and what that changes for his awards. A bar along the bottom compares today's process with the vision for this step.">
+          <img class="narrow-only" src="img/vision-briefing-m.png" width="1184" height="652" loading="lazy" alt="The first briefing item: an employee is retirement eligible from today, with what that changes for his awards."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 04</em>Step one of the story. The bar at the bottom sets today against the vision.</figcaption></figure>
+    <ol class="pts four">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Trust</h3><p>Every AI output shows how it was worked out, its sources and its confidence.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>Control</h3><p>Sign-off separates what was prepared from what a person checked. Autonomy is set per task. Work in progress can be paused and stopped.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>Failure</h3><p>A fix can be tested in a sandbox first, and undone after.</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><h3>A hard stop</h3><p>High-consequence actions always wait for a person.</p></div></li>
+    </ol>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="img/vision-sign-off.png" width="2880" height="1800" loading="lazy"
+            alt="A sign-off sheet split in two: what the agent prepared on the left, and the exceptions and spot checks the administrator must review on the right, with zero of nine checks done.">
+          <img class="narrow-only" src="img/vision-sign-off-m.png" width="806" height="610" loading="lazy" alt="The agent says the sign-off sheet is ready: it prepared it, and the administrator checks 26 exceptions and a sample of 5 people.">
+          <img class="wide-only" src="img/vision-autonomy.png" width="2880" height="1800" loading="lazy"
+            alt="A settings table listing tasks, with a choice for each of suggest, prepare for approval, or automatic with notice, and a track record beside it."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 05</em>Control: a sign-off sheet that separates prepared from checked, and autonomy set per task.</figcaption></figure>
+  </section>
+
+  <section class="s" id="c7">
+    <p class="kick"><em>07</em>How I worked</p>
+    <h2 class="rv">I directed and edited. An AI assistant drafted and coded.</h2>
+    <div class="body rv"><p>The storyboards were drafted by an AI assistant, and it wrote the prototype code. What was mine: <strong>the framing, the decisions and the review loop</strong>.</p>
+          <p>It changed the pace. Review notes became revised storyboards the same day, so each round of feedback was answered with something to look at.</p>
+          <p>I also argued for training before designers prototype in code.</p></div>
+  </section>
+
+  <section class="s" id="c8">
+    <p class="kick"><em>08</em>Where it stands</p>
+    <h2 class="rv">Proposed and prototyped. Not validated, not shipped.</h2>
+    <div class="body rv"><p>The five-step story and its branch are proposed. The review pattern, the lens layer and the AI-led version are prototyped. Validation so far is internal: operations staff have been reviewing the stories, checking they make sense and giving feedback.</p>
+          <p>Next is the January leadership session. After that: add the participant's view, and check the domain rules with specialists.</p>
+          <p>What I do not have: time with plan administrators, which comes in the new year, and agreed success measures.</p></div>
+    <div class="glance">
+      <p class="lab quiet">The work at a glance</p>
+      <ul class="fw">
+        <li class="rv" style="--i:0"><b>5</b>Steps in the story, down from eight, after a colleague's challenge</li>
+        <li class="rv" style="--i:1"><b>3</b>Jobs prototyped on one review pattern: grant load, distribution approval, performance adjustment</li>
+        <li class="rv" style="--i:2"><b>0</b>Plan administrators have seen it. That comes in the new year</li>
+      </ul>
+    </div>
+  </section>
+</article>
+
+<a class="next" id="next" href="../guided-tracker/index.html" data-lock="open case study">
+  <p class="kick">Next project</p>
+  <div class="nrow" id="nrow"><em>01</em><span class="tbj" data-lockbox>Guided Tracker</span></div>
+</a>
+<section class="contact" id="contact">
+  <h2>let's build</h2>
+  <a class="mail tbj" href="mailto:hello@roneill.me" data-lock="email me">hello@roneill<i>.me</i></a>
+  <div class="links"><a href="https://linkedin.com/in/roneillme" data-lock="open">LinkedIn →</a><a href="../../cv.html" data-lock="open">Download CV →</a></div>
+</section>
+<footer><span class="tbj">ron</span><span>dublin, 2026</span><span>53.3498° N, 6.2603° W</span></footer>
+</main>
+
+<script src="../../lockon.js"></script>
+<script src="../../case-study.js"></script>
+</body>
+</html>
