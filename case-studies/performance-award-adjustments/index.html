@@ -50,10 +50,44 @@
   .pts.tp p.to{color:rgba(236,234,228,.92)}
   .pts.tp p.to b{color:var(--o)}
   @media (max-width:700px){.pts.tp li > div{grid-template-columns:minmax(0,1fr)}}
-  /* PLACEHOLDER: stands in for a sanitised export. Swap each .ph for <div class="shot" data-par><img ...></div> and delete this rule. */
-  .plate .ph{width:min(100%,980px);aspect-ratio:16 / 10;border:1px dashed rgba(236,234,228,.35);display:grid;place-content:center;gap:8px;text-align:center;padding:24px}
-  .plate .ph b{font-size:13px;font-weight:500;color:var(--o)}
-  .plate .ph span{font-size:clamp(15px,1.4vw,19px);color:var(--g);max-width:28em}
+  /* GRAPHICS: redrawn from my working files in the page's own style. Low-fi on purpose, fictional names and numbers. */
+  .plate .g{--ink:#1A1310;--pp:#ECEAE4;--ln:rgba(26,19,16,.16);--mut:#6B675F;width:100%;color:var(--ink);font-size:13px;line-height:1.4}
+  .g .row{display:grid;gap:12px}
+  .g .c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .g .c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g .c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g .cd{background:var(--pp);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .g .st{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+  .g .st i{font-style:normal;color:var(--o);margin-right:6px}
+  .g h4{font-family:var(--font-text);font-size:16px;font-weight:600;line-height:1.2}
+  .g p{color:var(--mut);font-size:12.5px}
+  .g .big{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+  .g .in{border:1.5px solid var(--ink);border-radius:3px;padding:8px 10px;font-size:22px;font-weight:600;width:max-content;font-variant-numeric:tabular-nums}
+  .g .ln{border-top:1px solid var(--ln);padding-top:8px;display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+  .g .ln b{font-weight:600}
+  .g .ln span{color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+  .g .bt{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--pp);font-size:12px;font-weight:600;padding:7px 12px;border-radius:3px}
+  .g .tag{display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:2px;border:1px solid var(--ln);color:var(--mut);white-space:nowrap}
+  .g .tag.o{border-color:var(--o);color:#B8380C}
+  .g ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+  .g ul li{padding-left:12px;position:relative}
+  .g ul li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:1.5px;background:var(--o)}
+  .g .cap{color:var(--g);font-size:12px;margin-top:12px}
+  .g table{width:100%;border-collapse:collapse;background:var(--pp);border-radius:4px;overflow:hidden;font-size:12.5px}
+  .g th,.g td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+  .g th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  .g td.n,.g th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .g tr:last-child td{border-bottom:0}
+  .g .ph8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+  .g .ph8 div{background:var(--o);color:var(--ink);font-size:11px;font-weight:600;padding:8px;border-radius:3px;line-height:1.25}
+  .g .s16{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+  .g .lb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g);margin:0 0 8px}
+  .g .ph8 + .lb{margin-top:22px}
+  .g .s16 div{background:var(--pp);font-size:11px;padding:8px;border-radius:3px;line-height:1.25;min-height:64px}
+  .g .s16 b{display:block;color:var(--mut);font-weight:600;margin-bottom:3px;font-variant-numeric:tabular-nums}
+  .g .vd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+  @media (max-width:900px){.g .c4{grid-template-columns:repeat(2,minmax(0,1fr))}.g .ph8,.g .s16{grid-template-columns:repeat(4,minmax(0,1fr))}.g .vd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.g .c4,.g .c3,.g .c2{grid-template-columns:minmax(0,1fr)}.g .ph8,.g .s16{grid-template-columns:repeat(2,minmax(0,1fr))}.g th,.g td{padding:8px}}
 </style>
 </head>
 <body>
@@ -99,8 +133,15 @@
       <div><dt>Role</dt><dd>Principal UX Designer, design lead: strategy deck, journey map, prototypes, AI concepts</dd></div>
       </dl>
     </div>
-    <figure class="fig"><div class="plate wide"><div class="ph" role="img" aria-label="Image placeholder: Prototype: the proposed client flow"><b>Image to come</b><span>Prototype: the proposed client flow</span></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-      <figcaption><em>FIG 01</em>The proposed experience, prototyped. Sanitised export to come.</figcaption></figure>
+    <figure class="fig"><div class="plate wide bare"><div class="g" role="img" aria-label="The simple flow in four screens: enter the board percentage, check exceptions, review the estimate, approve.">
+<div class="row c4">
+  <div class="cd"><span class="st"><i>1</i>Enter the board %</span><h4>What percentage did your board approve?</h4><span class="in">95.4</span><p>Usually one number. It applies to everyone in this plan unless you say otherwise in the next step.</p><div class="ln"><b>2024 PSU · Plan A</b><span>230 awards</span></div><span class="bt">Continue</span></div>
+  <div class="cd"><span class="st"><i>2</i>Check exceptions</span><h4>Is anyone different?</h4><div class="ln"><b>Eve Walsh</b><span>left · 24 of 36 months</span></div><div class="ln"><b>Chen Li</b><span>100% · board minute</span></div><div class="ln"><b>Everyone else</b><span>228 people · 95.4%</span></div><p>One found automatically, one added by the client.</p><span class="bt">Continue</span></div>
+  <div class="cd"><span class="st"><i>3</i>Review the estimate</span><h4>Here is your estimate</h4><span class="big">43,823</span><p>shares after adjustment</p><div class="ln"><b>Target</b><span>46,120</span></div><div class="ln"><b>Change</b><span>−2,297</span></div><p>Once you continue, it is locked.</p><span class="bt">Continue to approve</span></div>
+  <div class="cd"><span class="st"><i>4</i>Approve</span><h4>Approve the adjustment</h4><div class="ln"><b>Apply it</b><span>Tonight</span></div><div class="ln"><b>Employees see it</b><span>02-Jan-2027</span></div><p>Approving schedules processing. Employees only see the numbers from the date you choose.</p><span class="bt">Approve</span></div>
+</div>
+</div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 01</em>The proposed experience for most clients, redrawn from the prototype. Fictional client, names and numbers.</figcaption></figure>
   </div>
 
   <section class="s" id="c1">
@@ -132,16 +173,28 @@
     <h2 class="rv">Decisions were missing, not research</h2>
     <div class="body rv"><p>I started with what existed. I indexed other people's analysis and tagged it for confidence, ran a design call, and worked from the notes of an offsite the project manager ran. I added my own desk research and a journey map, and joined a client workshop remotely. Product and research ran that workshop.</p>
           <p>Deep analysis existed. Scope did not. So I led with a <strong>decision agenda</strong> before any screens.</p></div>
-    <figure class="fig"><div class="plate wide"><div class="ph" role="img" aria-label="Image placeholder: Strategy deck: the decision agenda"><b>Image to come</b><span>Strategy deck: the decision agenda</span></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-      <figcaption><em>FIG 02</em>The decision agenda I gave product.</figcaption></figure>
+    <figure class="fig"><div class="plate wide bare"><div class="g" role="img" aria-label="Four groups of open decisions: priority and sequence, scope, service model and rules, and facts about the current flow.">
+<div class="row c4">
+  <div class="cd"><span class="st"><i>A</i>Priority and sequence</span><ul><li>Which event type first: annual, scheduled or ad hoc?</li><li>What is the boundary of release one?</li></ul></div>
+  <div class="cd"><span class="st"><i>B</i>Scope</span><ul><li>Which award types are in?</li><li>Which are formally out?</li><li>Which clients and segments?</li></ul></div>
+  <div class="cd"><span class="st"><i>C</i>Service model and rules</span><ul><li>Client self-service: create, request, or review only?</li><li>Approval rules, and what triggers re-approval</li><li>Reversal cutoff and audit retention</li></ul></div>
+  <div class="cd"><span class="st"><i>D</i>Current-flow facts</span><ul><li>Is there still a file upload piece?</li><li>Multiple rates in one event: needed for release one?</li></ul></div>
+</div>
+</div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 02</em>The decision agenda I gave product, before any screens.</figcaption></figure>
     <ol class="pts four">
       <li class="rv" style="--i:0"><em>01</em><div><h3>Decisions were missing, not research</h3><p>Deep analysis existed; scope did not. I led with a decision agenda.</p></div></li>
       <li class="rv" style="--i:1"><em>02</em><div><h3>Approval was disconnected from processing</h3><p>The journey map showed approvals actioned by hand. In the proposal, approving a locked estimate schedules processing directly.</p></div></li>
       <li class="rv" style="--i:2"><em>03</em><div><h3>Most clients are occasional users</h3><p>So there is a guided path for most, and a power view for the rest.</p></div></li>
       <li class="rv" style="--i:3"><em>04</em><div><h3>Clients want a chatbot; audit needs a named approver</h3><p>From the workshop debrief, plus research. So AI prepares, and a person approves.</p></div></li>
     </ol>
-    <figure class="fig"><div class="plate wide"><div class="ph" role="img" aria-label="Image placeholder: Current-state journey map"><b>Image to come</b><span>Current-state journey map</span></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-      <figcaption><em>FIG 03</em>The current journey, mapped end to end.</figcaption></figure>
+    <figure class="fig"><div class="plate wide bare"><div class="g" role="img" aria-label="The current journey: eight phases across the top and sixteen numbered steps beneath, from setting the performance schedule to reversing if needed.">
+<p class="lb">Eight phases</p>
+<div class="ph8"><div>Plan and grant set-up</div><div>Grant loaded; award runs</div><div>Client notifies; operations plan</div><div>Operations build the event and estimates</div><div>Board certifies; factor applied</div><div>Client approves; operations process</div><div>Report, then approve the distribution</div><div>Release, reconcile, reverse</div></div>
+<p class="lb">Sixteen steps</p>
+<div class="s16"><div><b>01</b>Set the performance schedule</div><div><b>02</b>Load the grant</div><div><b>03</b>Award runs</div><div><b>04</b>Anticipate the outcome</div><div><b>05</b>Notify the provider</div><div><b>06</b>Discovery and project plan</div><div><b>07</b>Create the event</div><div><b>08</b>Publish a preliminary estimate</div><div><b>09</b>Committee certifies</div><div><b>10</b>Apply the certified factor</div><div><b>11</b>Approve the adjustment</div><div><b>12</b>Process the adjustment</div><div><b>13</b>Report the adjustment</div><div><b>14</b>Approve the distribution</div><div><b>15</b>Release, review and reconcile</div><div><b>16</b>Reverse if needed</div></div>
+</div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 03</em>The current journey, mapped end to end: eight phases, sixteen steps. Redrawn without screens or system names.</figcaption></figure>
   </section>
 
   <section class="s" id="c4">
@@ -154,7 +207,10 @@
       <li class="rv" style="--i:3"><em>04</em><div><h3>What should AI lead with?</h3><p>Chose AI prepares, you confirm. Traded off the client's pure chat.</p></div></li>
     </ol>
     <div class="body rv"><p>The service model was deferred to product. I argued for risk-based self-service.</p></div>
-    <figure class="fig"><div class="plate wide"><div class="ph" role="img" aria-label="Image placeholder: Reuse assessment"><b>Image to come</b><span>Reuse assessment</span></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <figure class="fig"><div class="plate wide bare"><div class="g" role="img" aria-label="A six-phase comparison of the existing award product and performance awards, followed by a verdict for each pattern: reuse, adapt, pattern only, new build, or open.">
+<table><thead><tr><th>Phase</th><th>Existing award product</th><th>Performance awards</th></tr></thead><tbody><tr><td><b>1 Set up</b></td><td>File type and template</td><td>Long form: treatment, factor</td></tr><tr><td><b>2 Populate</b></td><td>Populate in a spreadsheet, upload</td><td>Plans, products, dates, participants</td></tr><tr><td><b>3 Validate and fix</b></td><td>Errors fixed in the UI, then re-validate</td><td>Validate configuration</td></tr><tr><td><b>4 Review</b></td><td>Review the submission</td><td>Review values in a spreadsheet download</td></tr><tr><td><b>5 Approve</b></td><td>Approve, in part or in full</td><td>Operations approve, then the client approves</td></tr><tr><td><b>6 Post-approval</b></td><td>Manage the award</td><td>Final reports, no edit or compare</td></tr></tbody></table>
+<div class="vd"><div class="cd"><span class="tag">Reuse</span><p>Status chip · submission list · approve and validate modals · change history</p></div><div class="cd"><span class="tag">Adapt</span><p>Error handling · editable tables</p></div><div class="cd"><span class="tag">Pattern only</span><p>Guided form</p></div><div class="cd"><span class="tag o">New build</span><p>Scenario comparison · status model · edit and reversal</p></div><div class="cd"><span class="tag">Open</span><p>Multiple rates · the file piece</p></div></div>
+</div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
       <figcaption><em>FIG 04</em>The reuse assessment: components, not workflow.</figcaption></figure>
   </section>
 
@@ -168,7 +224,12 @@
       <li class="rv" style="--i:2"><em>03</em><div><p><b>Today</b>Spreadsheet estimate.</p><p class="to"><b>Proposed</b>Locked estimate with change history.</p></div></li>
       <li class="rv" style="--i:3"><em>04</em><div><p><b>Today</b>Clients time submissions around communications.</p><p class="to"><b>Proposed</b>Separate visibility date.</p></div></li>
     </ol>
-    <figure class="fig"><div class="plate wide"><div class="ph" role="img" aria-label="Image placeholder: Prototype: the guided path and the power view"><b>Image to come</b><span>Prototype: the guided path and the power view</span></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <figure class="fig"><div class="plate wide bare"><div class="g" role="img" aria-label="Two views of the same work. A guided home lists what is due now, coming up and done. A power view shows the estimate as a table of records with what changed and why.">
+<div class="row c2">
+  <div class="cd"><span class="st"><i>A</i>Guided path · most clients</span><h4>Performance adjustments</h4><div class="ln"><b>Due now · 2024 PSU · Plan A</b><span class="tag o">Start</span></div><p>Performance period ended 31-Dec-2026 · 230 awards · 1 leaver found automatically</p><div class="ln"><b>Coming up · 2025 PSU · Plan C</b><span>nothing to do yet</span></div><div class="ln"><b>Not due · 2024 PSU · Plan B</b><span>ends 30-Jun-2027</span></div><div class="ln"><b>Done</b><span>Past adjustments (3)</span></div></div>
+  <div class="cd" style="padding:0;background:none"><span class="st" style="color:var(--g)"><i>B</i>Power view · every record</span><table><thead><tr><th>Who</th><th class="n">%</th><th class="n">Target</th><th class="n">After</th><th>Why different</th></tr></thead><tbody><tr><td><b>Everyone else</b></td><td class="n">95.4</td><td class="n">42,720</td><td class="n">40,787</td><td></td></tr><tr><td><b>Chen Li</b></td><td class="n">100</td><td class="n">2,400</td><td class="n">2,400</td><td>Board minute</td></tr><tr><td><b>Eve Walsh</b></td><td class="n">95.4</td><td class="n">1,000</td><td class="n">636</td><td>Left, pro-rated</td></tr></tbody></table></div>
+</div>
+</div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
       <figcaption><em>FIG 05</em>A guided path for most clients, and a power view for the rest.</figcaption></figure>
   </section>
 
@@ -183,8 +244,14 @@
       <li class="rv" style="--i:2"><em>03</em><div><h3>Low confidence needs a human check</h3><p>That is the failure path for a value the system is unsure of.</p></div></li>
       <li class="rv" style="--i:3"><em>04</em><div><h3>Chat hands off</h3><p>To a sheet, or to an expert.</p></div></li>
     </ol>
-    <figure class="fig"><div class="plate wide"><div class="ph" role="img" aria-label="Image placeholder: AI concepts: approval card, confidence and source"><b>Image to come</b><span>AI concepts: approval card, confidence and source</span></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-      <figcaption><em>FIG 06</em>The AI concepts, with a fixed approval card.</figcaption></figure>
+    <figure class="fig"><div class="plate wide bare"><div class="g" role="img" aria-label="Three cards from the AI concept: a small form asking for two things, a summary of what the AI will do with carried-over values labelled, and a fixed approval card.">
+<div class="row c3">
+  <div class="cd"><span class="st"><i>✦</i>Asks only for what it needs</span><h4>Two things I need</h4><p>Everything else is carried over from 2025.</p><div class="ln"><b>Board %</b><span>95.4</span></div><div class="ln"><b>Board approved on</b><span>15-Feb-2027</span></div><span class="bt">Continue</span></div>
+  <div class="cd"><span class="st"><i>✦</i>Shows what it understood</span><h4>Here is what I will do</h4><div class="ln"><b>Awards</b><span>230 · 95.4% for 228</span></div><div class="ln"><b>Exception</b><span>Chen Li at 100%</span></div><div class="ln"><b>Leaver</b><span>Eve Walsh pro-rated</span></div><div class="ln"><b>Rounding</b><span>Whole shares, down <span class="tag">from 2025</span></span></div><span class="bt">Build estimate</span></div>
+  <div class="cd"><span class="st"><i>●</i>Fixed step</span><h4>Approve estimate</h4><p>Only an approver at the client can do this. The AI cannot approve or skip it.</p><div class="ln"><b>Target → after</b><span>46,120 → 43,823</span></div><div class="ln"><b>Version</b><span>1 · not sent yet</span></div><span class="bt">Approve</span></div>
+</div>
+</div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 06</em>Three cards from the AI concept. The AI picks from a fixed set of cards, and the approval card is never generated.</figcaption></figure>
     <div class="body rv"><p>In my own process I used Microsoft 365 Copilot Researcher with verification prompts for the desk research. It changed the data model and caught an outdated regulation.</p></div>
   </section>
 
