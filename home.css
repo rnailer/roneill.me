@@ -259,3 +259,25 @@ html:not(.js) .gnum,html:not(.js) .gstep,html:not(.js) .mk{display:none}
   :is(.rm,html:not(.js)) .ghost{bottom:-9vw}
   :is(.rm,html:not(.js)) .statlist{right:20px;left:20px;bottom:auto;top:calc(var(--cy) + var(--d)*.5 + 110px);max-width:none}
 }
+
+/* In-progress strip: work that has not shipped, under the more-work strip. No panel image, so its links carry no data-k. */
+.wip{margin:0 calc(var(--pad)*-1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,2fr);border-top:1px solid rgba(236,234,228,.16);border-bottom:1px solid rgba(236,234,228,.16)}
+.wip ul{display:contents;list-style:none}
+.wip h3{padding:20px clamp(14px,1.4vw,22px) 26px var(--pad);font-family:var(--font-text);font-size:12px;font-weight:500;color:var(--o);display:flex;align-items:flex-start;gap:8px}
+.wip h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o);margin-top:.3em;animation:wip-p 2.4s ease-in-out infinite}
+@keyframes wip-p{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.wip h3::before{animation:none}}
+.wip li{border-left:1px solid rgba(236,234,228,.16)}
+.wip a{display:block;height:100%;box-sizing:border-box;padding:20px clamp(14px,1.4vw,22px) 26px;text-decoration:none;color:var(--g)}
+.wip li:last-child a{padding-right:var(--pad)}
+.wip em{display:block;font-style:normal;font-size:12px;font-weight:500}
+.wip .nm{display:block;margin-top:14px;font-size:15px;font-weight:500;color:var(--p)}
+.wip p{margin-top:8px;font-size:13px;line-height:1.5}
+.wip a:hover,.wip a:focus-visible{color:var(--p)}
+@media (max-width:700px){
+  .wip{grid-template-columns:minmax(0,1fr);margin-top:40px}
+  .wip h3{padding:16px var(--pad) 0}
+  .wip li{border-left:0}
+  .wip li + li{border-top:1px solid rgba(236,234,228,.16)}
+  .wip a{padding:16px var(--pad) 20px}
+}
