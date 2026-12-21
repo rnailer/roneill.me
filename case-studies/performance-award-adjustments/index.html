@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blackout">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theta Corporation · Performance award adjustments · Richard O'Neill</title>
+<!-- DRAFT: not linked from the home page. Remove this noindex when the page is approved. -->
+<meta name="robots" content="noindex">
+<script>
+  /* .js gates the hidden start states in case-study.css. .vt marks an arrival by view transition, so the title skips its own entrance. */
+  document.documentElement.classList.add('js');
+  addEventListener('pagereveal', function(e){ if (e.viewTransition) document.documentElement.classList.add('vt'); });
+</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="../../lockon.css">
+<link rel="stylesheet" href="../../case-study.css">
+<link rel="preload" href="/assets/fonts/tbj-ultra-centric-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- ── Favicons + manifest (roneill.me) ─────────────────────── -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#EE5622">
+
+  <!-- ── Open Graph / Twitter ─────────────────────────────────── -->
+  <meta name="description" content="An in-progress design for how a stock plan provider's clients could adjust performance share awards themselves, replacing a manual, operations-led process. Prototyped. Nothing has shipped.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://roneill.me/case-studies/performance-award-adjustments/">
+  <meta property="og:title" content="Theta Corporation · Performance award adjustments, Richard O'Neill">
+  <meta property="og:description" content="An in-progress design for how a stock plan provider's clients could adjust performance share awards themselves, replacing a manual, operations-led process. Prototyped. Nothing has shipped.">
+  <meta property="og:image" content="https://roneill.me/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Richard O'Neill, product designer.">
+  <meta property="og:locale" content="en_IE">
+  <meta property="og:site_name" content="roneill.me">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Theta Corporation · Performance award adjustments, Richard O'Neill">
+  <meta name="twitter:description" content="An in-progress design for how a stock plan provider's clients could adjust performance share awards themselves, replacing a manual, operations-led process. Prototyped. Nothing has shipped.">
+  <meta name="twitter:image" content="https://roneill.me/og-image.png">
+  <meta name="twitter:image:alt" content="Richard O'Neill, product designer.">
+<style>
+  /* page-local: the today/proposed pairs and the image placeholders. */
+  .s > .pts.tp{margin-top:5vh}
+  .pts.tp li > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4vw;row-gap:6px}
+  .pts.tp p{margin-top:0}
+  .pts.tp p b{display:block;font-size:13px;font-weight:500;margin-bottom:4px;color:var(--g)}
+  .pts.tp p.to{color:rgba(236,234,228,.92)}
+  .pts.tp p.to b{color:var(--o)}
+  @media (max-width:700px){.pts.tp li > div{grid-template-columns:minmax(0,1fr)}}
+  /* PLACEHOLDER: stands in for a sanitised export. Swap each .ph for <div class="shot" data-par><img ...></div> and delete this rule. */
+  .plate .ph{width:min(100%,980px);aspect-ratio:16 / 10;border:1px dashed rgba(236,234,228,.35);display:grid;place-content:center;gap:8px;text-align:center;padding:24px}
+  .plate .ph b{font-size:13px;font-weight:500;color:var(--o)}
+  .plate .ph span{font-size:clamp(15px,1.4vw,19px);color:var(--g);max-width:28em}
+</style>
+</head>
+<body>
+<a class="skip" href="#article">Skip to content</a>
+<header class="chrome">
+  <nav class="primary" aria-label="Primary">
+    <a class="logo tbj" href="../../index.html" data-lock="home">ron</a>
+    <ul>
+      <li><a href="../../index.html#work" data-lock="go">work</a></li>
+      <li><a href="../../index.html#process" data-lock="go">process</a></li>
+      <li><a href="../../index.html#about" data-lock="go">about</a></li>
+      <li><a href="../../index.html#contact" data-lock="go">contact</a></li>
+      <li><a href="../../cv.html" data-lock="open">cv</a></li>
+    </ul>
+  </nav>
+  <!-- Reading-progress ruler. The fill, marker and percentage are drawn by case-study.js; the links are the section nav. -->
+  <nav class="rbar" aria-label="Sections" style="--stations:7">
+    <div class="rtk"></div><div class="rtk2"></div><div class="rline"></div><div class="rfill" id="rfill"></div>
+    <div class="rmk bk" id="rmk" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span id="rpc">0%</span></div>
+    <ol class="rst" id="rst">
+      <li><a href="#c1" data-lock="jump"><em>01</em>The problem</a></li>
+      <li><a href="#c2" data-lock="jump"><em>02</em>The team</a></li>
+      <li><a href="#c3" data-lock="jump"><em>03</em>Discovery</a></li>
+      <li><a href="#c4" data-lock="jump"><em>04</em>Decisions</a></li>
+      <li><a href="#c5" data-lock="jump"><em>05</em>The vision</a></li>
+      <li><a href="#c6" data-lock="jump"><em>06</em>AI</a></li>
+      <li><a href="#c7" data-lock="jump"><em>07</em>Where it stands</a></li>
+    </ol>
+  </nav>
+</header>
+
+<main id="top">
+<article id="article" tabindex="-1">
+  <div class="hero">
+    <p class="kick"><em>11</em>Case study</p>
+    <h1 class="title tbj long"><span><b>Letting clients adjust performance awards <i>themselves</i></b></span><span class="tb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h1>
+    <div class="hgrid">
+      <div class="rv in"><p class="lede sm">Theta Corporation runs equity plans for corporate clients. When a board certifies results, performance share awards get adjusted, and that was manual and led by operations. As UX design lead, I am designing how clients could do it themselves. Most competitors offer self-service. <strong>It is in the vision and strategy phase: prototyped, and nothing has shipped.</strong></p></div>
+      <dl class="meta rv in" style="--i:2">
+      <div><dt>Company</dt><dd>Theta Corporation</dd></div>
+      <div><dt>Status</dt><dd>In progress · nothing built · client testing in 2027</dd></div>
+      <div><dt>Type</dt><dd>Strategy · Enterprise · AI concept</dd></div>
+      <div><dt>Role</dt><dd>Principal UX Designer, design lead: strategy deck, journey map, prototypes, AI concepts</dd></div>
+      </dl>
+    </div>
+    <figure class="fig"><div class="plate wide"><div class="ph" role="img" aria-label="Image placeholder: Prototype: the proposed client flow"><b>Image to come</b><span>Prototype: the proposed client flow</span></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 01</em>The proposed experience, prototyped. Sanitised export to come.</figcaption></figure>
+  </div>
+
+  <section class="s" id="c1">
+    <p class="kick"><em>01</em>The problem</p>
+    <h2 class="rv">A manual process for the highest-value people on the platform</h2>
+    <div class="body rv"><p>Performance share awards go mainly to clients' executives. Adjusting them was manual: a client raised a request, operations built each event and a spreadsheet estimate and, on the legacy platform, <strong>actioned approvals by hand</strong>.</p>
+          <p>Participants saw unclear before-and-after values.</p>
+          <p>Product's business case made it a leadership concern, because these awards shape how clients judge enterprise readiness. Engineering needed designs to size the work.</p></div>
+  </section>
+
+  <section class="s" id="c2">
+    <p class="kick"><em>02</em>The team</p>
+    <h2 class="rv">Who did what</h2>
+    <ol class="pts four">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Me</h3><p>Strategy deck, reuse assessment, journey map, desk research, prototypes, AI concepts, and the printed workshop boards.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>VP Product</h3><p>Business case, the north star, and the client workshop.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>Product lead</h3><p>Product scope decisions.</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><h3>Project manager</h3><p>Ran the jobs-to-be-done huddle and the offsite.</p></div></li>
+      <li class="rv" style="--i:4"><em>05</em><div><h3>Principal UX Researcher</h3><p>The client workshop.</p></div></li>
+      <li class="rv" style="--i:5"><em>06</em><div><h3>Operations experts</h3><p>Requirements and answers.</p></div></li>
+      <li class="rv" style="--i:6"><em>07</em><div><h3>Award product designers</h3><p>Patterns, and the reuse check.</p></div></li>
+      <li class="rv" style="--i:7"><em>08</em><div><h3>Design manager</h3><p>Reviews.</p></div></li>
+    </ol>
+    <div class="body rv"><p>The jobs-to-be-done timeline was joint: their jobs, my design mapping.</p></div>
+  </section>
+
+  <section class="s" id="c3">
+    <p class="kick"><em>03</em>Discovery</p>
+    <h2 class="rv">Decisions were missing, not research</h2>
+    <div class="body rv"><p>I started with what existed. I indexed other people's analysis and tagged it for confidence, ran a design call, and worked from the notes of an offsite the project manager ran. I added my own desk research and a journey map, and joined a client workshop remotely. Product and research ran that workshop.</p>
+          <p>Deep analysis existed. Scope did not. So I led with a <strong>decision agenda</strong> before any screens.</p></div>
+    <figure class="fig"><div class="plate wide"><div class="ph" role="img" aria-label="Image placeholder: Strategy deck: the decision agenda"><b>Image to come</b><span>Strategy deck: the decision agenda</span></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 02</em>The decision agenda I gave product.</figcaption></figure>
+    <ol class="pts four">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Decisions were missing, not research</h3><p>Deep analysis existed; scope did not. I led with a decision agenda.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>Approval was disconnected from processing</h3><p>The journey map showed approvals actioned by hand. In the proposal, approving a locked estimate schedules processing directly.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>Most clients are occasional users</h3><p>So there is a guided path for most, and a power view for the rest.</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><h3>Clients want a chatbot; audit needs a named approver</h3><p>From the workshop debrief, plus research. So AI prepares, and a person approves.</p></div></li>
+    </ol>
+    <figure class="fig"><div class="plate wide"><div class="ph" role="img" aria-label="Image placeholder: Current-state journey map"><b>Image to come</b><span>Current-state journey map</span></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 03</em>The current journey, mapped end to end.</figcaption></figure>
+  </section>
+
+  <section class="s" id="c4">
+    <p class="kick"><em>04</em>Decisions</p>
+    <h2 class="rv">What was chosen, and what it cost</h2>
+    <ol class="pts four">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Reuse the award product?</h3><p>Chose components, not workflow. Traded off a quick yes.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>Screens or decisions first?</h3><p>Chose decisions. Traded off early screens.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>Estimate: modal or page?</h3><p>Chose a page. Traded off keeping the list in view.</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><h3>What should AI lead with?</h3><p>Chose AI prepares, you confirm. Traded off the client's pure chat.</p></div></li>
+    </ol>
+    <div class="body rv"><p>The service model was deferred to product. I argued for risk-based self-service.</p></div>
+    <figure class="fig"><div class="plate wide"><div class="ph" role="img" aria-label="Image placeholder: Reuse assessment"><b>Image to come</b><span>Reuse assessment</span></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 04</em>The reuse assessment: components, not workflow.</figcaption></figure>
+  </section>
+
+  <section class="s" id="c5">
+    <p class="kick"><em>05</em>The vision</p>
+    <h2 class="rv">Start from what is due</h2>
+    <div class="body rv"><p>I mapped the journey end to end and prototyped the future. Clients start from what is due, apply one board factor plus exceptions, and approve a locked estimate that schedules processing.</p></div>
+    <ol class="pts tp">
+      <li class="rv" style="--i:0"><em>01</em><div><p><b>Today</b>Client asks operations to start.</p><p class="to"><b>Proposed</b>Client starts from what is due.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><p><b>Today</b>One percentage per event.</p><p class="to"><b>Proposed</b>One factor plus exceptions.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><p><b>Today</b>Spreadsheet estimate.</p><p class="to"><b>Proposed</b>Locked estimate with change history.</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><p><b>Today</b>Clients time submissions around communications.</p><p class="to"><b>Proposed</b>Separate visibility date.</p></div></li>
+    </ol>
+    <figure class="fig"><div class="plate wide"><div class="ph" role="img" aria-label="Image placeholder: Prototype: the guided path and the power view"><b>Image to come</b><span>Prototype: the guided path and the power view</span></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 05</em>A guided path for most clients, and a power view for the rest.</figcaption></figure>
+  </section>
+
+  <section class="s" id="c6">
+    <p class="kick"><em>06</em>AI</p>
+    <h2 class="rv">AI prepares. A person approves.</h2>
+    <div class="body rv"><p>A client said their dream was to just tell a chatbot the percentage. So I explored AI that prepares the work while a person stays the approver. These are low-fi prototypes, and client testing is planned for 2027.</p>
+          <p>In the recommended concept, AI drafts from last year and asks only for <strong>the board percentage and the date</strong>.</p></div>
+    <ol class="pts four">
+      <li class="rv" style="--i:0"><em>01</em><div><h3>Rules calculate, not AI</h3><p>Values show their confidence and their source.</p></div></li>
+      <li class="rv" style="--i:1"><em>02</em><div><h3>AI cannot approve</h3><p>Every change is versioned.</p></div></li>
+      <li class="rv" style="--i:2"><em>03</em><div><h3>Low confidence needs a human check</h3><p>That is the failure path for a value the system is unsure of.</p></div></li>
+      <li class="rv" style="--i:3"><em>04</em><div><h3>Chat hands off</h3><p>To a sheet, or to an expert.</p></div></li>
+    </ol>
+    <figure class="fig"><div class="plate wide"><div class="ph" role="img" aria-label="Image placeholder: AI concepts: approval card, confidence and source"><b>Image to come</b><span>AI concepts: approval card, confidence and source</span></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 06</em>The AI concepts, with a fixed approval card.</figcaption></figure>
+    <div class="body rv"><p>In my own process I used Microsoft 365 Copilot Researcher with verification prompts for the desk research. It changed the data model and caught an outdated regulation.</p></div>
+  </section>
+
+  <section class="s" id="c7">
+    <p class="kick"><em>07</em>Where it stands</p>
+    <h2 class="rv">Prototyped. Nothing built.</h2>
+    <div class="body rv"><p>This is the vision and strategy phase. The future is prototyped and component reuse is validated. Nothing has been built and nothing has shipped.</p>
+          <p>Next, in 2027: client concept tests, usability research on the current flow, and journey validation with operations.</p>
+          <p>Product has draft measures. I proposed one guardrail to sit beside them: <strong>catch rubber-stamped approvals</strong>.</p></div>
+    <div class="call"><span class="cb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>Status</small><p>In progress. No product change has shipped.</p></div>
+  </section>
+</article>
+
+<a class="next" id="next" href="../guided-tracker/index.html" data-lock="open case study">
+  <p class="kick">Next project</p>
+  <div class="nrow" id="nrow"><em>01</em><span class="tbj" data-lockbox>Guided Tracker</span></div>
+</a>
+<section class="contact" id="contact">
+  <h2>let's build</h2>
+  <a class="mail tbj" href="mailto:hello@roneill.me" data-lock="email me">hello@roneill<i>.me</i></a>
+  <div class="links"><a href="https://linkedin.com/in/roneillme" data-lock="open">LinkedIn →</a><a href="../../cv.html" data-lock="open">Download CV →</a></div>
+</section>
+<footer><span class="tbj">ron</span><span>dublin, 2026</span><span>53.3498° N, 6.2603° W</span></footer>
+</main>
+
+<script src="../../lockon.js"></script>
+<script src="../../case-study.js"></script>
+</body>
+</html>
