@@ -92,7 +92,10 @@ picks.forEach(function(p){
 function vt(a){var n=a.querySelector('.nm'); if(n) n.style.viewTransitionName='case-title'}
 picks.forEach(function(p){p.addEventListener('click',function(){vt(p)})});
 card.addEventListener('click',function(){vt(picks.filter(function(p){return +p.getAttribute('data-k')===current})[0])});
-addEventListener('pageshow',function(){picks.forEach(function(p){p.querySelector('.nm').style.viewTransitionName=''})});
+/* The in-progress links have no panel image, so they are not picks, but their names cross the same way. */
+var wips=[].slice.call(document.querySelectorAll('#work .wip a[data-vt]'));
+wips.forEach(function(p){p.addEventListener('click',function(){vt(p)})});
+addEventListener('pageshow',function(){picks.concat(wips).forEach(function(p){p.querySelector('.nm').style.viewTransitionName=''})});
 
 /* ---------- scene 3: process gauge ----------
    The scroll is split into four equal parts, one per step. The number holds for the first 62% of
