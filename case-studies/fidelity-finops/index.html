@@ -39,6 +39,35 @@
   <meta name="twitter:description" content="I designed a VM Utilisation Dashboard for an AI/ML FinOps chatbot at Fidelity. It shows what needs attention before anyone types a question.">
   <meta name="twitter:image" content="https://roneill.me/og-image.png">
   <meta name="twitter:image:alt" content="Richard O'Neill, product designer.">
+<style>
+  /* page-local: user-testing graphics, redrawn in the page's own style with fictional data. */
+  .plate .g{--ink:#1A1310;--pp:#ECEAE4;--ln:rgba(26,19,16,.16);--mut:#6B675F;width:100%;color:var(--ink);font-size:13px;line-height:1.4}
+  .g .row{display:grid;gap:12px}
+  .g .c2{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,3vw,40px)}
+  .g .col{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .g .lb{font-size:12px;font-weight:600;color:var(--g);margin:0 0 4px}
+  .g .cd{background:var(--pp);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .g p.h{font-size:15px;font-weight:600;line-height:1.35;color:var(--ink)}
+  .g .cd p{color:var(--mut);font-size:13px}
+  .g .tag{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 6px;border-radius:2px;border:1px solid var(--ink);color:var(--ink);font-variant-numeric:tabular-nums}
+  .g .st{font-size:12px;font-weight:600;color:var(--mut)}
+  .g .st i{font-style:normal;display:inline-block;min-width:1.5em;text-align:center;background:var(--o);color:var(--ink);border-radius:2px;margin-right:8px}
+  .g .dr{display:grid;grid-template-columns:minmax(0,1fr) auto 1.2em;align-items:center;gap:14px;padding:10px 0;border-top:1px solid rgba(236,234,228,.16);color:var(--p);font-size:13px}
+  .g .dr b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+  .g .dots{display:flex;gap:6px}
+  .g .dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(236,234,228,.35);box-sizing:border-box}
+  .g .dots.rel i.on{background:var(--p);border-color:var(--p)}
+  .g .dots.vis i.on{background:var(--o);border-color:var(--o)}
+  .g svg{width:100%;height:auto;display:block}
+  .g svg text{font:500 12px var(--font-text,Inter,sans-serif);fill:#6B675F}
+  .g table{width:100%;border-collapse:collapse;font-size:13px}
+  .g th,.g td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--ln);vertical-align:top}
+  .g th{font-size:12px;color:var(--mut);font-weight:600}
+  .g td.n,.g th.n{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .g td.n{font-weight:600}
+  .g tr:last-child td{border-bottom:0}
+  @media (max-width:700px){.g .c2{grid-template-columns:minmax(0,1fr);row-gap:28px}.g svg text{font-size:19px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#article">Skip to content</a>
@@ -54,7 +83,7 @@
     </ul>
   </nav>
   <!-- Reading-progress ruler. The fill, marker and percentage are drawn by case-study.js; the links are the section nav. -->
-  <nav class="rbar" aria-label="Sections" style="--stations:8">
+  <nav class="rbar" aria-label="Sections" style="--stations:9">
     <div class="rtk"></div><div class="rtk2"></div><div class="rline"></div><div class="rfill" id="rfill"></div>
     <div class="rmk bk" id="rmk" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span id="rpc">0%</span></div>
     <ol class="rst" id="rst">
@@ -65,7 +94,8 @@
       <li><a href="#c5" data-lock="jump"><em>05</em>Into production</a></li>
       <li><a href="#c6" data-lock="jump"><em>06</em>What comes next</a></li>
       <li><a href="#c7" data-lock="jump"><em>07</em>Testing the concept</a></li>
-      <li><a href="#c8" data-lock="jump"><em>08</em>Where it stands</a></li>
+      <li><a href="#c8" data-lock="jump"><em>08</em>Testing with users</a></li>
+      <li><a href="#c9" data-lock="jump"><em>09</em>Where it stands</a></li>
     </ol>
   </nav>
 </header>
@@ -80,7 +110,7 @@
       <dl class="meta rv in" style="--i:2">
       <div><dt>Company</dt><dd>Fidelity Investments</dd></div>
       <div><dt>Year</dt><dd>2026</dd></div>
-      <div><dt>Status</dt><dd>Releasing December 2026 · user testing to follow</dd></div>
+      <div><dt>Status</dt><dd>Releasing December 2026 · first round of user testing done, 4 sessions · manager round next</dd></div>
       <div><dt>Type</dt><dd>AI product · Data viz · Internal tooling</dd></div>
       <div><dt>Role</dt><dd>Product designer: chatbot UX, dashboard design, prototype, developer handoff</dd></div>
       </dl>
@@ -180,9 +210,28 @@
   </section>
 
   <section class="s" id="c8">
-    <p class="kick"><em>08</em>Where it stands</p>
+    <p class="kick"><em>08</em>Testing with users</p>
+    <h2 class="rv">Four engineers, and a chart nobody could read</h2>
+    <div class="body rv"><p>The persona run in section 07 was a rehearsal. This is the real test. On 9 to 11 December 2026 I ran <strong>four moderated usability sessions</strong> with engineers who manage their own VMs, between 1 and about 20 each, mostly non-production. Each session covered the release build and the future-state cost concept.</p>
+          <p>The release build's overview works. All four read the score, the health counts and the colour coding correctly straight away. The problems start one step later, when someone tries to act. Three of four said the numbers lacked the context to act on: no averaging window, no VM size or SKU beside the percentage. Two wanted a flag to say what to do, not only what is wrong. Three found raising a ticket a step into the unknown: who gets it, what happens next, what to write. Three clicked the health counts expecting a filter, then scrolled to find their VMs.</p></div>
+    <figure class="fig"><div class="plate wide bare"><div class="g" role="img" aria-label="Affinity map of findings in two columns. Release 1: The overview works, 4 of 4; Numbers lacked context to act on, 3 of 4; Raising a ticket felt like a step into the unknown, 3 of 4; Finding the right VMs meant scrolling, 3 of 4; A flag says what's wrong, not what to do, 2 of 4. Vision: Actionable savings was the pull, 4 of 4; Fleet activity heatmap landed, 3 of 4; Nobody could read the right-sizing scatter plot, 4 of 4; Commitment coverage confused people, 3 of 4; Terminate and Delete read as deleting a real VM, 3 of 4; Too much on one page, 2 of 4."><div class="row c2"><div class="col"><p class="lb">Release 1</p><div class="cd"><span class="tag o">4 of 4 · worked</span><p class="h">The overview works</p><p>Score, health counts and colour coding read correctly straight away.</p></div><div class="cd"><span class="tag o">3 of 4</span><p class="h">Numbers lacked context to act on</p><p>No averaging window. No VM size or SKU beside the percentage.</p></div><div class="cd"><span class="tag o">3 of 4</span><p class="h">Raising a ticket felt like a step into the unknown</p><p>Who gets it, what happens next, what to write.</p></div><div class="cd"><span class="tag o">3 of 4</span><p class="h">Finding the right VMs meant scrolling</p><p>People clicked the health counts expecting a filter.</p></div><div class="cd"><span class="tag o">2 of 4</span><p class="h">A flag says what's wrong, not what to do</p><p>People wanted a one-line reason and a recommended size.</p></div></div><div class="col"><p class="lb">Vision</p><div class="cd"><span class="tag o">4 of 4 · worked</span><p class="h">Actionable savings was the pull</p><p>One participant said the resize recommendation was what he expected in v1.</p></div><div class="cd"><span class="tag o">3 of 4 · worked</span><p class="h">Fleet activity heatmap landed</p></div><div class="cd"><span class="tag o">4 of 4</span><p class="h">Nobody could read the right-sizing scatter plot</p><p>Recommendation: a ranked list, or a before and after per VM.</p></div><div class="cd"><span class="tag o">3 of 4</span><p class="h">Commitment coverage confused people</p><p>It reads as a FinOps view, not an engineer's.</p></div><div class="cd"><span class="tag o">3 of 4</span><p class="h">“Terminate” and “Delete” read as deleting a real VM</p><p>Recommendation: label as requests, show what changes, allow undo.</p></div><div class="cd"><span class="tag o">2 of 4</span><p class="h">Too much on one page</p></div></div></div></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 07</em>The affinity map, redrawn. Each theme carries the number of participants who raised it.</figcaption></figure>
+    <div class="body rv"><p>On the cost concept, <strong>actionable savings was the pull for all four</strong>. One participant said the resize recommendation was what he expected in v1. The fleet activity heatmap landed with three. Commitment coverage confused three: it reads as a FinOps view, not an engineer's. Two found too much on one page.</p>
+          <p>“Terminate” and “Delete” made people think they would delete a real VM. Three of four raised the consequences. My recommendation is to label these as requests, show what changes, and allow undo.</p></div>
+    <figure class="fig"><div class="plate wide bare"><div class="g" role="img" aria-label="Dot chart of participants who raised each finding, out of four. Release build: The overview works, 4 of 4; Numbers lacked context to act on, 3 of 4; Raising a ticket felt like a step into the unknown, 3 of 4; Finding the right VMs meant scrolling, 3 of 4; A flag says what's wrong, not what to do, 2 of 4. Cost concept: Actionable savings was the pull, 4 of 4; Nobody could read the right-sizing scatter plot, 4 of 4; Fleet activity heatmap landed, 3 of 4; Commitment coverage confused people, 3 of 4; Terminate and Delete read as deleting a real VM, 3 of 4; Too much on one page, 2 of 4."><div class="row c2"><div class="col"><p class="lb">Release build</p><div class="dr"><span>The overview works</span><span class="dots rel"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>4</b></div><div class="dr"><span>Numbers lacked context to act on</span><span class="dots rel"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>3</b></div><div class="dr"><span>Raising a ticket felt like a step into the unknown</span><span class="dots rel"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>3</b></div><div class="dr"><span>Finding the right VMs meant scrolling</span><span class="dots rel"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>3</b></div><div class="dr"><span>A flag says what's wrong, not what to do</span><span class="dots rel"><i class="on"></i><i class="on"></i><i></i><i></i></span><b>2</b></div></div><div class="col"><p class="lb">Cost concept</p><div class="dr"><span>Actionable savings was the pull</span><span class="dots vis"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>4</b></div><div class="dr"><span>Nobody could read the right-sizing scatter plot</span><span class="dots vis"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>4</b></div><div class="dr"><span>Fleet activity heatmap landed</span><span class="dots vis"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>3</b></div><div class="dr"><span>Commitment coverage confused people</span><span class="dots vis"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>3</b></div><div class="dr"><span>Terminate and Delete read as deleting a real VM</span><span class="dots vis"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>3</b></div><div class="dr"><span>Too much on one page</span><span class="dots vis"><i class="on"></i><i class="on"></i><i></i><i></i></span><b>2</b></div></div></div></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 08</em>Participants who raised each finding, out of four.</figcaption></figure>
+    <div class="body rv"><p>And <strong>nobody could read the right-sizing scatter plot. Four of four.</strong> I designed it, and it failed. My recommendation is to replace it with a ranked list, or a before and after per VM.</p></div>
+    <figure class="fig"><div class="plate wide bare"><div class="g" role="img" aria-label="Before and after. Before: a scatter plot of monthly cost against average CPU utilisation, with a dashed box marking rightsizing targets. After: a ranked list of three VMs, each with its size now, its average CPU over 14 days, a recommended size and a monthly saving. Fictional data."><div class="row c2"><div class="cd"><span class="st"><i>✕</i>Tested · 4 of 4 could not read it</span><p class="h">Fleet rightsizing</p><svg viewBox="0 0 470 360" aria-hidden="true"><rect x="50" y="20" width="160" height="230" fill="none" stroke="#1A1310" stroke-dasharray="4 4" stroke-opacity=".5"/><path d="M50 20V330H450" fill="none" stroke="#1A1310" stroke-opacity=".5"/><circle cx="58" cy="300" r="5" fill="#6B675F"/><circle cx="105" cy="75" r="9" fill="#1A1310"/><circle cx="135" cy="240" r="7" fill="#1A1310"/><circle cx="170" cy="215" r="9" fill="#1A1310"/><circle cx="150" cy="225" r="5" fill="#6B675F"/><circle cx="245" cy="310" r="4" fill="#6B675F"/><circle cx="285" cy="305" r="4" fill="#6B675F"/><circle cx="300" cy="275" r="7" fill="#6B675F"/><circle cx="315" cy="300" r="4" fill="#6B675F"/><circle cx="322" cy="308" r="4" fill="#6B675F"/><circle cx="350" cy="296" r="4" fill="#6B675F"/><circle cx="360" cy="290" r="4" fill="#6B675F"/><circle cx="380" cy="289" r="4" fill="#6B675F"/><circle cx="395" cy="298" r="4" fill="#6B675F"/><circle cx="410" cy="250" r="7" fill="#6B675F"/><circle cx="425" cy="293" r="4" fill="#6B675F"/><circle cx="440" cy="286" r="4" fill="#6B675F"/><text x="58" y="36">Rightsizing targets</text><text x="250" y="352" text-anchor="middle">Avg CPU utilisation</text><text x="16" y="180" text-anchor="middle" transform="rotate(-90 16 180)">Monthly cost</text></svg></div><div class="cd"><span class="st"><i>→</i>Recommended · not built</span><p class="h">Resize these first</p><table><thead><tr><th>VM</th><th>Now</th><th>Resize to</th><th class="n">Saves / mo</th></tr></thead><tbody><tr><td><b>ml-train-07</b></td><td>16 vCPU · 14% avg CPU, 14 days</td><td>8 vCPU</td><td class="n">$560</td></tr><tr><td><b>dev-sandbox-11</b></td><td>8 vCPU · 2% avg CPU, 14 days</td><td>2 vCPU</td><td class="n">$290</td></tr><tr><td><b>etl-batch-02</b></td><td>8 vCPU · 21% avg CPU, 14 days</td><td>4 vCPU</td><td class="n">$280</td></tr></tbody></table></div></div></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption><em>FIG 09</em>The scatter plot I designed, and the ranked list I am recommending in its place. Fictional data.</figcaption></figure>
+    <div class="body rv"><p>Where the personas and the people agreed: savings should lead. The persona run moved the savings total to the top of the page, and actionable savings is what all four engineers went to. Where they did not: the persona retest came back clean. With real engineers the scatter plot failed four times out of four, and three people stopped at “Terminate” and “Delete”. The rehearsal told me the hierarchy worked. It did not tell me the page could be read, or trusted.</p>
+          <p>The limits are plain. Four people, one type of user. A second round with managers is planned, for a cross-team view. Nothing has changed in the product because of this yet. These are recommendations.</p></div>
+  </section>
+
+  <section class="s" id="c9">
+    <p class="kick"><em>09</em>Where it stands</p>
     <h2 class="rv">Question-led to discovery-led to action-led</h2>
     <div class="body rv"><p>The chatbot asked users to arrive with the perfect prompt. The dashboard surfaces what needs attention first, and it is the part now going to users. The cost-action concept prices each problem and hands over the action. It is the next bet, not a result.</p>
+          <p>The first round of user testing is done: four sessions, 14 findings. The overview works. The step from insight to action needs more context. The scatter plot I designed failed, and I am recommending a ranked list in its place. A round with managers is next.</p>
           <p>What I do not have yet is usage data. That arrives after release, and it decides which parts of the concept get built.</p></div>
     <div class="glance">
       <p class="lab quiet">The dashboard at a glance</p>
@@ -190,6 +239,9 @@
         <li class="rv" style="--i:0"><b>4</b>Levels of hierarchy, Product Line to Product to App to VM</li>
         <li class="rv" style="--i:1"><b>11</b>Component types annotated for developer handoff, five of them custom</li>
         <li class="rv" style="--i:2"><b>3 of 3</b>AI personas named the same top saving in the concept after its redesign, up from three different answers</li>
+        <li class="rv" style="--i:3"><b>4</b>Moderated usability sessions with engineers, 9 to 11 December 2026</li>
+        <li class="rv" style="--i:4"><b>14</b>Findings from the first round of user testing</li>
+        <li class="rv" style="--i:5"><b>4 of 4</b>Participants could not read the right-sizing scatter plot</li>
       </ul>
     </div>
   </section>
