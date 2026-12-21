@@ -40,17 +40,9 @@
   <meta name="twitter:image" content="https://roneill.me/og-image.png">
   <meta name="twitter:image:alt" content="Richard O'Neill, product designer.">
 <style>
-  /* page-local: the today/proposed pairs in section 03, and the draft markers. */
-  .pts.tp li > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4vw;row-gap:6px}
-  .s > .pts.tp{margin-top:5vh}
-  .pts.tp h3{grid-column:1 / -1;margin-bottom:6px}
-  .pts.tp p{margin-top:0}
-  .pts.tp p b{display:block;font-size:13px;font-weight:500;margin-bottom:4px;color:var(--g)}
-  .pts.tp p.to{color:rgba(236,234,228,.92)}
-  .pts.tp p.to b{color:var(--o)}
-  @media (max-width:700px){.pts.tp li > div{grid-template-columns:minmax(0,1fr)}}
-  /* DRAFT ONLY: marks a fact still to be confirmed. Delete the rule and every .gap before publishing. */
-  .gap{display:inline;background:none;color:var(--o);border:1px dashed var(--o);padding:1px 6px;font-size:.82em;font-weight:500}
+  /* page-local: screenshots open at full size in a new tab, since their text is too small to read inline. */
+  .plate a.zoom{display:block;cursor:zoom-in}
+  .plate a.zoom + a.zoom{margin-top:12px}
 </style>
 </head>
 <body>
@@ -98,9 +90,9 @@
       <div><dt>Role</dt><dd>Principal UX Designer: journey stories, slides, three prototypes</dd></div>
       </dl>
     </div>
-    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="img/vision-fix-plan.png" width="2880" height="1800"
-        alt="A participant's page showing his awards on a timeline. A forfeited performance award is marked, and a panel beside it proposes a fix in three numbered steps, one of which waits for an answer from the administrator.">
-      <img class="narrow-only" src="img/vision-fix-plan-m.png" width="808" height="1420"
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><a class="zoom wide-only" href="img/vision-fix-plan.webp" target="_blank" rel="noopener" data-lock="open full size"><img src="img/vision-fix-plan.webp" width="2880" height="1800"
+        alt="A participant's page showing his awards on a timeline. A forfeited performance award is marked, and a panel beside it proposes a fix in three numbered steps, one of which waits for an answer from the administrator."></a>
+      <img class="narrow-only" src="img/vision-fix-plan-m.webp" width="808" height="1420"
         alt="A proposed fix plan in three steps: reverse the forfeiture, pro-rate for time worked, true up the expense. The second step asks whether to count time in full months or in days."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
       <figcaption><em>FIG 01</em>The vision prototype: a forfeiture caught and a fix proposed in one step. Scripted, with fictional people and numbers.</figcaption></figure>
   </div>
@@ -148,12 +140,12 @@
     <h2 class="rv">One review pattern, three jobs</h2>
     <div class="body rv"><p>Then I tested a question in code: can <strong>one review and approve pattern</strong> run very different jobs? The page opens in review. Nothing is editable until you say what you want to do. Approve acts on everything that is ready, and names what it leaves alone.</p>
           <p>I prototyped three jobs on it: a grant load, a distribution approval and a performance adjustment. The group judged that it holds, with tweaks.</p></div>
-    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="img/review-distributions.png" width="2880" height="1800" loading="lazy"
-            alt="A distribution approval page: 16,912 records ready to approve, a status snapshot whose counts filter the table, and an action bar stating what Approve will and will not act on.">
-          <img class="narrow-only" src="img/review-distributions-m.png" width="948" height="512" loading="lazy" alt="Status snapshot for a distribution: 16,912 ready to approve, 184 on client hold, 96 blocked by an issue, 48 approved.">
-          <img class="wide-only" src="img/review-performance.png" width="2880" height="1800" loading="lazy"
-            alt="A performance adjustment on the same page layout: a notice that one award changed since the administrator last looked, an estimate by group, and the same action bar.">
-          <img class="narrow-only" src="img/review-performance-m.png" width="948" height="552" loading="lazy" alt="Estimate for a performance adjustment by group, totalling 429,390 shares."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><a class="zoom wide-only" href="img/review-distributions.webp" target="_blank" rel="noopener" data-lock="open full size"><img src="img/review-distributions.webp" width="2880" height="1800" loading="lazy"
+            alt="A distribution approval page: 16,912 records ready to approve, a status snapshot whose counts filter the table, and an action bar stating what Approve will and will not act on."></a>
+          <img class="narrow-only" src="img/review-distributions-m.webp" width="948" height="512" loading="lazy" alt="Status snapshot for a distribution: 16,912 ready to approve, 184 on client hold, 96 blocked by an issue, 48 approved.">
+          <a class="zoom wide-only" href="img/review-performance.webp" target="_blank" rel="noopener" data-lock="open full size"><img src="img/review-performance.webp" width="2880" height="1800" loading="lazy"
+            alt="A performance adjustment on the same page layout: a notice that one award changed since the administrator last looked, an estimate by group, and the same action bar."></a>
+          <img class="narrow-only" src="img/review-performance-m.webp" width="948" height="552" loading="lazy" alt="Estimate for a performance adjustment by group, totalling 429,390 shares."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
       <figcaption><em>FIG 02</em>Two of the three jobs on the same pattern. Fictional Theta Corporation data.</figcaption></figure>
     <div class="body rv"><p>Three things from the review changed the design.</p></div>
     <ol class="pts four">
@@ -169,9 +161,9 @@
     <h2 class="rv">The same data, sliced by task</h2>
     <div class="body rv"><p>I added a layer above the review pages so administrators can slice the same awards by task: retirement, tax, distributions, performance, grant loads. The page keeps the same shape whichever lens you pick.</p>
           <p>We kept the work list as well. The list mixes every kind of work that is waiting for you. A lens shows one kind at a time, including what is not waiting. The trade-off is one more level.</p></div>
-    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="img/lens-retirement.png" width="2880" height="1800" loading="lazy"
-            alt="The retirement lens: 42 people who reach the plan's retirement rule this year, with unvested units, how many are retiring, and a table where each row is a person and states what retirement changes for them.">
-          <img class="narrow-only" src="img/lens-retirement-m.png" width="1400" height="524" loading="lazy" alt="The lens switcher with Retirement selected, showing a retirement population of 42 and 124,300 unvested units."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><a class="zoom wide-only" href="img/lens-retirement.webp" target="_blank" rel="noopener" data-lock="open full size"><img src="img/lens-retirement.webp" width="2880" height="1800" loading="lazy"
+            alt="The retirement lens: 42 people who reach the plan's retirement rule this year, with unvested units, how many are retiring, and a table where each row is a person and states what retirement changes for them."></a>
+          <img class="narrow-only" src="img/lens-retirement-m.webp" width="1400" height="524" loading="lazy" alt="The lens switcher with Retirement selected, showing a retirement population of 42 and 124,300 unvested units."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
       <figcaption><em>FIG 03</em>The retirement lens. Each row is a person, because retirement is driven by a person.</figcaption></figure>
   </section>
 
@@ -180,9 +172,9 @@
     <h2 class="rv">How far could the same pattern go?</h2>
     <div class="body rv"><p>The third prototype is a provocation for the team, not a design proposal. It asks what happens if an agent does the noticing, gathering and preparing, and the administrator explores, decides and signs. It is scripted: no model is called, and the company in it is fictional. So far it has been shown to the design team. It goes to the wider product team in the new year.</p>
           <p>It opens with a briefing ranked by what could cost a participant money or time. When something has gone wrong, the fix arrives as a plan with every step previewed: before, after and source.</p></div>
-    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="img/vision-briefing.png" width="2880" height="1800" loading="lazy"
-            alt="A morning briefing with three ranked items. The first says an employee is retirement eligible from today and what that changes for his awards. A bar along the bottom compares today's process with the vision for this step.">
-          <img class="narrow-only" src="img/vision-briefing-m.png" width="1184" height="652" loading="lazy" alt="The first briefing item: an employee is retirement eligible from today, with what that changes for his awards."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><a class="zoom wide-only" href="img/vision-briefing.webp" target="_blank" rel="noopener" data-lock="open full size"><img src="img/vision-briefing.webp" width="2880" height="1800" loading="lazy"
+            alt="A morning briefing with three ranked items. The first says an employee is retirement eligible from today and what that changes for his awards. A bar along the bottom compares today's process with the vision for this step."></a>
+          <img class="narrow-only" src="img/vision-briefing-m.webp" width="1184" height="652" loading="lazy" alt="The first briefing item: an employee is retirement eligible from today, with what that changes for his awards."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
       <figcaption><em>FIG 04</em>Step one of the story. The bar at the bottom sets today against the vision.</figcaption></figure>
     <ol class="pts four">
       <li class="rv" style="--i:0"><em>01</em><div><h3>Trust</h3><p>Every AI output shows how it was worked out, its sources and its confidence.</p></div></li>
@@ -190,11 +182,11 @@
       <li class="rv" style="--i:2"><em>03</em><div><h3>Failure</h3><p>A fix can be tested in a sandbox first, and undone after.</p></div></li>
       <li class="rv" style="--i:3"><em>04</em><div><h3>A hard stop</h3><p>High-consequence actions always wait for a person.</p></div></li>
     </ol>
-    <figure class="fig"><div class="plate wide"><div class="shot" data-par><img class="wide-only" src="img/vision-sign-off.png" width="2880" height="1800" loading="lazy"
-            alt="A sign-off sheet split in two: what the agent prepared on the left, and the exceptions and spot checks the administrator must review on the right, with zero of nine checks done.">
-          <img class="narrow-only" src="img/vision-sign-off-m.png" width="806" height="610" loading="lazy" alt="The agent says the sign-off sheet is ready: it prepared it, and the administrator checks 26 exceptions and a sample of 5 people.">
-          <img class="wide-only" src="img/vision-autonomy.png" width="2880" height="1800" loading="lazy"
-            alt="A settings table listing tasks, with a choice for each of suggest, prepare for approval, or automatic with notice, and a track record beside it."></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <figure class="fig"><div class="plate wide"><div class="shot" data-par><a class="zoom wide-only" href="img/vision-sign-off.webp" target="_blank" rel="noopener" data-lock="open full size"><img src="img/vision-sign-off.webp" width="2880" height="1800" loading="lazy"
+            alt="A sign-off sheet split in two: what the agent prepared on the left, and the exceptions and spot checks the administrator must review on the right, with zero of nine checks done."></a>
+          <img class="narrow-only" src="img/vision-sign-off-m.webp" width="806" height="610" loading="lazy" alt="The agent says the sign-off sheet is ready: it prepared it, and the administrator checks 26 exceptions and a sample of 5 people.">
+          <a class="zoom wide-only" href="img/vision-autonomy.webp" target="_blank" rel="noopener" data-lock="open full size"><img src="img/vision-autonomy.webp" width="2880" height="1800" loading="lazy"
+            alt="A settings table listing tasks, with a choice for each of suggest, prepare for approval, or automatic with notice, and a track record beside it."></a></div><span class="fb bk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
       <figcaption><em>FIG 05</em>Control: a sign-off sheet that separates prepared from checked, and autonomy set per task.</figcaption></figure>
   </section>
 
@@ -223,9 +215,9 @@
   </section>
 </article>
 
-<a class="next" id="next" href="../guided-tracker/index.html" data-lock="open case study">
+<a class="next" id="next" href="../performance-award-adjustments/index.html" data-lock="open case study">
   <p class="kick">Next project</p>
-  <div class="nrow" id="nrow"><em>01</em><span class="tbj" data-lockbox>Guided Tracker</span></div>
+  <div class="nrow" id="nrow"><em>11</em><span class="tbj" data-lockbox>Performance awards</span></div>
 </a>
 <section class="contact" id="contact">
   <h2>let's build</h2>
