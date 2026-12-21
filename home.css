@@ -264,9 +264,7 @@ html:not(.js) .gnum,html:not(.js) .gstep,html:not(.js) .mk{display:none}
 .wip{margin:0 calc(var(--pad)*-1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,2fr);border-top:1px solid rgba(236,234,228,.16);border-bottom:1px solid rgba(236,234,228,.16)}
 .wip ul{display:contents;list-style:none}
 .wip h3{padding:20px clamp(14px,1.4vw,22px) 26px var(--pad);font-family:var(--font-text);font-size:12px;font-weight:500;color:var(--o);display:flex;align-items:flex-start;gap:8px}
-.wip h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o);margin-top:.3em;animation:wip-p 2.4s ease-in-out infinite}
-@keyframes wip-p{50%{opacity:.25}}
-@media (prefers-reduced-motion:reduce){.wip h3::before{animation:none}}
+.wip h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o);margin-top:.3em}
 .wip li{border-left:1px solid rgba(236,234,228,.16)}
 .wip a{display:block;height:100%;box-sizing:border-box;padding:20px clamp(14px,1.4vw,22px) 26px;text-decoration:none;color:var(--g)}
 .wip li:last-child a{padding-right:var(--pad)}
